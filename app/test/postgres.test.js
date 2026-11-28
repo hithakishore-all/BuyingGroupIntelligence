@@ -1,6 +1,6 @@
 'use strict';
 // Live mode against a real Postgres. Skipped unless TEST_DATABASE_URL is set.
-// USE A THROWAWAY DATABASE: this test drops and recreates schema "bgi" and the role "bgi_app" in it.
+// USE A THROWAWAY DATABASE: this test drops and recreates schema "bgi" there, and sets a test password on the "bgi_app" login.
 //   TEST_DATABASE_URL=postgres://user:pass@localhost:5432/bgi_test npm test
 const test = require('node:test');
 const assert = require('node:assert');
@@ -18,7 +18,7 @@ test('Postgres: setup, engine run, views, least-privilege app login, and the who
   const admin = new Pool({ connectionString: URL_ });
   try {
     await admin.query('DROP SCHEMA IF EXISTS bgi CASCADE');
-    await admin.query("DO $$ BEGIN IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'bgi_app') THEN DROP OWNED BY bgi_app; DROP ROLE bgi_app; END IF; END $$");
+    // The bgi_app login is shared across databases on one server, so it is reused, not dropped; setup re-grants it.
     const out = execFileSync(process.execPath, ['scripts/db-setup.js', '--app-role'], { cwd: APP, env: Object.assign({}, process.env, { BGI_ADMIN_DATABASE_URL: URL_, DATABASE_URL: '' }) }).toString();
     assert.match(out, /Run 1 written: 25 accounts/);
 
