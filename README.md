@@ -6,7 +6,9 @@ Account Focus tells a seller *which accounts* deserve attention today and *why n
 
 **Which accounts → Why now → Who to contact → What to do next → Execute through GTM Orbit**
 
-![The cockpit: Keystone Elevator's buying group, readiness and gaps](docs/screenshots/who-to-contact.png)
+![The cockpit: the next step, the decision chain and Keystone Elevator's account priority](docs/screenshots/cockpit.png)
+
+![Who to contact: readiness, the role-coloured seat map and the empty seats](docs/screenshots/who-to-contact.png)
 
 > All companies, people and numbers in this repo are fictional. Emails use the `.example` domain. The accounts are the same fictional book Account Focus and GTM Orbit use.
 
