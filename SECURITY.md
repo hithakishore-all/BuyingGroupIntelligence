@@ -11,9 +11,9 @@ Buying Group Intelligence is a portfolio prototype that runs on fictional data. 
 - **No personal inference:** roles come from titles, AE assignments and what people said on calls about the purchase. Nothing personal is inferred.
 - **Grounded reasons:** every sentence shown about a person cites an evidence ID; the validator removes the rest and logs it.
 - **The seller decides:** nothing is sent to a buyer from this product. GTM Orbit drafts; the seller approves there.
-- **Secrets stay local:** `app/.env` and `app/.keys/` are git-ignored. Never commit tokens or keys.
-- **Least privilege in Snowflake:** a `TYPE = SERVICE` user with key-pair authentication and a role that only reads runs and writes decisions, hand-offs and audit events.
+- **Secrets stay local:** `app/.env` is git-ignored. Never commit connection strings or tokens.
+- **Least privilege in Postgres:** the app logs in as `bgi_app`, which only reads runs and views and writes decisions, hand-offs and audit events. Its password is set by you with `\password`, never stored in the repo.
 - **Network:** the server binds to 127.0.0.1 by default; the Slack bot uses Socket Mode, so no inbound URL is exposed.
 - **Input checks:** decisions accept only fixed values and reasons; request bodies are capped at 20 KB; static files can't escape `public/`.
 
-If a key or token is ever committed, rotate it first (Snowflake: `ALTER USER … SET RSA_PUBLIC_KEY = …`; Slack: regenerate the token), then remove it from history.
+If a password or token is ever committed, rotate it first (Postgres: `\password bgi_app`, and reset the owner password with your provider; Slack: regenerate the token), then remove it from history.

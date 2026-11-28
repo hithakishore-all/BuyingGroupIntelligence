@@ -4,6 +4,6 @@ node_modules/
 *.p8
 *.pem
 salesforce/exports/
-snowflake/08_sync_salesforce.sql
+postgres/06_sync_salesforce.sql
 .DS_Store
 *.log

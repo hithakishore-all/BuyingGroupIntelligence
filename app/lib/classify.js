@@ -1,7 +1,7 @@
 'use strict';
 // Title -> function, seniority and buying role, with a confidence.
 // Rules run in order; the first match wins. Messy titles that match nothing fall back to
-// a seniority-only guess at low confidence (a Cortex LLM call replaces this step in Snowflake).
+// a seniority-only guess at low confidence (a model call could replace this step later, still with a confidence).
 
 const SENIORITY = [
   [/\b(chief|ceo|cfo|coo|cio|cto|ciso|cro|cmo|president|owner|founder)\b/i, 'C'],

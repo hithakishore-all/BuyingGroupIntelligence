@@ -28,14 +28,16 @@ This creates 25 accounts and 57 contacts, all on accounts marked **Site = Buying
 
 If the Account Focus or GTM Orbit seed is in the same org, some account names appear twice. They don't interfere: each project deletes only its own records.
 
-## 4. Sync the real record IDs into Snowflake
+## 4. Sync the real record IDs into Postgres
 
 ```bash
 scripts/export-salesforce.sh bgi        # writes salesforce/exports/ (git-ignored)
-cd app && npm run sync-sql              # writes snowflake/08_sync_salesforce.sql (git-ignored)
+cd app && npm run sync-sql              # writes postgres/06_sync_salesforce.sql (git-ignored)
+psql "$BGI_ADMIN_DATABASE_URL" -f ../postgres/06_sync_salesforce.sql
+npm run engine                          # rebuild the buying groups
 ```
 
-Run `snowflake/08_sync_salesforce.sql` in Snowflake. It stores each account's and contact's Salesforce ID and rebuilds the buying groups. Without an org, `snowflake/08_sync_salesforce.sample.sql` does the same with stand-in IDs.
+The sync stores each account's and contact's Salesforce ID. Without an org, `postgres/06_sync_salesforce.sample.sql` does the same with stand-in IDs.
 
 ## Why anonymous Apex and not the import wizard?
 

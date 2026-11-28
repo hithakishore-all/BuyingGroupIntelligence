@@ -167,7 +167,7 @@ function score(p, segKey, today) {
 }
 
 // ---------- Compose: reasons as claims, each with the evidence IDs it rests on ----------
-// Scripted wording by default. A model (Cortex in Snowflake) may supply extra claims through
+// Scripted wording by default. A model may supply extra claims through
 // hooks.composeWhy or data.drafts; every claim still goes through validate().
 function compose(p, account, data, hooks) {
   const roleRef = p.role_basis === 'what they said on calls' ? p.calls.map((s) => s.ref)

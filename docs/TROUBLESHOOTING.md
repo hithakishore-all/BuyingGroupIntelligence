@@ -6,25 +6,26 @@
 | --- | --- | --- |
 | `npm ci` fails with an engine error | Node is older than 20 | Install Node 22 (`nvm install` reads `.nvmrc`) |
 | `Port 3300 is in use` | Another process (maybe an earlier run) has the port | Stop it, or `npm run offline -- --port=3301` |
-| The page says "Could not load" | The server stopped, or live mode cannot reach Snowflake | Check the terminal; try `npm run offline` |
+| The page says "Could not load" | The server stopped, or live mode cannot reach Postgres | Check the terminal; try `npm run offline` |
 | "Accept … first" when selecting a person | The account isn't accepted yet: the gate | Click **Accept account** in step 1 |
 | "GTM Orbit is not running" after **Send to Orbit** | Orbit isn't started on `ORBIT_URL` | Start GTM Orbit, or set `ORBIT_HANDOFF=off`; the hand-off is saved either way |
 | `fixtures.json is out of date` in tests | Seed data or the engine changed | `npm run build` (or `make data` after editing the generator) |
-| Decisions vanished after a restart | Offline mode keeps decisions in memory | Expected; live mode stores them in Snowflake. **Reset demo** clears them on purpose |
+| Decisions vanished after a restart | Offline mode keeps decisions in memory | Expected; live mode stores them in Postgres. **Reset demo** clears them on purpose |
 | The demo page remembers old clicks | It keeps your clicks in this browser | Click **Reset demo** |
 
-## Snowflake
+## Postgres
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `Configuration is incomplete: SNOWFLAKE_USER` on start | `.env` is missing live settings | Fill them in (SETUP_SNOWFLAKE.md, step 6) or `npm run offline` |
-| `JWT token is invalid` | The public key on the user doesn't match `.keys/rsa_key.p8` | Re-copy the public key body into `06_service_user.sql` and rerun the `ALTER USER` line |
-| `No run yet` | The engine hasn't run | `CALL BUYING_GROUP_INTEL.CORE.SP_BUILD_BUYING_GROUPS('scripted');` |
-| `Object does not exist or not authorized` | Scripts ran out of order, or the wrong role | Rerun 01 → 07 in order; check the role in the worksheet |
-| Account identifier rejected | You pasted the URL | Use `ORGNAME-ACCOUNTNAME`, without `.snowflakecomputing.com` |
-| The procedure fails on a JavaScript syntax error | Your account's JavaScript runtime rejects a newer language feature | Open an issue with the error line; the fix is small. Offline mode is unaffected |
-| `MODEL_FALLBACK` in the audit trail | Cortex isn't available on your account | Use `'scripted'`, or ask your admin for `SNOWFLAKE.CORTEX_USER` |
-| `09_link_account_focus.sql` fails | Account Focus isn't in this account, or hasn't run | Skip it (the seed export works), or run Account Focus first |
+| The log says "Offline because DATABASE_URL is empty" | Only the owner login is in `.env` | Add the app login as `DATABASE_URL` (SETUP_POSTGRES.md, step 5) |
+| `DATABASE_URL: Must start with postgres://` | Something else was pasted | Copy the connection string (URI) from your provider again |
+| `No run yet` | The engine hasn't run | `npm run engine` (or `npm run db:setup` on a new database) |
+| `relation "bgi.run" does not exist` | Setup hasn't run on this database | `npm run db:setup -- --app-role` |
+| `password authentication failed for user "bgi_app"` | Its password isn't set, or differs from `.env` | `psql "<owner string>" -c "\password bgi_app"` and update `DATABASE_URL` |
+| `permission denied for table …` when starting | The app login lacks a grant, or setup ran before the app role existed | Rerun `npm run db:setup -- --app-role` |
+| `self-signed certificate` or `SSL required` | Hosted databases need SSL settings | Keep `?sslmode=require` from your provider's string; for a local database, remove it |
+| `connect ECONNREFUSED 127.0.0.1:5432` | Local Postgres isn't running | Start Postgres.app or `docker start bgi-pg` |
+| A change in the data doesn't show | The cockpit shows the newest run | `npm run engine`; the cockpit refreshes within a minute |
 
 ## Salesforce
 

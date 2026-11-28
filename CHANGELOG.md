@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 · 2026-11-28 · Postgres
+
+- Live mode moves from Snowflake to Postgres (any Postgres 14+: Neon, Supabase, Postgres.app, Docker).
+- `npm run db:setup` creates schema `bgi`, views and seed data, and builds the first run; `npm run engine` rebuilds.
+- Least-privilege login `bgi_app` (`postgres/04_app_role.sql`); you set its password with `\password`.
+- The Postgres run is identical to the offline run (inputs keep their source order); a live test covers setup, views, permissions and the whole decision chain.
+- Removed: Snowflake SQL, the generated stored procedure, `snowflake-sdk` and Cortex mode.
+
 ## 0.2.0 · 2026-11-28 · Buying Group Intelligence
 
 - Renamed from Contact Focus. Positioned for enterprise GTM: buying-group coverage, persona fit and stakeholder gaps.

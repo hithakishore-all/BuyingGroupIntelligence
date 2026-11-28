@@ -76,7 +76,7 @@ No git? Download the ZIP from the green **Code** button on GitHub, unzip it, and
 | --- | --- | --- | --- |
 | Offline | `npm run offline` | Node only | In memory until restart (**Reset demo** clears them) |
 | Offline + Slack | `npm run offline` with Slack tokens in `app/.env` | A Slack workspace | In memory |
-| Live | `npm start` with Snowflake settings in `app/.env` | Snowflake (Salesforce optional) | In Snowflake (`BGI_DECISION`) |
+| Live | `npm start` with `DATABASE_URL` in `app/.env` | Postgres, e.g. a free Neon or Supabase database (Salesforce optional) | In Postgres (`bgi.decision`) |
 | Demo page | open `demo/index.html` | A browser | In that browser |
 | Terminal | `npm run slate -- keystone` | Node only | Read-only |
 
@@ -146,7 +146,7 @@ flowchart LR
 | Compose | Eligible people, segment template | Scores, seats, gap cards, up to four recommendations, reasons as cited claims | Rule-based numbers; a model may only add wording |
 | Validate | Claims | Kept claims | No known evidence ID → removed and logged |
 
-The same engine (`app/lib/roles.js`, `classify.js`, `engine.js`) runs in Node for offline mode and the tests, and inside Snowflake as `SP_BUILD_BUYING_GROUPS`, generated from those files. Full logic, data model and event catalog: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+One engine (`app/lib/roles.js`, `classify.js`, `engine.js`) builds every run. Offline, the run is a snapshot file; live, `npm run engine` reads the inputs from Postgres and writes the run back, and a test checks that both runs are identical. Full logic, data model and event catalog: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Beyond the prototype
 
@@ -155,19 +155,20 @@ The same engine (`app/lib/roles.js`, `classify.js`, `engine.js`) runs in Node fo
 - **Job-change triggers:** former champions as warm paths; departures as champion risk.
 - **Claude via MCP:** expose `V_BUYING_GROUP` so a seller can ask "who am I missing at Keystone?" from Claude.
 - **Salesforce panel:** show the seats and gaps on the account page; write selections back as opportunity contact roles.
-- **Streamlit in Snowflake** or Hex for managers: coverage by account and team.
-- **A live model via Cortex:** `CALL SP_BUILD_BUYING_GROUPS('cortex')` adds one model sentence per person, still validated.
+- **A manager view** in Metabase, Hex or Streamlit over `bgi.v_readiness`: coverage by account and team.
+- **Model wording:** the engine already accepts a hook that lets a model add one sentence per person; anything it writes must cite evidence or the validator removes it.
+- **Snowflake or another warehouse:** the engine is plain JavaScript with no dependencies, so it can move into a warehouse procedure when one is available.
 
 ## Full setup
 
 | System | Needed for | Guide |
 | --- | --- | --- |
-| Snowflake | Live mode | [docs/SETUP_SNOWFLAKE.md](docs/SETUP_SNOWFLAKE.md) |
+| Postgres | Live mode | [docs/SETUP_POSTGRES.md](docs/SETUP_POSTGRES.md) |
 | Salesforce | Real record IDs (optional) | [docs/SETUP_SALESFORCE.md](docs/SETUP_SALESFORCE.md) |
 | Slack | The `/bgi` bot (optional) | [docs/SETUP_SLACK.md](docs/SETUP_SLACK.md) |
 | GTM Orbit | Real hand-offs (optional) | [GTM Orbit README](https://github.com/hithakishore-all/gtm-orbit) |
 
-To change the fictional data, edit `data/generate_data.py` (or `data/base/`), then run `make data`. It rewrites the seed JSON, `salesforce/seed.apex`, `snowflake/04_seed.sql` and every built file, byte for byte the same each time. To refresh *which accounts* and *why now* from an Account Focus checkout: `node app/scripts/import-account-focus.js <account_focus>/app/mock/fixtures.json`, then `make data`.
+To change the fictional data, edit `data/generate_data.py` (or `data/base/`), then run `make data`. It rewrites the seed JSON, `salesforce/seed.apex`, `postgres/03_seed.sql` and every built file, byte for byte the same each time. To refresh *which accounts* and *why now* from an Account Focus checkout: `node app/scripts/import-account-focus.js <account_focus>/app/mock/fixtures.json`, then `make data`.
 
 ## Configuration
 
@@ -175,20 +176,20 @@ Copy `app/.env.example` to `app/.env`. Nothing is needed offline.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| `BGI_MODE` | auto | `offline` or `live`; unset = live when `SNOWFLAKE_ACCOUNT` is set |
+| `BGI_MODE` | auto | `offline` or `live`; unset = live when `DATABASE_URL` is set |
 | `BGI_HOST`, `BGI_PORT` | `127.0.0.1`, `3300` | Where the cockpit listens. `0.0.0.0` shares it on your network |
 | `BGI_OWNER_NAME` | `Alex Rivera` | Name recorded on web decisions |
 | `BGI_PUBLIC_URL` | | Link shown in Slack messages |
 | `ORBIT_URL` | `http://127.0.0.1:3030` | GTM Orbit's server |
 | `ORBIT_HANDOFF` | on | `off` saves hand-offs without calling Orbit |
-| `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER`, `SNOWFLAKE_PRIVATE_KEY_PATH`, `SNOWFLAKE_PRIVATE_KEY_PASSPHRASE` | | Live login (key pair) |
-| `SNOWFLAKE_ROLE`, `SNOWFLAKE_WAREHOUSE`, `SNOWFLAKE_DATABASE`, `SNOWFLAKE_SCHEMA` | `BGI_APP`, `BGI_WH`, `BUYING_GROUP_INTEL`, `CORE` | Where the app reads and writes |
+| `DATABASE_URL` | | The app's Postgres login, ideally the least-privilege role `bgi_app`. Setting it turns on live mode |
+| `BGI_ADMIN_DATABASE_URL` | `DATABASE_URL` | The owner login, used only by `npm run db:setup` and `npm run engine` |
 | `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN` | | `xoxb-…` and `xapp-…` |
 | `BGI_SELLER_SLACK_IDS` | everyone | Slack member IDs allowed to decide |
 
 Command-line flags: `--offline`, `--no-slack`, `--no-orbit`, `--port=3301`, `--host=0.0.0.0`.
 
-Settings in Snowflake (`BGI_CONFIG`, JSON values): `demo_today` (pins the demo date), `model` (`scripted` or `cortex`), `cortex_model`, `max_recommended` (4).
+Settings in Postgres (`bgi.config`, JSON values): `demo_today` (pins the demo date), `max_recommended` (4).
 
 ## HTTP API
 
@@ -212,7 +213,7 @@ Errors: 400 for bad input (unknown decision, missing reason, suppressed person),
 cd app && npm test
 ```
 
-24 tests: segment bands and template sizes, motion and rescue rules, title classification, eligibility and dedupe, the validator, every demo record above, a whole-book guardrail (no suppressed person on any slate; identical output every run), the service rules (gate, select, reject reasons, swap, hand-off, 4xx errors), the Slack layouts, generated files being up to date, and an end-to-end run that starts the real server offline on a free port and walks the whole chain through the API, including Orbit being unreachable.
+25 tests: segment bands and template sizes, motion and rescue rules, title classification, eligibility and dedupe, the validator, every demo record above, a whole-book guardrail (no suppressed person on any slate; identical output every run), the service rules (gate, select, reject reasons, swap, hand-off, 4xx errors), the Slack layouts, generated files being up to date, and an end-to-end run that starts the real server offline on a free port and walks the whole chain through the API, including Orbit being unreachable. The 25th runs live mode against a real Postgres when you point `TEST_DATABASE_URL` at a throwaway database (it drops and recreates schema `bgi` there), and is skipped otherwise.
 
 ## Project layout
 
@@ -220,26 +221,26 @@ cd app && npm test
 app/
   lib/roles.js           role library, segment templates, motion adjustments, approach order
   lib/classify.js        title and call behavior -> role, with confidence
-  lib/engine.js          discover, research, compose, validate, slate, readiness (also runs in Snowflake)
+  lib/engine.js          discover, research, compose, validate, slate, readiness
   lib/service.js         seller rules: gate, decisions, swaps, hand-off; in-memory store (also runs in the browser)
-  lib/store-snowflake.js live store (key-pair service user)
+  lib/store-postgres.js  live store; lib/db.js reads inputs and writes runs
   lib/slack.js           Slack bot (Socket Mode); lib/slack-blocks.js layouts
   lib/config.js          settings and the checks that say what is missing
   lib/data.js            loads data/seed
   public/                cockpit (plain HTML, CSS, JS)
-  scripts/               fixtures, Snowflake procedure, sync SQL, demo page, terminal slate, Account Focus import
+  scripts/               db setup, engine run, fixtures, sync SQL, demo page, terminal slate, Account Focus import
   mock/fixtures.json     offline snapshot (generated)
   test/                  node:test suites
   server.js              web server and HTTP API
   slack-manifest.yml     create the Slack app from this
 data/
   base/                  the shared fictional book and the Account Focus export
-  generate_data.py       builds data/seed, salesforce/seed.apex, snowflake/04_seed.sql
+  generate_data.py       builds data/seed, salesforce/seed.apex, postgres/03_seed.sql
   seed/                  generated
 demo/index.html          self-contained cockpit for GitHub Pages (generated)
 salesforce/seed.apex     fictional accounts and contacts (generated)
 scripts/export-salesforce.sh
-snowflake/01…09          setup, tables, views, seed, engine, service user, checks, sync, Account Focus link
+postgres/01…06           schema, views, seed, app role, checks, Salesforce sync
 docs/                    setup guides, architecture, troubleshooting, screenshots
 ```
 
@@ -248,7 +249,7 @@ docs/                    setup guides, architecture, troubleshooting, screenshot
 - Fictional data only; `.example` emails.
 - Suppressed people can't be selected through any interface; roles come from work signals only.
 - Every reason cites evidence; uncited claims are removed and logged.
-- Secrets stay in `app/.env` and `app/.keys/`, both git-ignored. Snowflake uses a key-pair service user with a least-privilege role.
+- Secrets stay in `app/.env`, which is git-ignored. In Postgres the app logs in as `bgi_app`, which can only read runs and write decisions, hand-offs and audit; you set its password yourself.
 - The server binds to 127.0.0.1 by default; Slack uses Socket Mode (no inbound URL).
 - Details and how to report a problem: [SECURITY.md](SECURITY.md).
 
@@ -260,6 +261,7 @@ docs/                    setup guides, architecture, troubleshooting, screenshot
 | "Accept … first" when selecting someone | Accept the account in step 1: that's the gate |
 | "GTM Orbit is not running" | Start Orbit, or set `ORBIT_HANDOFF=off`; the hand-off is saved either way |
 | `Configuration is incomplete` | The log names the setting and the doc step that fixes it |
+| `No run yet` in live mode | `cd app && npm run engine` |
 | Tests say a generated file is out of date | `cd app && npm run build` |
 
 Everything else: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
@@ -268,9 +270,9 @@ Everything else: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 **Is the data real?** No. Every company, person, call and number is invented.
 
-**Does it use AI?** The numbers are rules, on purpose. Wording is scripted by default; in Snowflake, `'cortex'` mode lets a model add one sentence per person, which must cite evidence or it's removed. Trial Snowflake accounts block Cortex, so scripted mode is the default.
+**Does it use AI?** The numbers are rules, on purpose, and the wording is scripted. The engine has a hook for a model to add one sentence per person; whatever it writes must cite evidence or the validator removes it. A model isn't wired in yet.
 
-**Has the Snowflake side run on a live account?** Not yet. The procedure is generated from the tested engine and its body has been run against a stand-in Snowflake, producing an identical result to Node, but the SQL hasn't run on a real account. The Slack bot's layouts are tested; the bot hasn't been run against a live workspace either.
+**Has live mode been tested?** Yes, on Postgres 16: the test suite loads the schema, builds a run that matches the offline run exactly, logs in as the least-privilege `bgi_app` role and walks the whole decision chain. It hasn't been run on Neon or Supabase specifically. The Slack bot's layouts are tested, but the bot hasn't been run against a live workspace.
 
 **Where do new contacts come from?** Today: Salesforce, call speakers and public news in the demo data. Contact providers (Apollo, ZoomInfo, Clay) are the next step, behind a waterfall that only runs for empty seats.
 

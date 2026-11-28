@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 // Buying Group Intelligence: web cockpit + HTTP API + optional Slack bot.
-//   npm start            live mode when Snowflake is configured in .env, otherwise offline
+//   npm start            live mode when DATABASE_URL (Postgres) is set in .env, otherwise offline
 //   npm run offline      always offline (fixtures snapshot, no accounts needed)
 const path = require('path');
 const express = require('express');
@@ -12,7 +12,7 @@ function log(msg) { process.stdout.write(`[bgi] ${msg}\n`); }
 
 function createStore(cfg) {
   if (cfg.mode === 'offline') return createMemoryStore(require('./mock/fixtures.json'));
-  return require('./lib/store-snowflake').createSnowflakeStore(cfg);
+  return require('./lib/store-postgres').createPostgresStore(cfg);
 }
 
 /* Execute through GTM Orbit: start Orbit's outreach run through its own API (POST /api/runs). Never throws:
@@ -90,6 +90,7 @@ function main() {
     log('Slack is turned off until the tokens are fixed.');
     cfg.slack.enabled = false;
   }
+  if (cfg.mode === 'offline' && process.env.BGI_ADMIN_DATABASE_URL && !process.env.DATABASE_URL) log('Offline because DATABASE_URL is empty. For live mode, add the app login (docs/SETUP_POSTGRES.md, step 5).');
   const store = createStore(cfg);
   const { app, svc } = createServer(cfg, store);
   const server = app.listen(cfg.port, cfg.host, () => {

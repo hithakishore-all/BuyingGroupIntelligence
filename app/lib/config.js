@@ -1,6 +1,5 @@
 'use strict';
 // Reads configuration from the environment (.env) and command-line flags, and explains what is missing.
-const fs = require('fs');
 const path = require('path');
 
 require('dotenv').config({ path: path.join(__dirname, '..', '.env'), quiet: true });
@@ -13,7 +12,7 @@ function opt(name) {
 
 function load() {
   const env = process.env;
-  const offline = flag('offline') || env.BGI_MODE === 'offline' || (!env.SNOWFLAKE_ACCOUNT && env.BGI_MODE !== 'live');
+  const offline = flag('offline') || env.BGI_MODE === 'offline' || (!env.DATABASE_URL && env.BGI_MODE !== 'live');
   return {
     mode: offline ? 'offline' : 'live',
     host: opt('host') || env.BGI_HOST || '127.0.0.1',
@@ -30,12 +29,7 @@ function load() {
       enabled: env.ORBIT_HANDOFF !== 'off' && !flag('no-orbit'),
       url: (env.ORBIT_URL || 'http://127.0.0.1:3030').replace(/\/+$/, '')
     },
-    snowflake: {
-      account: env.SNOWFLAKE_ACCOUNT, username: env.SNOWFLAKE_USER, privateKeyPath: env.SNOWFLAKE_PRIVATE_KEY_PATH,
-      privateKeyPass: env.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE || undefined,
-      role: env.SNOWFLAKE_ROLE || 'BGI_APP', warehouse: env.SNOWFLAKE_WAREHOUSE || 'BGI_WH',
-      database: env.SNOWFLAKE_DATABASE || 'BUYING_GROUP_INTEL', schema: env.SNOWFLAKE_SCHEMA || 'CORE'
-    }
+    database: { url: env.DATABASE_URL }
   };
 }
 
@@ -43,11 +37,9 @@ function load() {
 function check(cfg) {
   const problems = [];
   if (cfg.mode === 'live') {
-    const s = cfg.snowflake;
-    if (!s.account) problems.push({ key: 'SNOWFLAKE_ACCOUNT', fix: 'docs/SETUP_SNOWFLAKE.md, step 6' });
-    if (!s.username) problems.push({ key: 'SNOWFLAKE_USER', fix: 'docs/SETUP_SNOWFLAKE.md, step 6' });
-    if (!s.privateKeyPath) problems.push({ key: 'SNOWFLAKE_PRIVATE_KEY_PATH', fix: 'docs/SETUP_SNOWFLAKE.md, step 5' });
-    else if (!fs.existsSync(path.resolve(__dirname, '..', s.privateKeyPath))) problems.push({ key: 'SNOWFLAKE_PRIVATE_KEY_PATH', fix: 'No file at ' + s.privateKeyPath + '. See docs/SETUP_SNOWFLAKE.md, step 5' });
+    const u = cfg.database.url;
+    if (!u) problems.push({ key: 'DATABASE_URL', fix: 'Set your Postgres connection string. See docs/SETUP_POSTGRES.md, step 3' });
+    else if (!/^postgres(ql)?:\/\//.test(u)) problems.push({ key: 'DATABASE_URL', fix: 'Must start with postgres:// or postgresql://. See docs/SETUP_POSTGRES.md, step 3' });
   }
   if (cfg.slack.enabled) {
     if (!cfg.slack.botToken || !cfg.slack.botToken.startsWith('xoxb-')) problems.push({ key: 'SLACK_BOT_TOKEN', fix: 'Must start with xoxb-. See docs/SETUP_SLACK.md, step 4' });

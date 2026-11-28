@@ -12,7 +12,6 @@ const freePort = () => new Promise((resolve) => { const s = net.createServer().l
 
 test('generated files are up to date', () => {
   execFileSync(process.execPath, ['scripts/build-fixtures.js', '--check'], { cwd: APP });
-  execFileSync(process.execPath, ['scripts/build-engine-sql.js', '--check'], { cwd: APP });
 });
 
 test('offline server: the whole decision chain through the API', async () => {
@@ -20,7 +19,7 @@ test('offline server: the whole decision chain through the API', async () => {
   // Orbit is pointed at a closed port, so the hand-off must report "unreachable" without failing.
   const orbitPort = await freePort();
   const child = spawn(process.execPath, ['server.js', '--offline', '--no-slack', `--port=${port}`], {
-    cwd: APP, env: Object.assign({}, process.env, { ORBIT_URL: `http://127.0.0.1:${orbitPort}`, SNOWFLAKE_ACCOUNT: '', SLACK_BOT_TOKEN: '', SLACK_APP_TOKEN: '' }) });
+    cwd: APP, env: Object.assign({}, process.env, { ORBIT_URL: `http://127.0.0.1:${orbitPort}`, DATABASE_URL: '', SLACK_BOT_TOKEN: '', SLACK_APP_TOKEN: '' }) });
   let out = '';
   child.stdout.on('data', (d) => { out += d; });
   try {
