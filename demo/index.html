@@ -4,130 +4,272 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buying Group Intelligence · GTM Orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
+/* Buying Group Intelligence cockpit.
+   Idea: every buying role has its own colour, used the same way on seats, people and gaps,
+   so coverage reads at a glance. Status colours (good, warn, gap) are kept separate from role colours. */
 :root {
-  --bg: #f7f6f3; --panel: #ffffff; --ink: #1d1d1b; --quiet: #6b6a66; --line: #e4e2dc;
-  --accent: #2f5bd3; --accent-soft: #e8eefc; --good: #1f7a4d; --good-soft: #e5f3ec;
-  --warn: #9a6200; --warn-soft: #fbf0dc; --bad: #b3261e; --bad-soft: #fbe7e5;
-  --radius: 10px; font-size: 15px;
+  --ink: #1b2540; --ink-2: #4a5573; --ink-3: #7a849e;
+  --canvas: #f3f5fa; --panel: #ffffff; --line: #e2e6ef; --line-2: #eef1f6;
+  --side: #17203a; --side-2: #222c4a; --side-ink: #e8ecf6; --side-quiet: #9aa5c2;
+  --primary: #3a5bd9; --primary-2: #2c47b4; --primary-soft: #e9eefc;
+  --good: #12866b; --good-soft: #e3f4ee; --warn: #b7791f; --warn-soft: #fbf1df; --bad: #c2414b; --bad-soft: #fbe9ea;
+  /* role colours */
+  --r-economic_buyer: #d97706; --r-executive_sponsor: #7c3aed; --r-champion: #059669; --r-technical_evaluator: #2563eb;
+  --r-end_user_lead: #0891b2; --r-implementer_admin: #64748b; --r-procurement: #db2777; --r-security_risk: #0f766e; --r-legal: #65a30d;
+  --radius: 12px; --radius-s: 8px;
+  --shadow: 0 1px 2px rgba(27, 37, 64, 0.06), 0 4px 16px rgba(27, 37, 64, 0.05);
+  font-size: 15px;
 }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
-code { font-size: 0.9em; }
-button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); padding: 6px 12px; font-size: 0.85rem; }
-button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-button:disabled { opacity: 0.5; cursor: default; }
-select { font: inherit; font-size: 0.85rem; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--panel); }
-.brand { display: flex; gap: 10px; align-items: center; }
-.brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex: none; }
-.brand .sub, .today { color: var(--quiet); font-size: 0.82rem; }
-.story { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0 24px; list-style: none; background: var(--panel); border-bottom: 1px solid var(--line); counter-reset: s; }
-.story li { padding: 8px 10px 9px 0; font-size: 0.8rem; color: var(--quiet); counter-increment: s; }
-.story li b { color: var(--ink); margin-right: 6px; }
-.story li b::before { content: counter(s) " "; color: var(--accent); }
-.layout { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 136px); }
-.list { border-right: 1px solid var(--line); background: var(--panel); overflow: auto; }
-.group { padding: 10px 16px 6px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); background: #fafaf8; border-bottom: 1px solid var(--line); list-style: none; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--canvas); line-height: 1.5; }
+button, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- top bar ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { width: 34px; height: 34px; border-radius: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 6px; background: var(--side); flex: none; }
+.mark i { border-radius: 3px; }
+.mark i:nth-child(1) { background: var(--r-champion); } .mark i:nth-child(2) { background: var(--r-economic_buyer); }
+.mark i:nth-child(3) { background: var(--r-executive_sponsor); } .mark i:nth-child(4) { background: var(--r-technical_evaluator); }
+.brand strong { font-size: 1.05rem; letter-spacing: -0.01em; }
+.brand .tagline { color: var(--ink-3); font-size: 0.8rem; }
+.top-right { display: flex; align-items: center; gap: 12px; color: var(--ink-3); font-size: 0.82rem; }
+.btn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: var(--radius-s); padding: 8px 14px; font-size: 0.87rem; font-weight: 500; cursor: pointer; min-height: 38px; }
+.btn:hover { border-color: #c9d0df; background: #fafbfd; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-2); }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.small { min-height: 32px; padding: 5px 11px; font-size: 0.82rem; }
+select.btn { padding-right: 28px; }
+
+/* ---------- layout ---------- */
+.layout { display: grid; grid-template-columns: 310px 1fr; height: calc(100vh - 59px - 33px); }
+
+/* ---------- sidebar ---------- */
+.list { background: var(--side); color: var(--side-ink); overflow-y: auto; padding: 8px 0 16px; }
+.group { list-style: none; padding: 16px 20px 8px; font-size: 0.78rem; color: var(--side-quiet); font-weight: 500; }
 #accounts { list-style: none; margin: 0; padding: 0; }
-#accounts li.acct { padding: 10px 16px; border-bottom: 1px solid var(--line); cursor: pointer; }
-#accounts li.acct:hover { background: #fafaf8; }
-#accounts li.acct.active { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
-.acct-row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.acct-name { font-weight: 600; font-size: 0.92rem; }
-.acct-meta { color: var(--quiet); font-size: 0.78rem; margin-top: 3px; }
-.detail { padding: 20px 28px 48px; overflow: auto; }
-h1 { font-size: 1.35rem; margin: 0 0 6px; }
-.meta { color: var(--quiet); font-size: 0.88rem; }
-.chip { display: inline-block; font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: #efeee9; color: var(--ink); margin: 0 6px 4px 0; white-space: nowrap; }
-.chip.accent { background: var(--accent-soft); color: var(--accent); }
-.chip.good { background: var(--good-soft); color: var(--good); }
-.chip.warn { background: var(--warn-soft); color: var(--warn); }
-.chip.bad { background: var(--bad-soft); color: var(--bad); }
-.step { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
-.step.locked { opacity: 0.55; }
-.step-head { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.step-head .q { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; min-width: 64px; }
-.step-head h2 { font-size: 1rem; margin: 0; }
-.step-head .ans { margin-left: auto; color: var(--quiet); font-size: 0.85rem; text-align: right; }
-.step-body { padding: 14px 16px; }
-.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.kpi .k { color: var(--quiet); font-size: 0.76rem; }
-.kpi .v { font-size: 1.45rem; font-weight: 650; margin-top: 2px; }
-.kpi .v small { font-size: 0.8rem; color: var(--quiet); font-weight: 400; }
-.why { margin-top: 10px; font-size: 0.9rem; line-height: 1.45; }
-.verdict { display: flex; align-items: center; gap: 14px; }
-.gauge { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; flex: none; }
-.gauge.ready { background: var(--good-soft); color: var(--good); }
-.gauge.partial { background: var(--warn-soft); color: var(--warn); }
-.gauge.not_ready { background: var(--bad-soft); color: var(--bad); }
-.funnel { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 12px; font-size: 0.84rem; color: var(--quiet); }
-.funnel b { color: var(--ink); }
-.seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.seat { border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 0.82rem; }
-.seat .r { font-weight: 600; }
-.seat .p { color: var(--quiet); margin-top: 3px; }
-.seat.keep_warm { border-color: var(--good); background: var(--good-soft); }
-.seat.reach_out, .seat.confirm { border-color: #c9d6f7; background: #f6f8fe; }
-.seat.gap { border: 1.5px dashed var(--bad); background: var(--bad-soft); }
-.gaps { margin-top: 12px; display: grid; gap: 8px; }
-.gapcard { border-left: 3px solid var(--bad); padding: 6px 10px; font-size: 0.86rem; background: #fdf7f6; border-radius: 0 6px 6px 0; }
-.who { display: grid; gap: 10px; }
-.person { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; }
-.person.dropped { opacity: 0.45; }
-.person .n { width: 24px; height: 24px; border-radius: 50%; background: #efeee9; display: grid; place-items: center; font-weight: 600; font-size: 0.8rem; }
-.person .name { font-size: 0.93rem; }
-.person .t { color: var(--quiet); }
-.person .wh { color: var(--quiet); font-size: 0.8rem; margin-top: 4px; line-height: 1.4; }
-.person .score { font-weight: 650; font-size: 1.05rem; text-align: right; }
-.person .score small { display: block; font-weight: 400; color: var(--quiet); font-size: 0.7rem; }
-.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
-.log { margin-top: 12px; font-size: 0.82rem; color: var(--quiet); border-top: 1px solid var(--line); padding-top: 10px; }
-.log div { margin-top: 3px; }
-details { margin-top: 12px; }
-summary { cursor: pointer; font-size: 0.86rem; color: var(--accent); }
-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
-th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 0.72rem; color: var(--quiet); font-weight: 600; }
-.lockmsg { padding: 14px 16px; font-size: 0.88rem; color: var(--quiet); }
-.foot { padding: 8px 24px; color: var(--quiet); font-size: 0.76rem; border-top: 1px solid var(--line); background: var(--panel); }
-@media (max-width: 900px) {
+li.acct { margin: 2px 10px; padding: 10px 12px; border-radius: 10px; cursor: pointer; display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; }
+li.acct:hover { background: var(--side-2); }
+li.acct.active { background: #2b3760; box-shadow: inset 3px 0 0 #8fa8ff; }
+.mini-ring { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 0.74rem; font-weight: 600; color: var(--side-ink);
+  background: conic-gradient(var(--c, #6b7795) calc(var(--p) * 1%), rgba(255, 255, 255, 0.1) 0); position: relative; }
+.mini-ring::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--side); }
+li.acct.active .mini-ring::before { background: #2b3760; }
+li.acct:hover:not(.active) .mini-ring::before { background: var(--side-2); }
+.mini-ring span { position: relative; }
+.mini-ring.locked { background: rgba(255, 255, 255, 0.08); color: var(--side-quiet); }
+.acct-name { font-weight: 600; font-size: 0.9rem; line-height: 1.3; }
+.acct-meta { color: var(--side-quiet); font-size: 0.76rem; margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.gate { font-size: 0.7rem; padding: 1px 7px; border-radius: 999px; font-weight: 600; }
+.gate.accepted { background: rgba(18, 134, 107, 0.22); color: #7ee0c3; }
+.gate.awaiting { background: rgba(232, 172, 70, 0.2); color: #f4c879; }
+.gate.not_now { background: rgba(255, 255, 255, 0.1); color: var(--side-quiet); }
+.rank { color: #c6d1f2; font-weight: 600; }
+
+/* ---------- detail ---------- */
+.detail { overflow-y: auto; padding: 0 32px 64px; }
+.head { padding: 24px 0 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.head h1 { font-size: 1.7rem; line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+.facts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.fact { font-size: 0.8rem; color: var(--ink-2); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+.fact.seg { background: var(--primary-soft); border-color: transparent; color: var(--primary-2); font-weight: 600; }
+
+/* next step banner: the one thing to do now */
+.next { margin-top: 16px; display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: var(--radius); background: var(--side); color: var(--side-ink); }
+.next .dot { width: 10px; height: 10px; border-radius: 50%; background: #8fa8ff; flex: none; box-shadow: 0 0 0 5px rgba(143, 168, 255, 0.2); }
+.next .what { flex: 1; font-size: 0.95rem; }
+.next .what b { color: #fff; }
+.next .btn.primary { background: #8fa8ff; border-color: #8fa8ff; color: var(--side); }
+.next .btn.primary:hover { background: #a9bcff; }
+
+/* the decision chain */
+.chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 18px 0 6px; position: relative; }
+.chain button { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 6px; text-align: center; padding: 4px; border-radius: 8px; position: relative; }
+.chain button:focus-visible { outline: 2px solid var(--primary); }
+.chain .bub { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 0.85rem; background: var(--panel); border: 2px solid var(--line); color: var(--ink-3); z-index: 1; }
+.chain .lab { font-size: 0.8rem; color: var(--ink-3); line-height: 1.25; }
+.chain .owner { font-size: 0.7rem; color: var(--ink-3); opacity: 0.8; }
+.chain button::after { content: ""; position: absolute; top: 19px; left: calc(50% + 15px); right: calc(-50% + 15px); height: 2px; background: var(--line); }
+.chain button:last-child::after { display: none; }
+.chain .done .bub { background: var(--good); border-color: var(--good); color: #fff; }
+.chain .done::after { background: var(--good); }
+.chain .now .bub { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+.chain .done .lab, .chain .now .lab { color: var(--ink); font-weight: 600; }
+
+/* sections */
+.sec { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); scroll-margin-top: 16px; }
+.sec.locked { box-shadow: none; background: transparent; border-style: dashed; }
+.sec-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px 0; }
+.step-no { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 600; font-size: 0.82rem; background: var(--primary-soft); color: var(--primary-2); flex: none; }
+.sec-head h2 { font-size: 1.08rem; margin: 0; letter-spacing: -0.01em; }
+.sec-head .src { font-size: 0.78rem; color: var(--ink-3); }
+.sec-head .aside { margin-left: auto; font-size: 0.85rem; color: var(--ink-2); }
+.sec-body { padding: 14px 20px 20px; }
+.sub { padding: 18px 20px 20px; border-top: 1px solid var(--line-2); }
+.sub h3 { margin: 0 0 4px; font-size: 0.98rem; }
+.sub .hint { margin: 0 0 14px; color: var(--ink-3); font-size: 0.84rem; }
+.lockmsg { padding: 14px 20px 18px; color: var(--ink-3); font-size: 0.9rem; }
+
+/* step 1 */
+.scores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.score-card { border-radius: 10px; padding: 12px 14px; background: var(--canvas); }
+.score-card .k { font-size: 0.78rem; color: var(--ink-2); }
+.score-card .v { font-size: 1.6rem; font-weight: 600; margin-top: 2px; }
+.score-card .bar { height: 5px; border-radius: 3px; background: var(--line); margin-top: 8px; overflow: hidden; }
+.score-card .bar i { display: block; height: 100%; background: var(--primary); border-radius: 3px; }
+.score-card.p .bar i { background: linear-gradient(90deg, #3a5bd9, #7c3aed); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.accepted-note { display: inline-flex; align-items: center; gap: 8px; color: var(--good); font-weight: 600; font-size: 0.9rem; }
+
+/* step 2 */
+.quote { font-size: 1.02rem; line-height: 1.55; border-left: 4px solid var(--primary); padding: 2px 0 2px 16px; margin: 0; max-width: 78ch; }
+.suggest { margin-top: 14px; display: flex; gap: 10px; align-items: baseline; font-size: 0.92rem; }
+.kind { font-size: 0.76rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-2); flex: none; }
+.kind.Multithread, .kind.Verify { background: var(--warn-soft); color: var(--warn); }
+.kind.Rescue { background: var(--bad-soft); color: var(--bad); }
+.refs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.ref { font-size: 0.72rem; color: var(--ink-2); background: var(--canvas); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+
+/* whether: readiness */
+.ready { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.ring { --p: 0; --c: var(--bad); width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; position: relative;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--line-2) 0); }
+.ring::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: var(--panel); }
+.ring .in { position: relative; text-align: center; line-height: 1.1; }
+.ring .in b { font-size: 1.7rem; display: block; }
+.ring .in small { font-size: 0.7rem; color: var(--ink-3); }
+.verdict-t { font-size: 1.05rem; font-weight: 600; }
+.compare { margin-top: 6px; color: var(--ink-2); font-size: 0.88rem; }
+.compare .was { text-decoration: line-through; color: var(--ink-3); }
+.funnel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 0.82rem; color: var(--ink-2); }
+.funnel .step { background: var(--canvas); border-radius: 999px; padding: 3px 10px; }
+.funnel .step b { color: var(--ink); }
+.funnel .arrow { color: var(--ink-3); }
+.flags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.flag { font-size: 0.76rem; border-radius: 6px; padding: 2px 8px; background: var(--bad-soft); color: var(--bad); }
+.flag.merge { background: var(--canvas); color: var(--ink-2); }
+
+/* what: seat map */
+.seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
+.seat { --rc: var(--ink-3); border-radius: 10px; padding: 11px 12px 12px; background: color-mix(in srgb, var(--rc) 9%, white); border: 1px solid color-mix(in srgb, var(--rc) 28%, white); position: relative; }
+.seat .role { font-size: 0.78rem; font-weight: 600; color: color-mix(in srgb, var(--rc) 80%, black); display: flex; align-items: center; gap: 6px; }
+.seat .role::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rc); }
+.seat .who { margin-top: 6px; font-weight: 600; font-size: 0.92rem; }
+.seat .st { margin-top: 2px; font-size: 0.76rem; color: var(--ink-2); display: flex; align-items: center; gap: 5px; }
+.seat .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+.seat.keep_warm .st::before { background: var(--good); }
+.seat.reach_out .st::before { background: var(--primary); }
+.seat.confirm .st::before { background: var(--warn); }
+.seat.gap { background: var(--panel); border: 1.5px dashed color-mix(in srgb, var(--rc) 55%, white); }
+.seat.gap .who { color: var(--ink-3); font-weight: 500; }
+.seat.gap .st::before { background: var(--bad); }
+.seat.optional { opacity: 0.8; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 0.76rem; color: var(--ink-3); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.gaps { display: grid; gap: 8px; margin-top: 16px; }
+.gapcard { --rc: var(--ink-3); display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 12px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--rc); }
+.gapcard .t { font-weight: 600; font-size: 0.9rem; }
+.gapcard .l { font-size: 0.86rem; color: var(--ink-2); }
+.gapcard .p { font-size: 0.82rem; color: var(--primary-2); margin-top: 3px; }
+.gapcard .tag { font-size: 0.72rem; font-weight: 600; color: var(--bad); background: var(--bad-soft); border-radius: 6px; padding: 2px 7px; }
+
+/* who: people */
+.who { display: grid; gap: 12px; }
+.person { --rc: var(--ink-3); display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); border-left: 4px solid var(--rc); background: var(--panel); }
+.person.selected { background: color-mix(in srgb, var(--good) 4%, white); border-color: color-mix(in srgb, var(--good) 35%, white); border-left-color: var(--rc); }
+.person.dropped { opacity: 0.55; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; color: #fff; background: var(--rc); position: relative; }
+.avatar .n { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; background: var(--side); color: #fff; font-size: 0.7rem; display: grid; place-items: center; border: 2px solid var(--panel); }
+.pname { font-size: 1rem; font-weight: 600; }
+.ptitle { color: var(--ink-2); font-size: 0.86rem; }
+.rolepill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--rc) 12%, white); color: color-mix(in srgb, var(--rc) 80%, black); }
+.status-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.state { font-size: 0.76rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+.state.keep_warm { background: var(--good-soft); color: var(--good); }
+.state.reach_out, .state.chosen { background: var(--primary-soft); color: var(--primary-2); }
+.state.confirm { background: var(--warn-soft); color: var(--warn); }
+.state.connector { background: var(--canvas); color: var(--ink-2); }
+.nextstep { font-size: 0.84rem; color: var(--ink); }
+.nextstep::before { content: "Next: "; color: var(--ink-3); }
+.decided { font-size: 0.78rem; font-weight: 600; }
+.decided.sel { color: var(--good); } .decided.rej { color: var(--bad); }
+.why { margin-top: 8px; font-size: 0.86rem; color: var(--ink-2); max-width: 82ch; }
+.why ul { margin: 6px 0 0; padding-left: 18px; }
+.why li { margin: 3px 0; }
+.why .ref { margin-left: 4px; }
+.why summary { cursor: pointer; color: var(--primary-2); font-size: 0.82rem; font-weight: 500; list-style: none; display: inline-flex; gap: 4px; }
+.why summary::-webkit-details-marker { display: none; }
+.why summary::before { content: "▸"; transition: transform 0.15s; }
+.why details[open] summary::before { transform: rotate(90deg); }
+.pscore { text-align: right; }
+.pscore b { font-size: 1.35rem; display: block; line-height: 1; }
+.pscore small { color: var(--ink-3); font-size: 0.72rem; }
+.pacts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.everyone { margin-top: 16px; }
+.everyone > summary { cursor: pointer; color: var(--primary-2); font-size: 0.88rem; font-weight: 500; }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 10px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+th { font-size: 0.76rem; color: var(--ink-3); font-weight: 500; }
+td .q { color: var(--ink-3); font-size: 0.78rem; }
+.tchip { font-size: 0.72rem; border-radius: 6px; padding: 1px 7px; background: var(--canvas); color: var(--ink-2); margin: 0 4px 3px 0; display: inline-block; }
+.tchip.bad { background: var(--bad-soft); color: var(--bad); } .tchip.warn { background: var(--warn-soft); color: var(--warn); } .tchip.acc { background: var(--primary-soft); color: var(--primary-2); }
+
+/* steps 4 and 5 */
+.plan { display: grid; gap: 8px; }
+.plan-row { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: center; font-size: 0.92rem; }
+.check { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line); display: grid; place-items: center; font-size: 0.75rem; color: #fff; }
+.check.on { background: var(--good); border-color: var(--good); }
+.plan-row .q { color: var(--ink-3); }
+.send { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.send p { margin: 0; color: var(--ink-2); font-size: 0.88rem; flex: 1; min-width: 240px; }
+.note { margin-top: 12px; border-radius: 10px; padding: 10px 14px; font-size: 0.88rem; }
+.note.ok { background: var(--good-soft); color: var(--good); }
+.note.warn { background: var(--warn-soft); color: var(--warn); }
+.log { margin-top: 14px; border-top: 1px solid var(--line-2); padding-top: 10px; display: grid; gap: 4px; font-size: 0.8rem; color: var(--ink-3); }
+.log b { color: var(--ink-2); font-weight: 500; }
+
+.toast { position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%); background: var(--side); color: #fff; padding: 11px 18px; border-radius: 10px; font-size: 0.9rem; box-shadow: 0 8px 24px rgba(23, 32, 58, 0.25); z-index: 10; max-width: 90vw; }
+.foot { padding: 8px 24px; color: var(--ink-3); font-size: 0.76rem; border-top: 1px solid var(--line); background: var(--panel); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 960px) {
   .layout { grid-template-columns: 1fr; height: auto; }
-  .list { max-height: 260px; }
-  .story { grid-template-columns: repeat(5, auto); overflow-x: auto; gap: 12px; }
-  .story li span { display: none; }
-  .kpis { grid-template-columns: repeat(2, 1fr); }
-  .person { grid-template-columns: 24px 1fr; }
-  .person .score { text-align: left; }
+  .list { max-height: 300px; }
+  .detail { padding: 0 16px 48px; overflow: visible; }
+  .scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chain .owner { display: none; }
+  .person { grid-template-columns: 40px 1fr; }
+  .pscore { grid-column: 2; text-align: left; }
+  .ready { grid-template-columns: 1fr; }
 }
-.refs { color: var(--quiet); font-size: 0.72rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.note-ok { margin-top: 10px; background: var(--good-soft); color: var(--good); border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; }
-.toast { position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 0.88rem; max-width: 90vw; z-index: 10; }
-.note-warn { margin-top: 10px; background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; }
+@media (max-width: 560px) { .chain .lab { font-size: 0.7rem; } .top .tagline, #today { display: none; } .top { padding: 10px 16px; } .next { flex-wrap: wrap; } }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <span class="dot"></span>
-    <div><strong>Buying Group Intelligence</strong><div class="sub">Beyond contact discovery: buying-group coverage, persona fit and stakeholder gaps. Part of GTM Orbit.</div></div>
+    <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div><strong>Buying Group Intelligence</strong><div class="tagline">Buying-group coverage, persona fit and stakeholder gaps, inside GTM Orbit</div></div>
   </div>
-  <div class="row"><div class="today" id="today"></div><button id="reset" title="Clear demo decisions">Reset demo</button></div>
+  <div class="top-right"><span id="today"></span><button class="btn small ghost" id="reset" title="Clear your decisions in this demo">Reset demo</button></div>
 </header>
-<ol class="story" aria-label="The decision chain">
-  <li><b>Which accounts</b><span>Account Focus</span></li>
-  <li><b>Why now</b><span>Account Focus</span></li>
-  <li><b>Who to contact</b><span>Readiness · gaps · contacts</span></li>
-  <li><b>What to do next</b><span>Seller action</span></li>
-  <li><b>Execute</b><span>through GTM Orbit</span></li>
-</ol>
 <main class="layout">
-  <aside class="list"><ul id="accounts"></ul></aside>
+  <nav class="list" aria-label="Accounts"><ul id="accounts"></ul></nav>
   <section class="detail" id="detail" aria-live="polite"></section>
 </main>
 <div id="toast" class="toast" role="status" hidden></div>
-<footer class="foot">All companies, people and numbers are fictional. Emails use the <code>.example</code> domain. Synthetic demo data.</footer>
+<footer class="foot">All companies, people and numbers are fictional. Emails use the <code>.example</code> domain.</footer>
 <script>
 /* Buying Group Intelligence service: the rules for seller actions, shared by the web server, the Slack bot
    and the offline demo page (this file also runs in the browser; it has no dependencies).
@@ -311,15 +453,18 @@ th { font-size: 0.72rem; color: var(--quiet); font-weight: 600; }
 <script>
 /* Buying Group Intelligence cockpit.
    Decision chain: Which accounts -> Why now -> Who to contact -> What to do next -> Execute through GTM Orbit.
-   "Who to contact" keeps the storyline: Contact readiness (WHETHER) -> Buying-group gaps (WHAT) -> Recommended contacts (WHO).
+   "Who to contact" keeps the storyline: contact readiness (whether) -> buying-group gaps (what) -> recommended contacts (who).
    Talks to the HTTP API when served by app/server.js. The static demo page (demo/index.html) runs the same
    service in the browser over a snapshot and keeps your clicks in this browser only. */
 (function () {
-  const STATE = { keep_warm: ['Keep warm', 'good'], reach_out: ['Reach out', 'accent'], confirm: ['Confirm first', 'warn'], gap: ['Gap', 'bad'], connector: ['Connector', ''], chosen: ['Chosen by you', 'accent'] };
-  const GATE = { accepted: ['Accepted', 'good'], not_now: ['Not now', ''], awaiting: ['Awaiting you', 'warn'], not_picked: null };
+  const STATE = { keep_warm: 'Keep warm', reach_out: 'Reach out', confirm: 'Confirm first', gap: 'Empty seat', connector: 'Connector', chosen: 'Chosen by you' };
+  const GATE = { accepted: 'Accepted', not_now: 'Not now', awaiting: 'Needs your call', not_picked: null };
+  const VERDICT_COLOR = { ready: 'var(--good)', partial: 'var(--warn)', not_ready: 'var(--bad)' };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = (id) => document.getElementById(id);
-  const chip = (t, k) => `<span class="chip ${k || ''}">${esc(t)}</span>`;
+  const rc = (role) => `--rc: var(--r-${esc(role)}, var(--ink-3))`;
+  const initials = (n) => String(n || '?').replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
+  const verdictColor = (r) => (r >= 60 ? VERDICT_COLOR.ready : r >= 40 ? VERDICT_COLOR.partial : VERDICT_COLOR.not_ready);
   let api = null, cockpit = null, current = null, reasons = [], lastHandoff = {};
 
   // ---- API: HTTP, or the same service in the page for the static demo ----
@@ -347,7 +492,7 @@ th { font-size: 0.72rem; color: var(--quiet); font-weight: 600; }
       cockpit: () => svc.cockpit(), account: (k) => svc.account(k), reasons: () => Promise.resolve(svc.REASONS), audit: () => svc.audit(60),
       decideAccount: (k, b) => svc.decideAccount(k, Object.assign({}, b, who)),
       decideContact: (k, id, b) => svc.decideContact(k, id, Object.assign({}, b, who)),
-      handoff: (k) => svc.handoff(k, who).then((h) => { h.orbit = { status: 'demo', message: 'Demo page: in the running app this starts GTM Orbit, which drafts one message per person for your approval.' };
+      handoff: (k) => svc.handoff(k, who).then((h) => { h.orbit = { status: 'demo', message: 'Saved. In the running app this starts GTM Orbit, which drafts one message per person for your approval.' };
         return svc.logAudit({ actor: 'bgi', level: 'SYSTEM', event: 'ORBIT_NOT_REACHED', detail: h.account_name + ' · demo page, no Orbit server' }).then(() => h); }),
       reset: () => store.reset()
     };
@@ -358,157 +503,203 @@ th { font-size: 0.72rem; color: var(--quiet); font-weight: 600; }
     const picked = cockpit.accounts.filter((a) => a.picked || a.slot === 'exploration');
     const rest = cockpit.accounts.filter((a) => !picked.includes(a));
     const item = (a) => {
+      const open = a.gate === 'accepted';
+      const ring = open ? `<div class="mini-ring num" style="--p:${a.readiness};--c:${verdictColor(a.readiness)}"><span>${a.readiness}</span></div>`
+        : `<div class="mini-ring locked" title="Readiness opens after you accept"><span>${a.rank ? '#' + a.rank : '–'}</span></div>`;
       const g = GATE[a.gate];
-      return `<li class="acct ${a.key === current ? 'active' : ''}" data-key="${esc(a.key)}">
-        <div class="acct-row"><span class="acct-name">${esc(a.name)}</span>${a.rank ? chip('#' + a.rank) : ''}</div>
-        <div class="acct-meta">${esc(a.segment)} · ${esc(a.action || a.motion)}${a.gate === 'accepted' ? ' · readiness ' + a.readiness : ''}</div>
-        ${g ? `<div style="margin-top:5px">${chip(g[0], g[1])}</div>` : ''}</li>`;
+      return `<li class="acct ${a.key === current ? 'active' : ''}" data-key="${esc(a.key)}" tabindex="0" role="button" aria-label="${esc(a.name)}">
+        ${ring}
+        <div><div class="acct-name">${esc(a.name)}</div>
+        <div class="acct-meta">${open && a.rank ? `<span class="rank">#${a.rank}</span>` : ''}<span>${esc(a.segment)}</span><span>${esc(a.action || a.motion)}</span>${g ? `<span class="gate ${a.gate}">${g}</span>` : ''}</div></div></li>`;
     };
-    $('accounts').innerHTML = `<li class="group">Today's picks · Account Focus</li>${picked.map(item).join('')}<li class="group">Not in today's picks</li>${rest.map(item).join('')}`;
-    $('accounts').querySelectorAll('li.acct').forEach((li) => li.addEventListener('click', () => select(li.dataset.key)));
+    $('accounts').innerHTML = `<li class="group">Today's picks from Account Focus</li>${picked.map(item).join('')}<li class="group">Rest of your book</li>${rest.map(item).join('')}`;
+    $('accounts').querySelectorAll('li.acct').forEach((li) => {
+      li.addEventListener('click', () => select(li.dataset.key));
+      li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(li.dataset.key); } });
+    });
   }
 
-  function step(n, q, title, answer, body, locked) {
-    return `<section class="step ${locked ? 'locked' : ''}"><div class="step-head"><span class="q">${n} · ${esc(q)}</span><h2>${esc(title)}</h2><span class="ans">${answer || ''}</span></div>${body}</section>`;
+  // ---- where the seller is in the chain, and the one thing to do next ----
+  function progress(a) {
+    const sent = !!lastHandoff[a.key] || (a.log || []).some((l) => l.event === 'HANDOFF_TO_ORBIT');
+    const accepted = a.gate === 'accepted';
+    const selected = accepted ? a.selected.length : 0;
+    const steps = [true, true, accepted, selected > 0, sent];
+    const now = steps.indexOf(false);
+    let next;
+    if (!accepted) next = { text: `<b>Accept ${esc(a.account.name)}</b> to open its ${a.template.length}-seat buying group and see who to contact.`, act: 'accept', label: 'Accept account' };
+    else if (!a.who.length) next = { text: `<b>No one to contact yet.</b> Start with the empty seats below: each one says who to look for.`, act: 'jump-what', label: 'See empty seats' };
+    else if (!selected) next = { text: `<b>Pick who to work this week.</b> ${a.who.length} people are recommended, in order.`, act: 'jump-who', label: 'Review people' };
+    else if (!sent) next = { text: `<b>${selected} selected.</b> Send them to GTM Orbit to draft outreach for your approval.`, act: 'orbit', label: `Send ${selected} to Orbit` };
+    else next = { text: `<b>Sent to GTM Orbit.</b> ${a.what.length ? `Next, fill the ${a.what.length} empty seat${a.what.length > 1 ? 's' : ''}.` : 'Every required seat is covered.'}`, act: a.what.length ? 'jump-what' : null, label: 'See empty seats' };
+    return { steps, now: now < 0 ? 5 : now, next };
+  }
+
+  function chain(p) {
+    const items = [['Which accounts', 'Account Focus', 's1'], ['Why now', 'Account Focus', 's2'], ['Who to contact', 'Buying group', 's3'], ['What to do next', 'Your call', 's4'], ['Execute', 'GTM Orbit', 's5']];
+    return `<nav class="chain" aria-label="Decision chain">${items.map(([lab, own, id], i) =>
+      `<button data-jump="${id}" class="${p.steps[i] ? 'done' : i === p.now ? 'now' : ''}"><span class="bub">${p.steps[i] ? '✓' : i + 1}</span><span class="lab">${lab}</span><span class="owner">${own}</span></button>`).join('')}</nav>`;
+  }
+
+  function sec(id, n, title, src, aside, body, locked) {
+    return `<section class="sec ${locked ? 'locked' : ''}" id="${id}"><div class="sec-head"><span class="step-no">${n}</span><div><h2>${esc(title)}</h2>${src ? `<div class="src">${esc(src)}</div>` : ''}</div><span class="aside">${aside || ''}</span></div>${body}</section>`;
   }
 
   // 1 + 2: Which accounts, Why now (from Account Focus)
   function whichAndWhy(a) {
     const w = a.where;
-    if (!w) return step(1, 'Which accounts', 'Account priority', '', '<div class="lockmsg">No Account Focus data for this account.</div>');
-    const s = w.scores || {}, v = (x) => (x == null ? '—' : x);
-    const pos = w.picked ? `Rank ${w.rank} of today's ${cockpit.picks.length}` : w.slot === 'exploration' ? 'Exploration slot' : w.rank ? `Rank ${w.rank} · ${w.slot}` : 'Not scored';
-    const buttons = a.gate === 'accepted'
-      ? `${chip('Accepted' + (a.decision ? ' by ' + a.decision.actor : ''), 'good')}<button data-act="reopen">Undo</button>`
-      : `<button class="primary" data-act="accept">Accept account</button><button data-act="notnow">Not now</button>${a.gate === 'not_now' ? chip('Marked not now') : ''}`;
-    return step(1, 'Which accounts', 'Account priority', esc(pos), `<div class="step-body">
-        <div class="kpis">
-          <div class="kpi"><div class="k">Priority</div><div class="v">${v(s.P)}</div></div>
-          <div class="kpi"><div class="k">Attractiveness</div><div class="v">${v(s.A)}</div></div>
-          <div class="kpi"><div class="k">Momentum</div><div class="v">${v(s.M)}</div></div>
-          <div class="kpi"><div class="k">Confidence</div><div class="v">${v(s.C)}</div></div>
-        </div>
-        <div class="actions" style="margin-top:12px">${buttons}</div>
-        <div class="meta" style="margin-top:6px">${esc(w.source)}</div></div>`)
-      + step(2, 'Why now', w.action ? w.action.kind : 'Why now', '', `<div class="step-body">
-        <div class="why">${esc(w.why || 'No cited why-now yet.')}</div>
-        ${w.action ? `<div class="why"><b>Account Focus suggests:</b> ${esc(w.action.title)}</div>` : ''}
-        ${(w.refs || []).length ? `<div class="meta" style="margin-top:6px">Evidence: ${w.refs.map((r) => chip(r)).join('')}</div>` : ''}</div>`);
+    if (!w) return sec('s1', 1, 'Which accounts', '', '', '<div class="lockmsg">No Account Focus data for this account.</div>');
+    const s = w.scores || {};
+    const pos = w.picked ? `Rank ${w.rank} of today's ${cockpit.picks.length}` : w.slot === 'exploration' ? 'Exploration pick' : w.rank ? `Rank ${w.rank} in your book` : 'Not scored yet';
+    const card = (k, v, cls) => `<div class="score-card ${cls || ''}"><div class="k">${k}</div><div class="v num">${v == null ? '–' : v}</div><div class="bar"><i style="width:${v || 0}%"></i></div></div>`;
+    const decide = a.gate === 'accepted'
+      ? `<span class="accepted-note">✓ Accepted${a.decision && a.decision.actor ? ' by ' + esc(a.decision.actor) : ''}</span><button class="btn small ghost" data-act="reopen">Undo</button>`
+      : `<button class="btn primary" data-act="accept">Accept account</button><button class="btn" data-act="notnow">Not now</button>${a.gate === 'not_now' ? '<span class="src">You marked this not now.</span>' : ''}`;
+    return sec('s1', 1, 'Which accounts', 'From Account Focus', esc(pos), `<div class="sec-body">
+        <div class="scores">${card('Priority', s.P, 'p')}${card('Attractiveness', s.A)}${card('Momentum', s.M)}${card('Confidence', s.C)}</div>
+        <div class="actions">${decide}</div></div>`)
+      + sec('s2', 2, 'Why now', 'From Account Focus, with its evidence', '', `<div class="sec-body">
+        <blockquote class="quote">${esc(w.why || 'No cited reason yet.')}</blockquote>
+        ${w.action ? `<div class="suggest"><span class="kind ${esc(w.action.kind)}">${esc(w.action.kind)}</span><span>${esc(w.action.title)}</span></div>` : ''}
+        ${(w.refs || []).length ? `<div class="refs">${w.refs.map((r) => `<span class="ref">${esc(r)}</span>`).join('')}</div>` : ''}</div>`);
   }
 
-  // 3: Who to contact = WHETHER (readiness) -> WHAT (gaps) -> WHO (recommended)
+  // 3: Who to contact = whether (readiness) -> what (gaps) -> who (recommended)
   function whoToContact(a) {
-    if (a.locked) return step(3, 'Who to contact', 'Buying group', '', `<div class="lockmsg">Accept the account to open its ${a.template.length}-seat buying group and recommended contacts.</div>`, true);
+    if (a.gate !== 'accepted') return sec('s3', 3, 'Who to contact', 'Opens after you accept the account', '', `<div class="lockmsg">This account needs a ${a.template.length}-seat buying group: ${a.template.map((t) => esc(t.label)).join(', ')}.</div>`, true);
     const r = a.whether, e = a.eligibility;
     const merged = e.duplicates.reduce((t, d) => t + d.dropped.length, 0);
-    const whether = `<div class="step-body"><div class="meta" style="margin-bottom:8px"><b>Whether</b> you can execute · contact readiness</div>
-      <div class="verdict"><div class="gauge ${r.verdict.level}">${r.template}</div>
-        <div><b>${esc(r.verdict.text)}</b><div class="meta">${r.seats_engaged} of ${r.seats_required} required seats engaged · ${r.gaps} gaps · ${esc(a.segment.label)} template, ${esc(a.account.motion.toLowerCase())}. On the old four fixed roles this read ${r.legacy_four_roles}.</div></div></div>
-      <div class="funnel"><b>${e.found}</b> records found → ${merged ? `<b>${merged}</b> duplicate merged → ` : ''}${e.suppressed.length ? `<b>${e.suppressed.length}</b> suppressed → ` : ''}<b>${e.eligible}</b> eligible people</div>
-      ${e.suppressed.length || merged ? `<div class="meta" style="margin-top:4px">${e.suppressed.map((x) => chip(x.name + ': ' + x.reason, 'bad')).join('')}${e.duplicates.map((d) => chip(d.dropped.map((x) => x.name).join(', ') + ' merged into ' + d.kept)).join('')}</div>` : ''}</div>`;
-    const seatName = (s) => (a.template.find((t) => t.role === s.role) || {}).label + (s.second ? ' (2nd)' : '');
+    const whether = `<div class="sub" style="border-top:0"><h3>Can you execute?</h3><p class="hint">Readiness counts this account's ${r.seats_required} required seats: engaged counts fully, reachable counts half, empty counts zero.</p>
+      <div class="ready"><div class="ring" style="--p:${r.template};--c:${VERDICT_COLOR[r.verdict.level]}"><div class="in"><b class="num">${r.template}</b><small>readiness</small></div></div>
+        <div><div class="verdict-t">${esc(r.verdict.text)}</div>
+          <div class="compare">${r.seats_engaged} of ${r.seats_required} required seats engaged, ${r.gaps} empty. The old four-role check said <span class="was num">${r.legacy_four_roles}</span>.</div>
+          <div class="funnel"><span class="step"><b>${e.found}</b> records found</span>${merged ? `<span class="arrow">›</span><span class="step"><b>${merged}</b> duplicate merged</span>` : ''}${e.suppressed.length ? `<span class="arrow">›</span><span class="step"><b>${e.suppressed.length}</b> can't be contacted</span>` : ''}<span class="arrow">›</span><span class="step"><b>${e.eligible}</b> eligible</span></div>
+          ${e.suppressed.length || merged ? `<div class="flags">${e.suppressed.map((x) => `<span class="flag">${esc(x.name)}: ${esc(x.reason)}</span>`).join('')}${e.duplicates.map((d) => `<span class="flag merge">${esc(d.dropped.map((x) => x.name).join(', '))} merged into ${esc(d.kept)}</span>`).join('')}</div>` : ''}
+        </div></div></div>`;
+    const label = (s) => (a.template.find((t) => t.role === s.role) || {}).label + (s.second ? ' (2nd)' : '');
     const seats = a.slate.map((s) => { const p = a.people.find((x) => x.id === s.person);
-      return `<div class="seat ${s.state}"><div class="r">${esc(seatName(s))}</div><div class="p">${p ? esc(p.name) : 'Empty'}</div><div class="p">${STATE[s.state][0]}${s.required ? '' : ' · optional'}</div></div>`; }).join('');
-    const what = `<div class="step-body" style="border-top:1px solid var(--line)"><div class="meta" style="margin-bottom:8px"><b>What</b> is missing · buying-group coverage and stakeholder gaps</div>
+      return `<div class="seat ${s.state} ${s.required ? '' : 'optional'}" style="${rc(s.role)}"><div class="role">${esc(label(s))}</div><div class="who">${p ? esc(p.name) : 'Nobody yet'}</div><div class="st">${STATE[s.state]}${s.required ? '' : ', optional'}</div></div>`; }).join('');
+    const what = `<div class="sub" id="what"><h3>What is missing?</h3><p class="hint">Each tile is a seat this ${esc(a.segment.label.toLowerCase())} ${esc(a.account.motion.toLowerCase())} deal needs, coloured by role.</p>
       <div class="seats">${seats}</div>
-      ${a.what.length ? `<div class="gaps">${a.what.map((g) => `<div class="gapcard"><b>${esc(g.label)}${g.second ? ' (2nd)' : ''}:</b> look for ${esc(g.look_for)}. <span class="meta">${esc(g.path)}</span></div>`).join('')}</div>` : '<div class="meta" style="margin-top:8px">No required seat is empty.</div>'}</div>`;
-    const who = `<div class="step-body" style="border-top:1px solid var(--line)"><div class="meta" style="margin-bottom:8px"><b>Who</b> to reach · up to ${cockpit.max_recommended} recommended contacts, in order</div>
-      <div class="who">${a.who.map((w) => person(a, w)).join('') || '<div class="meta">No eligible person yet. Start with the gaps above.</div>'}</div>
-      <details><summary>Everyone we found (${a.people.length})</summary>${peopleTable(a)}</details></div>`;
-    return step(3, 'Who to contact', 'Buying group', `${a.who.length} recommended · ${r.gaps} gaps`, whether + what + who);
+      <div class="legend"><span><i style="background:var(--good)"></i>Engaged in the last 60 days</span><span><i style="background:var(--primary)"></i>Known, reach out</span><span><i style="background:var(--warn)"></i>Confirm who this is</span><span><i style="background:var(--bad)"></i>Empty seat</span></div>
+      ${a.what.length ? `<div class="gaps">${a.what.map((g) => `<div class="gapcard" style="${rc(g.role)}"><span class="tag">Empty</span><div><div class="t">${esc(g.label)}${g.second ? ' (2nd)' : ''}</div><div class="l">Look for: ${esc(g.look_for)}</div><div class="p">${esc(g.path)}</div></div></div>`).join('')}</div>` : ''}</div>`;
+    const who = `<div class="sub" id="who"><h3>Who should you reach first?</h3><p class="hint">Up to ${cockpit.max_recommended} people, in the order to approach them. Every reason links to its evidence.</p>
+      <div class="who">${a.who.map((w) => person(a, w)).join('') || '<div class="lockmsg">Nobody eligible yet. Start with the empty seats above.</div>'}</div>
+      <details class="everyone"><summary>See everyone we found (${a.people.length})</summary>${peopleTable(a)}</details></div>`;
+    return sec('s3', 3, 'Who to contact', 'Readiness, gaps and recommended people', `${a.who.length} recommended, ${r.gaps} empty seat${r.gaps === 1 ? '' : 's'}`, whether + what + who);
   }
 
   function person(a, w) {
     const st = w.decision || {};
-    const [label, kind] = STATE[w.state] || [w.state, ''];
+    const sel = st.decision === 'selected', rej = st.decision === 'rejected';
     const swaps = a.people.filter((x) => !x.blocked && !a.who.some((y) => y.person === x.id));
-    const status = st.decision === 'selected' ? chip('Selected', 'good') : st.decision === 'rejected' ? chip('Not now: ' + st.reason, 'bad') : '';
-    const claims = (w.why_claims || []).map((c) => `${esc(c.text)} <span class="refs">${c.refs.map((r) => esc(r)).join(', ')}</span>`).join(' · ');
-    return `<div class="person ${st.decision === 'rejected' ? 'dropped' : ''}" data-id="${esc(w.person)}">
-      <div class="n">${w.rank}</div>
-      <div><div class="name"><b>${esc(w.name)}</b> <span class="t">· ${esc(w.title || 'no title')} · ${esc(w.role_label)}${w.seat ? '' : ' (no seat)'}</span></div>
-        <div class="wh">${claims || esc(w.why)}</div>
-        <div class="actions">${chip(label, kind)}${w.path ? chip('Next: ' + w.path) : ''}${status}</div>
-        <div class="actions">
-          <button data-act="select" ${st.decision === 'selected' ? 'disabled' : ''}>Select</button>
-          <select data-act="reject" aria-label="Not now, with a reason"><option value="">Not now…</option>${reasons.map((r) => `<option>${esc(r)}</option>`).join('')}</select>
-          ${swaps.length ? `<select data-act="swap" aria-label="Swap for someone else"><option value="">Swap for…</option>${swaps.map((x) => `<option value="${esc(x.id)}">${esc(x.name)} · ${esc(x.role_label || '')}</option>`).join('')}</select>` : ''}
-        </div></div>
-      <div class="score">${w.score}<small>score</small></div></div>`;
+    const claims = w.why_claims || [];
+    return `<article class="person ${sel ? 'selected' : ''} ${rej ? 'dropped' : ''}" data-id="${esc(w.person)}" style="${rc(w.role)}">
+      <div class="avatar">${esc(initials(w.name))}<span class="n">${esc(w.rank)}</span></div>
+      <div>
+        <div class="pname">${esc(w.name)}</div>
+        <div class="ptitle">${esc(w.title || 'No title on record')}</div>
+        <div class="status-row"><span class="rolepill">${esc(w.role_label)}${w.seat ? '' : ', no seat'}</span><span class="state ${esc(w.state)}">${STATE[w.state] || esc(w.state)}</span>${w.path ? `<span class="nextstep">${esc(w.path)}</span>` : ''}
+          ${sel ? '<span class="decided sel">✓ Selected</span>' : rej ? `<span class="decided rej">Not now: ${esc(st.reason)}</span>` : ''}</div>
+        <div class="why"><details><summary>Why ${esc(w.name.split(' ')[0])}, with ${claims.length} cited reason${claims.length === 1 ? '' : 's'}</summary>
+          <ul>${claims.map((c) => `<li>${esc(c.text)}${c.refs.map((r) => `<span class="ref">${esc(r)}</span>`).join('')}</li>`).join('')}</ul></details></div>
+        <div class="pacts">
+          <button class="btn small ${sel ? '' : 'primary'}" data-act="select" ${sel ? 'disabled' : ''}>${sel ? 'Selected' : 'Select'}</button>
+          <select class="btn small" data-act="reject" aria-label="Not now, with a reason"><option value="">Not now…</option>${reasons.map((r) => `<option>${esc(r)}</option>`).join('')}</select>
+          ${swaps.length ? `<select class="btn small" data-act="swap" aria-label="Swap for someone else"><option value="">Swap for…</option>${swaps.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}, ${esc(x.role_label || '')}</option>`).join('')}</select>` : ''}
+        </div>
+      </div>
+      <div class="pscore"><b class="num">${w.score}</b><small>fit score</small></div></article>`;
   }
 
   function peopleTable(a) {
-    return `<table><thead><tr><th>Person</th><th>Role</th><th>Sources</th><th>Score</th><th>Status</th></tr></thead><tbody>${a.people.map((p) => `<tr>
-      <td><b>${esc(p.name)}</b><br><span class="meta">${esc(p.title || 'no title')}</span></td>
-      <td>${esc(p.role_label || '—')}<br><span class="meta">${p.role_confidence ? Math.round(p.role_confidence * 100) + '% · ' + esc(p.role_basis) : ''}</span></td>
-      <td>${p.sources.map((s) => chip(s)).join('')}</td>
-      <td>${p.score == null ? '—' : p.score}${p.caps.length ? '<br><span class="meta">' + esc(p.caps[0]) + '</span>' : ''}</td>
-      <td>${p.blocked ? chip(p.blocked, 'bad') : a.who.some((w) => w.person === p.id) ? chip('Recommended', 'accent') : p.on_slate ? chip('In buying group') : chip('Bench')}${p.identity === 'unverified' ? chip('Unverified', 'warn') : ''}</td></tr>`).join('')}</tbody></table>`;
+    return `<table><thead><tr><th>Person</th><th>Role</th><th>Found in</th><th>Score</th><th>Status</th></tr></thead><tbody>${a.people.map((p) => `<tr>
+      <td><b>${esc(p.name)}</b><br><span class="q">${esc(p.title || 'No title')}</span></td>
+      <td>${p.role ? `<span class="rolepill" style="${rc(p.role)}">${esc(p.role_label)}</span>` : '–'}<br><span class="q">${p.role_confidence ? Math.round(p.role_confidence * 100) + '% sure, from ' + esc(p.role_basis) : ''}</span></td>
+      <td>${p.sources.map((s) => `<span class="tchip">${esc({ crm: 'Salesforce', call: 'Calls', public: 'News' }[s] || s)}</span>`).join('')}</td>
+      <td class="num">${p.score == null ? '–' : p.score}${p.caps.length ? `<br><span class="q">${esc(p.caps[0])}</span>` : ''}</td>
+      <td>${p.blocked ? `<span class="tchip bad">${esc(p.blocked)}</span>` : a.who.some((w) => w.person === p.id) ? '<span class="tchip acc">Recommended</span>' : p.on_slate ? '<span class="tchip">In buying group</span>' : '<span class="tchip">Eligible</span>'}${p.identity === 'unverified' ? '<span class="tchip warn">Unconfirmed identity</span>' : ''}</td></tr>`).join('')}</tbody></table>`;
   }
 
   // 4 + 5: What to do next, Execute through GTM Orbit
   function nextAndExecute(a, log) {
-    if (a.locked) return step(4, 'What to do next', 'Seller action', '', '<div class="lockmsg">Unlocks after you accept the account.</div>', true)
-      + step(5, 'Execute', 'Through GTM Orbit', '', '<div class="lockmsg">Selected people go to GTM Orbit, which drafts outreach for your approval.</div>', true);
-    const plan = a.who.filter((w) => !(w.decision && w.decision.decision === 'rejected')).map((w) => {
-      const sel = w.decision && w.decision.decision === 'selected';
-      const what = w.state === 'keep_warm' ? 'Next touch: share the next step' : w.state === 'confirm' ? 'Confirm identity, then reach out' : (w.path || 'Reach out');
-      return `<div>${sel ? '✓' : '○'} <b>${esc(w.name)}</b> · ${esc(what)}</div>`; }).join('');
+    if (a.gate !== 'accepted') return sec('s4', 4, 'What to do next', 'Opens after you accept the account', '', '<div class="lockmsg">Select, swap or set aside the recommended people.</div>', true)
+      + sec('s5', 5, 'Execute', 'Through GTM Orbit', '', '<div class="lockmsg">Selected people go to GTM Orbit, which drafts outreach for your approval.</div>', true);
+    const rows = a.who.filter((w) => !(w.decision && w.decision.decision === 'rejected')).map((w) => {
+      const on = w.decision && w.decision.decision === 'selected';
+      const what = w.state === 'keep_warm' ? 'Share the next step' : w.state === 'confirm' ? 'Confirm who this is, then reach out' : (w.path || 'Reach out');
+      return `<div class="plan-row"><span class="check ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span><b>${esc(w.name)}</b> <span class="q">${esc(what)}</span></span></div>`; }).join('');
     const h = lastHandoff[a.key];
-    const mine = log.filter((l) => l.detail && l.detail.indexOf(a.account.name) === 0 && l.level === 'HUMAN');
-    return step(4, 'What to do next', 'Seller action', `${a.selected.length} selected`, `<div class="step-body">
-        <div class="meta" style="margin-bottom:6px">Select the people to work now, swap anyone, or mark not now with a reason. Reasons tune the recommendations.</div>${plan}</div>`)
-      + step(5, 'Execute', 'Through GTM Orbit', h ? chip('Sent', 'good') : '', `<div class="step-body">
-        <div class="actions"><button class="primary" data-act="orbit" ${a.selected.length ? '' : 'disabled'}>Send ${a.selected.length || ''} to Orbit</button>
-        <span class="meta">Orbit drafts one message per person with the why-now and evidence. Nothing is sent without your approval.</span></div>
-        ${h ? `<div class="${h.orbit && h.orbit.status === 'started' ? 'note-ok' : 'note-warn'}">${esc(h.orbit ? h.orbit.message : 'Hand-off saved.')}</div>` : ''}
-        ${mine.length ? `<div class="log">${mine.map((l) => `<div>${esc(String(l.at).replace('T', ' ').slice(0, 16))} · ${esc(l.detail.slice(a.account.name.length + 3))}</div>`).join('')}</div>` : ''}</div>`);
+    const mine = log.filter((l) => l.detail && l.detail.indexOf(a.account.name) === 0 && l.level === 'HUMAN').slice(0, 6);
+    const n = a.selected.length;
+    return sec('s4', 4, 'What to do next', 'Your plan for this account', `${n} selected`, `<div class="sec-body"><div class="plan">${rows || '<div class="q">Nobody left on the list. Fill an empty seat to continue.</div>'}</div></div>`)
+      + sec('s5', 5, 'Execute', 'Through GTM Orbit', '', `<div class="sec-body">
+        <div class="send"><button class="btn primary" data-act="orbit" ${n ? '' : 'disabled'}>${n ? `Send ${n} to Orbit` : 'Select someone first'}</button>
+        <p>Orbit drafts one message per person using the why-now and the evidence above. Nothing reaches a buyer until you approve it in Orbit.</p></div>
+        ${h ? `<div class="note ${h.orbit && h.orbit.status === 'started' ? 'ok' : 'warn'}">${esc(h.orbit ? h.orbit.message : 'Hand-off saved.')}</div>` : ''}
+        ${mine.length ? `<div class="log">${mine.map((l) => `<div><b>${esc(String(l.at).replace('T', ' ').slice(0, 16))}</b> ${esc(l.detail.slice(a.account.name.length + 3))}</div>`).join('')}</div>` : ''}</div>`);
   }
 
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 4000); }
 
-  async function select(key) {
+  async function select(key, keepScroll) {
+    const d = $('detail');
+    const scroll = keepScroll ? d.scrollTop : 0;
     current = key;
     try {
       const [a, log] = await Promise.all([api.account(key), api.audit()]);
-      $('detail').innerHTML = `<h1>${esc(a.account.name)}</h1>
-        <div class="meta">${chip(a.segment.label, 'accent')}${chip(a.account.motion)}${a.account.employees ? chip(a.account.employees.toLocaleString() + ' employees') : chip('employees unknown', 'warn')}${chip(a.account.type)}${chip(a.template.length + '-seat buying group')}</div>
-        ${a.segment.note ? `<div class="meta" style="margin-top:6px">${esc(a.segment.note)}</div>` : ''}
+      a.log = log.filter((l) => l.detail && l.detail.indexOf(a.account.name) === 0);
+      if (!a.who) { a.who = []; a.selected = []; a.what = []; }
+      const p = progress(a);
+      d.innerHTML = `<div class="head"><div><h1>${esc(a.account.name)}</h1>
+          <div class="facts"><span class="fact seg">${esc(a.segment.label)}</span><span class="fact">${esc(a.account.motion)}</span>${a.account.employees ? `<span class="fact num">${a.account.employees.toLocaleString()} employees</span>` : '<span class="fact">Employee count unknown</span>'}<span class="fact">${esc(a.account.type)}</span><span class="fact">${a.template.length}-seat buying group</span></div>
+          ${a.segment.note ? `<div class="src" style="margin-top:6px">${esc(a.segment.note)}</div>` : ''}</div></div>
+        <div class="next"><span class="dot"></span><div class="what">${p.next.text}</div>${p.next.act ? `<button class="btn primary small" data-next="${p.next.act}">${esc(p.next.label)}</button>` : ''}</div>
+        ${chain(p)}
         ${whichAndWhy(a)}${whoToContact(a)}${nextAndExecute(a, log)}`;
       wire(a);
       renderList();
+      d.scrollTop = scroll;
       try { history.replaceState(null, '', '#' + key); } catch (e) { /* file:// */ }
     } catch (e) { toast(e.message); }
   }
 
   function act(promise, key) {
-    return promise.then(() => api.cockpit()).then((c) => { cockpit = c; return select(key); }).catch((e) => toast(e.message));
+    return promise.then(() => api.cockpit()).then((c) => { cockpit = c; return select(key, true); }).catch((e) => toast(e.message));
   }
 
   function wire(a) {
     const k = a.key, d = $('detail');
     const on = (sel, ev, fn) => d.querySelectorAll(sel).forEach((el) => el.addEventListener(ev, fn));
     const pid = (el) => el.closest('.person').dataset.id;
-    on('[data-act=accept]', 'click', () => act(api.decideAccount(k, { decision: 'accepted' }), k));
+    const jump = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+    const doAccept = () => act(api.decideAccount(k, { decision: 'accepted' }).then(() => toast(`Accepted ${a.account.name}. Its buying group is open.`)), k);
+    const doOrbit = () => act(api.handoff(k).then((h) => { lastHandoff[k] = h; toast(h.orbit ? h.orbit.message : 'Sent to Orbit'); }), k);
+    on('[data-act=accept]', 'click', doAccept);
     on('[data-act=notnow]', 'click', () => act(api.decideAccount(k, { decision: 'not_now' }), k));
     on('[data-act=reopen]', 'click', () => act(api.decideAccount(k, { decision: 'reopened' }), k));
     on('[data-act=select]', 'click', (ev) => act(api.decideContact(k, pid(ev.target), { decision: 'selected' }), k));
     on('[data-act=reject]', 'change', (ev) => { if (ev.target.value) act(api.decideContact(k, pid(ev.target), { decision: 'rejected', reason: ev.target.value }), k); });
     on('[data-act=swap]', 'change', (ev) => { if (ev.target.value) act(api.decideContact(k, pid(ev.target), { decision: 'rejected', reason: 'Swapped', swap_for: ev.target.value }), k); });
-    on('[data-act=orbit]', 'click', () => act(api.handoff(k).then((h) => { lastHandoff[k] = h; toast(h.orbit ? h.orbit.message : 'Sent to Orbit'); }), k));
+    on('[data-act=orbit]', 'click', doOrbit);
+    on('[data-jump]', 'click', (ev) => jump(ev.currentTarget.dataset.jump));
+    on('[data-next]', 'click', (ev) => {
+      const n = ev.currentTarget.dataset.next;
+      if (n === 'accept') doAccept(); else if (n === 'orbit') doOrbit(); else if (n === 'jump-who') jump('who'); else if (n === 'jump-what') jump('what');
+    });
   }
 
   async function start() {
     api = window.BGI_SNAPSHOT ? demoApi(window.BGI_SNAPSHOT) : httpApi();
     try {
       [cockpit, reasons] = await Promise.all([api.cockpit(), api.reasons()]);
-      $('today').textContent = 'Data as of ' + cockpit.as_of + (window.BGI_SNAPSHOT ? ' · synthetic demo' : '');
+      $('today').textContent = 'Data as of ' + new Date(cockpit.as_of + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + (window.BGI_SNAPSHOT ? ', sample data' : '');
       const reset = $('reset');
       if (reset && api.mode && (await api.mode()) === 'live') reset.hidden = true;
-      if (reset) reset.addEventListener('click', () => api.reset().then(() => api.cockpit()).then((c) => { cockpit = c; lastHandoff = {}; select(current); }));
+      if (reset) reset.addEventListener('click', () => api.reset().then(() => api.cockpit()).then((c) => { cockpit = c; lastHandoff = {}; select(current); toast('Demo reset.'); }));
       const h = location.hash.slice(1);
       select(cockpit.accounts.some((x) => x.key === h) ? h : (cockpit.picks[0] || cockpit.accounts[0].key));
-    } catch (e) { $('detail').textContent = 'Could not load: ' + e.message; }
+    } catch (e) { $('detail').innerHTML = `<div class="lockmsg">Couldn't load the cockpit: ${esc(e.message)}. Check that the server is running, or open demo/index.html.</div>`; }
   }
   start();
 })();

@@ -4,29 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buying Group Intelligence · GTM Orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <span class="dot"></span>
-    <div><strong>Buying Group Intelligence</strong><div class="sub">Beyond contact discovery: buying-group coverage, persona fit and stakeholder gaps. Part of GTM Orbit.</div></div>
+    <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div><strong>Buying Group Intelligence</strong><div class="tagline">Buying-group coverage, persona fit and stakeholder gaps, inside GTM Orbit</div></div>
   </div>
-  <div class="row"><div class="today" id="today"></div><button id="reset" title="Clear demo decisions">Reset demo</button></div>
+  <div class="top-right"><span id="today"></span><button class="btn small ghost" id="reset" title="Clear your decisions in this demo">Reset demo</button></div>
 </header>
-<ol class="story" aria-label="The decision chain">
-  <li><b>Which accounts</b><span>Account Focus</span></li>
-  <li><b>Why now</b><span>Account Focus</span></li>
-  <li><b>Who to contact</b><span>Readiness · gaps · contacts</span></li>
-  <li><b>What to do next</b><span>Seller action</span></li>
-  <li><b>Execute</b><span>through GTM Orbit</span></li>
-</ol>
 <main class="layout">
-  <aside class="list"><ul id="accounts"></ul></aside>
+  <nav class="list" aria-label="Accounts"><ul id="accounts"></ul></nav>
   <section class="detail" id="detail" aria-live="polite"></section>
 </main>
 <div id="toast" class="toast" role="status" hidden></div>
-<footer class="foot">All companies, people and numbers are fictional. Emails use the <code>.example</code> domain. Synthetic demo data.</footer>
+<footer class="foot">All companies, people and numbers are fictional. Emails use the <code>.example</code> domain.</footer>
 <script src="service.js"></script>
 <script src="app.js"></script>
 </body>
