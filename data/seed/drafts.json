@@ -1,0 +1,25 @@
+[
+ {
+  "account": "GTM-0024",
+  "person": "003ORB000000081AAA",
+  "text": "Named CFO in September, a week before the CEO announced the 12% service-cost program",
+  "refs": [
+   "PUB-NEWS-0024-01",
+   "PUB-ER-0024-Q3"
+  ]
+ },
+ {
+  "account": "GTM-0024",
+  "person": "003ORB000000088AAA",
+  "text": "Renee is leading the vendor consolidation and wants a decision this quarter",
+  "refs": []
+ },
+ {
+  "account": "GTM-0012",
+  "person": "003ORB000000121AAA",
+  "text": "Agreed to a follow-up review on the last call, then went quiet",
+  "refs": [
+   "GONG-8790#9"
+  ]
+ }
+]

@@ -1,0 +1,509 @@
+{
+ "as_of": "2026-11-09",
+ "version": "af_v1.0",
+ "picks": [
+  "GTM-0024",
+  "GTM-0011",
+  "GTM-0012",
+  "GTM-0001",
+  "GTM-0002"
+ ],
+ "accounts": {
+  "GTM-0024": {
+   "rank": 1,
+   "slot": "ranked",
+   "scores": {
+    "A": 85,
+    "M": 91,
+    "R": 88,
+    "C": 92,
+    "P": 88
+   },
+   "action": {
+    "kind": "Pursue",
+    "title": "Request an executive meeting with Dana Whitfield"
+   },
+   "why": "Dana Whitfield, CFO for seven weeks, said budget is set aside for Q1 on the Nov 4 call, a week after the CEO announced a 12% service-cost program.",
+   "refs": [
+    "GONG-9120#4",
+    "PUB-ER-0024-Q3",
+    "PUB-NEWS-0024-01"
+   ]
+  },
+  "GTM-0001": {
+   "rank": 4,
+   "slot": "ranked",
+   "scores": {
+    "A": 81,
+    "M": 79,
+    "R": 38,
+    "C": 88,
+    "P": 80
+   },
+   "action": {
+    "kind": "Multithread",
+    "title": "Ask Riley to bring in the budget owner and the dispatch owner"
+   },
+   "why": "Riley Chen says Jordan Patel wants a decision before Q1 planning closes, but nobody who owns the budget or the dispatch integration has joined a call.",
+   "refs": [
+    "GONG-8812#6",
+    "GONG-8812#4",
+    "SF-OPP-006ORB000000002AAA"
+   ]
+  },
+  "GTM-0011": {
+   "rank": 2,
+   "slot": "ranked",
+   "scores": {
+    "A": 78,
+    "M": 87,
+    "R": 63,
+    "C": 90,
+    "P": 82
+   },
+   "action": {
+    "kind": "Pursue",
+    "title": "Reframe the proposal as a consolidation before procurement reviews it"
+   },
+   "why": "The CEO committed to cutting field-software vendors from 14 to 5, and procurement now wants every new tool to replace one, yet our open proposal is a $90,000 add-on.",
+   "refs": [
+    "PUB-LTR-0011-2026",
+    "GONG-9033#5",
+    "SF-OPP-006ORB000000044AAA"
+   ]
+  },
+  "GTM-0012": {
+   "rank": 3,
+   "slot": "ranked",
+   "scores": {
+    "A": 76,
+    "M": 87,
+    "R": 63,
+    "C": 92,
+    "P": 81
+   },
+   "action": {
+    "kind": "Rescue",
+    "title": "Re-engage Hannah Cole with a fix-first note, then propose the review"
+   },
+   "why": "Champion Hannah Cole has been silent for 47 days, weekly active schedulers fell 31%, and the $310,000 renewal is 84 days away.",
+   "refs": [
+    "GONG-8790#9",
+    "USAGE-0012-WAU",
+    "SF-CTR-00000412"
+   ]
+  },
+  "GTM-0002": {
+   "rank": 6,
+   "slot": "exploration",
+   "scores": {
+    "A": 82,
+    "M": 48,
+    "R": 25,
+    "C": 53,
+    "P": 63
+   },
+   "action": {
+    "kind": "Multithread",
+    "title": "Ask Elena Rossi for an introduction to the new CIO"
+   },
+   "why": "A new CIO, Priya Nandakumar, started 38 days ago and the company is hiring clinical scheduling analysts, but nobody at Acme has met her.",
+   "refs": [
+    "PUB-NEWS-0002-01",
+    "PUB-JOBS-0002"
+   ]
+  },
+  "GTM-0019": {
+   "rank": 5,
+   "slot": "held",
+   "scores": {
+    "A": 70,
+    "M": 69,
+    "R": 75,
+    "C": 92,
+    "P": 69
+   },
+   "action": {
+    "kind": "Expand",
+    "title": "Propose seats for the Midwest depots"
+   },
+   "why": "Seats are at 96% of contract and the Midwest depots asked to join after the pilot.",
+   "refs": [
+    "USAGE-0019-SEATS",
+    "GONG-9101#3"
+   ]
+  },
+  "GTM-0003": {
+   "rank": 7,
+   "slot": "verify",
+   "scores": {
+    "A": 72,
+    "M": 40,
+    "R": 13,
+    "C": 41,
+    "P": 54
+   },
+   "action": {
+    "kind": "Verify",
+    "title": "Confirm who \"Chris M.\" is and refresh the score"
+   },
+   "why": "Someone asked for the reporting module before year-end close, but the speaker is not matched to any CRM contact and the baseline score is 6 days old.",
+   "refs": [
+    "GONG-8981#2",
+    "GONG-8981#5"
+   ]
+  },
+  "GTM-0017": {
+   "rank": 21,
+   "slot": "watch",
+   "scores": {
+    "A": 74,
+    "M": 0,
+    "R": 25,
+    "C": 86,
+    "P": 0
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Set a watch for the network build finishing"
+   },
+   "why": "All 9 budget and pricing tracker hits were questions asked by our side, and the customer said nothing new is moving until the network build finishes next summer.",
+   "refs": [
+    "GONG-8955#3",
+    "GONG-8955#6"
+   ]
+  },
+  "GTM-0007": {
+   "rank": null,
+   "slot": "unscored",
+   "scores": {
+    "A": null,
+    "M": null,
+    "R": 0,
+    "C": 14,
+    "P": null
+   },
+   "action": {
+    "kind": "Research",
+    "title": "Fill in the basics so it can be scored"
+   },
+   "why": "Not scored: there is no employee count, no baseline score and only one contact with no title.",
+   "refs": [
+    "SF-ACC-001ORB000000007AAA"
+   ]
+  },
+  "GTM-0010": {
+   "rank": 24,
+   "slot": "deprioritized",
+   "scores": {
+    "A": 27,
+    "M": 0,
+    "R": 13,
+    "C": 56,
+    "P": 0
+   },
+   "action": {
+    "kind": "Deprioritize",
+    "title": "Skip this account for now"
+   },
+   "why": "140 employees and no field service operations put Kestrel outside the ideal customer profile.",
+   "refs": [
+    "SF-ACC-001ORB000000010AAA"
+   ]
+  },
+  "GTM-0013": {
+   "rank": 19,
+   "slot": "watch",
+   "scores": {
+    "A": 50,
+    "M": 2,
+    "R": 25,
+    "C": 78,
+    "P": 10
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent intent on 09-03 and engagement on 09-19.",
+   "refs": [
+    "INTENT-0013-2",
+    "ENG-0013-1"
+   ]
+  },
+  "GTM-0016": {
+   "rank": 22,
+   "slot": "verify",
+   "scores": {
+    "A": 59,
+    "M": 0,
+    "R": 25,
+    "C": 31,
+    "P": 0
+   },
+   "action": {
+    "kind": "Verify",
+    "title": "Check the data before acting"
+   },
+   "why": "Recent intent on 09-14.",
+   "refs": [
+    "INTENT-0016-1"
+   ]
+  },
+  "GTM-0005": {
+   "rank": 16,
+   "slot": "watch",
+   "scores": {
+    "A": 57,
+    "M": 6,
+    "R": 38,
+    "C": 55,
+    "P": 18
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent hiring on 10-07.",
+   "refs": [
+    "PUB-JOBS-0005-1"
+   ]
+  },
+  "GTM-0014": {
+   "rank": 15,
+   "slot": "watch",
+   "scores": {
+    "A": 56,
+    "M": 7,
+    "R": 13,
+    "C": 76,
+    "P": 20
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent engagement on 10-22.",
+   "refs": [
+    "ENG-0014-1"
+   ]
+  },
+  "GTM-0021": {
+   "rank": 17,
+   "slot": "watch",
+   "scores": {
+    "A": 49,
+    "M": 5,
+    "R": 25,
+    "C": 53,
+    "P": 16
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent hiring on 09-07 and intent on 09-20.",
+   "refs": [
+    "PUB-JOBS-0021-1",
+    "INTENT-0021-2"
+   ]
+  },
+  "GTM-0004": {
+   "rank": 20,
+   "slot": "watch",
+   "scores": {
+    "A": 56,
+    "M": 1,
+    "R": 25,
+    "C": 53,
+    "P": 7
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent intent on 09-17.",
+   "refs": [
+    "INTENT-0004-1"
+   ]
+  },
+  "GTM-0015": {
+   "rank": 13,
+   "slot": "watch",
+   "scores": {
+    "A": 63,
+    "M": 9,
+    "R": 25,
+    "C": 53,
+    "P": 24
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent intent on 10-27.",
+   "refs": [
+    "INTENT-0015-1"
+   ]
+  },
+  "GTM-0023": {
+   "rank": 10,
+   "slot": "watch",
+   "scores": {
+    "A": 69,
+    "M": 18,
+    "R": 13,
+    "C": 76,
+    "P": 35
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent hiring on 09-03 and hiring on 10-14.",
+   "refs": [
+    "PUB-JOBS-0023-3",
+    "PUB-JOBS-0023-1"
+   ]
+  },
+  "GTM-0009": {
+   "rank": 9,
+   "slot": "watch",
+   "scores": {
+    "A": 68,
+    "M": 19,
+    "R": 63,
+    "C": 80,
+    "P": 36
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent engagement on 10-15 and hiring on 10-22.",
+   "refs": [
+    "ENG-0009-2",
+    "PUB-JOBS-0009-1"
+   ]
+  },
+  "GTM-0018": {
+   "rank": 18,
+   "slot": "watch",
+   "scores": {
+    "A": 61,
+    "M": 3,
+    "R": 50,
+    "C": 55,
+    "P": 14
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent intent on 10-10 and intent on 09-12.",
+   "refs": [
+    "INTENT-0018-2",
+    "INTENT-0018-3"
+   ]
+  },
+  "GTM-0008": {
+   "rank": 14,
+   "slot": "watch",
+   "scores": {
+    "A": 58,
+    "M": 7,
+    "R": 13,
+    "C": 76,
+    "P": 20
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent intent on 10-12 and intent on 10-17.",
+   "refs": [
+    "INTENT-0008-1",
+    "INTENT-0008-3"
+   ]
+  },
+  "GTM-0020": {
+   "rank": 12,
+   "slot": "watch",
+   "scores": {
+    "A": 56,
+    "M": 11,
+    "R": 13,
+    "C": 76,
+    "P": 25
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent intent on 09-21 and engagement on 10-28.",
+   "refs": [
+    "INTENT-0020-2",
+    "ENG-0020-3"
+   ]
+  },
+  "GTM-0006": {
+   "rank": 8,
+   "slot": "watch",
+   "scores": {
+    "A": 68,
+    "M": 28,
+    "R": 25,
+    "C": 76,
+    "P": 44
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent engagement on 10-28 and hiring on 09-28.",
+   "refs": [
+    "ENG-0006-3",
+    "PUB-JOBS-0006-2"
+   ]
+  },
+  "GTM-0025": {
+   "rank": 11,
+   "slot": "watch",
+   "scores": {
+    "A": 69,
+    "M": 13,
+    "R": 13,
+    "C": 51,
+    "P": 30
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent intent on 10-27 and hiring on 10-05.",
+   "refs": [
+    "INTENT-0025-1",
+    "PUB-JOBS-0025-2"
+   ]
+  },
+  "GTM-0022": {
+   "rank": 23,
+   "slot": "watch",
+   "scores": {
+    "A": 57,
+    "M": 0,
+    "R": 38,
+    "C": 55,
+    "P": 0
+   },
+   "action": {
+    "kind": "Hold",
+    "title": "Watch for a stronger signal"
+   },
+   "why": "Recent intent on 09-08.",
+   "refs": [
+    "INTENT-0022-1"
+   ]
+  }
+ }
+}

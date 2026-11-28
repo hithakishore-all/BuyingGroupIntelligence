@@ -1,0 +1,9 @@
+node_modules/
+.env
+.keys/
+*.p8
+*.pem
+salesforce/exports/
+snowflake/08_sync_salesforce.sql
+.DS_Store
+*.log

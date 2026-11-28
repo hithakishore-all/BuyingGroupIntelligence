@@ -1,0 +1,26 @@
+{
+  "name": "buying-group-intelligence",
+  "version": "0.2.0",
+  "description": "Buying Group Intelligence: buying-group coverage, persona fit and stakeholder gaps for accepted accounts. Part of GTM Orbit, after Account Focus.",
+  "license": "Apache-2.0",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "offline": "node server.js --offline",
+    "slate": "node scripts/slate.js",
+    "fixtures": "node scripts/build-fixtures.js",
+    "engine-sql": "node scripts/build-engine-sql.js",
+    "sync-sql": "node scripts/build-sync-sql.js",
+    "demo": "node scripts/build-demo.js",
+    "build": "node scripts/build-fixtures.js && node scripts/build-engine-sql.js && node scripts/build-sync-sql.js --sample && node scripts/build-demo.js",
+    "test": "node --test test/engine.test.js test/service.test.js test/smoke.test.js"
+  },
+  "dependencies": {
+    "@slack/bolt": "5.1.0",
+    "dotenv": "18.0.8",
+    "express": "5.3.0",
+    "snowflake-sdk": "3.4.0"
+  }
+}

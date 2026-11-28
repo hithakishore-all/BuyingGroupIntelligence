@@ -1,0 +1,20 @@
+[
+ {
+  "account": "GTM-0024",
+  "person": null,
+  "decision": "accepted",
+  "reason": null,
+  "actor": "Alex Rivera",
+  "via": "seed",
+  "at": "2026-11-09T07:42:00Z"
+ },
+ {
+  "account": "GTM-0001",
+  "person": null,
+  "decision": "accepted",
+  "reason": null,
+  "actor": "Alex Rivera",
+  "via": "seed",
+  "at": "2026-11-09T07:44:00Z"
+ }
+]

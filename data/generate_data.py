@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Buying Group Intelligence: build every seed file from one place, so all systems agree.
+
+Inputs  (data/base/)  the fictional book shared with Account Focus and GTM Orbit:
+                      accounts, contacts, signals, config, and account_focus.json (today's picks and why-now,
+                      exported from Account Focus by app/scripts/import-account-focus.js).
+Outputs (generated):  data/seed/*.json        what the Node engine and tests read
+                      salesforce/seed.apex    anonymous Apex that loads the same accounts and contacts
+                      snowflake/04_seed.sql   loads the same records into Snowflake
+
+Run from the repo root:  python3 data/generate_data.py
+Re-running gives byte-identical files. All companies, people and numbers are fictional.
+"""
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.path.join(ROOT, 'data', 'base')
+SEED = os.path.join(ROOT, 'data', 'seed')
+MARK = 'Buying Group Intelligence demo'
+
+
+def read(name):
+    with open(os.path.join(BASE, name), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+
+
+def dump(obj):
+    return json.dumps(obj, indent=1, ensure_ascii=False) + '\n'
+
+
+accounts = read('accounts.json')
+contacts = read('contacts.json')
+signals = read('signals.json')
+config = read('config.json')
+account_focus = read('account_focus.json')
+
+# Settings this product adds to the shared config.
+config = dict(config)
+config.update({'product': 'Buying Group Intelligence', 'bgi_version': 'bgi_v0.2', 'max_recommended': 4})
+
+# Records that prove the eligibility rules (each one is named in the README's demo table).
+ELIGIBILITY_DEMO = [
+    {'id': '003ORB000000089AAA', 'account': 'GTM-0024', 'name': 'L. Ortega', 'title': 'VP, Service Ops', 'role': None,
+     'email': 'luis.ortega@keystoneelevator.example', 'last_engaged': None, 'opted_out': False, 'do_not_call': False,
+     '_demo': 'duplicate email of Luis Ortega: merged'},
+    {'id': '003ORB000000090AAA', 'account': 'GTM-0024', 'name': 'Service Desk', 'title': 'Service Desk', 'role': None,
+     'email': 'service@keystoneelevator.example', 'last_engaged': None, 'opted_out': False, 'do_not_call': False,
+     '_demo': 'shared inbox: suppressed'},
+    {'id': '003ORB000000117AAA', 'account': 'GTM-0011', 'name': 'Mark Dunn', 'title': 'IT Manager', 'role': None,
+     'email': 'mark.dunn@pacificcresthome.example', 'last_engaged': None, 'opted_out': False, 'do_not_call': False,
+     'email_bounced': True, '_demo': 'bounced email: suppressed'},
+    {'id': '003ORB000000091AAA', 'account': 'GTM-0024', 'name': 'Marco Bellini', 'title': 'Director of Field Dispatch', 'role': None,
+     'email': 'marco.bellini@keystoneelevator.example', 'last_engaged': None, 'opted_out': False, 'do_not_call': False,
+     '_demo': 'eligible but not recommended: the person a seller can swap in'},
+]
+known = {c['id'] for c in contacts}
+contacts = contacts + [c for c in ELIGIBILITY_DEMO if c['id'] not in known]
+
+# Scripted agent wording. Every claim is validated; the second has no evidence ID and is removed on purpose.
+drafts = [
+    {'account': 'GTM-0024', 'person': '003ORB000000081AAA',
+     'text': 'Named CFO in September, a week before the CEO announced the 12% service-cost program',
+     'refs': ['PUB-NEWS-0024-01', 'PUB-ER-0024-Q3']},
+    {'account': 'GTM-0024', 'person': '003ORB000000088AAA',
+     'text': 'Renee is leading the vendor consolidation and wants a decision this quarter', 'refs': []},
+    {'account': 'GTM-0012', 'person': '003ORB000000121AAA',
+     'text': 'Agreed to a follow-up review on the last call, then went quiet', 'refs': ['GONG-8790#9']},
+]
+
+# Starting state for the demo: the seller has already accepted two of today's picks.
+decisions = [
+    {'account': 'GTM-0024', 'person': None, 'decision': 'accepted', 'reason': None, 'actor': config['owner']['name'],
+     'via': 'seed', 'at': '2026-11-09T07:42:00Z'},
+    {'account': 'GTM-0001', 'person': None, 'decision': 'accepted', 'reason': None, 'actor': config['owner']['name'],
+     'via': 'seed', 'at': '2026-11-09T07:44:00Z'},
+]
+
+# ---- data/seed ----
+for name, obj in [('accounts.json', accounts), ('contacts.json', contacts), ('signals.json', signals),
+                  ('config.json', config), ('account_focus.json', account_focus), ('drafts.json', drafts),
+                  ('decisions.json', decisions)]:
+    write(os.path.join(SEED, name), dump(obj))
+
+
+# ---- salesforce/seed.apex ----
+def apex_str(s):
+    return "'" + str(s).replace('\\', '\\\\').replace("'", "\\'") + "'"
+
+
+TYPE = {'Customer': 'Customer - Direct', 'Prospect': 'Prospect'}
+COUNTRY = {'NA': 'US', 'EMEA': 'GB', 'APAC': 'AU'}
+lines = [
+    '// Buying Group Intelligence demo seed. Generated by data/generate_data.py. All data is fictional.',
+    "// Safe to re-run: it deletes only records it created (Account.Site = '%s')." % MARK,
+    '// Run: sf apex run --file salesforce/seed.apex --target-org <alias>',
+    'String MARK = %s;' % apex_str(MARK),
+    'List<Account> old = [SELECT Id FROM Account WHERE Site = :MARK];',
+    'delete [SELECT Id FROM Contact WHERE AccountId IN :old];',
+    'delete old;',
+    'Map<String, Account> acc = new Map<String, Account>();',
+]
+for a in accounts:
+    emp = 'null' if a.get('employees') is None else str(a['employees'])
+    lines.append("acc.put(%s, new Account(Name=%s, AccountNumber=%s, Site=MARK, Industry=%s, NumberOfEmployees=%s, Type=%s, BillingCountryCode=%s));" % (
+        apex_str(a['key']), apex_str(a['name']), apex_str(a['key']), apex_str(a.get('industry') or 'Other'), emp,
+        apex_str(TYPE.get(a['type'], 'Prospect')), apex_str(COUNTRY.get(a.get('region'), 'US'))))
+lines.append('insert acc.values();')
+lines.append('List<Contact> cons = new List<Contact>();')
+for c in contacts:
+    parts = c['name'].split(' ', 1)
+    first, last = (parts[0], parts[1]) if len(parts) == 2 else ('', parts[0])
+    desc = 'bgi_key=%s; bgi_role=%s; last_engaged=%s' % (c['id'], c.get('role') or '', c.get('last_engaged') or '')
+    fields = ['AccountId=acc.get(%s).Id' % apex_str(c['account']), 'FirstName=%s' % apex_str(first), 'LastName=%s' % apex_str(last),
+              'Title=%s' % apex_str(c.get('title') or ''), 'HasOptedOutOfEmail=%s' % ('true' if c.get('opted_out') else 'false'),
+              'DoNotCall=%s' % ('true' if c.get('do_not_call') else 'false'), 'Description=%s' % apex_str(desc)]
+    if c.get('email'):
+        fields.append('Email=%s' % apex_str(c['email']))
+    if c.get('email_bounced'):
+        fields.append("EmailBouncedReason='Mailbox does not exist (demo)'")
+        fields.append('EmailBouncedDate=DateTime.newInstance(2026, 11, 2)')
+    lines.append('cons.add(new Contact(%s));' % ', '.join(fields))
+lines.append('insert cons;')
+lines.append("System.debug('Buying Group Intelligence demo: ' + acc.size() + ' accounts, ' + cons.size() + ' contacts.');")
+write(os.path.join(ROOT, 'salesforce', 'seed.apex'), '\n'.join(lines) + '\n')
+
+
+# ---- snowflake/04_seed.sql ----
+def flatten_insert(table, key_expr, acct_expr, rows):
+    body = json.dumps(rows, ensure_ascii=False, separators=(',', ':'))
+    if '$$' in body:
+        raise SystemExit('seed data must not contain $$')
+    return ('TRUNCATE TABLE %s;\nINSERT INTO %s (K, ACCOUNT_KEY, DATA)\nSELECT %s, %s, f.value FROM TABLE(FLATTEN(INPUT => PARSE_JSON($$%s$$))) f;\n'
+            % (table, table, key_expr, acct_expr, body))
+
+
+sql = [
+    '-- Buying Group Intelligence · 04 seed. Generated by data/generate_data.py. Fictional data only.',
+    '-- Safe to re-run: each table is emptied first.',
+    'USE ROLE BGI_ADMIN;', 'USE WAREHOUSE BGI_WH;', 'USE SCHEMA BUYING_GROUP_INTEL.CORE;', '',
+    flatten_insert('BGI_ACCOUNT', 'f.value:key::STRING', 'f.value:key::STRING', accounts),
+    flatten_insert('BGI_CONTACT', 'f.value:id::STRING', 'f.value:account::STRING', contacts),
+    flatten_insert('BGI_SIGNAL', 'f.value:ref::STRING', 'f.value:account::STRING', signals),
+    flatten_insert('BGI_DRAFT', "f.value:account::STRING || '|' || f.value:person::STRING || '|' || f.index", 'f.value:account::STRING', drafts),
+    'TRUNCATE TABLE BGI_ACCOUNT_FOCUS;',
+    'INSERT INTO BGI_ACCOUNT_FOCUS (DATA, SOURCE) SELECT PARSE_JSON($$%s$$), \'seed export\';' % json.dumps(account_focus, ensure_ascii=False, separators=(',', ':')),
+    '',
+    'TRUNCATE TABLE BGI_CONFIG;',
+    'INSERT INTO BGI_CONFIG (K, V) SELECT f.key, TO_JSON(f.value) FROM TABLE(FLATTEN(INPUT => PARSE_JSON($$%s$$))) f;'
+    % json.dumps(config, ensure_ascii=False, separators=(',', ':')),
+    '',
+    '-- Demo starting state: two accepted accounts. Later decisions are appended by the app.',
+    'DELETE FROM BGI_DECISION WHERE VIA = \'seed\';',
+    'INSERT INTO BGI_DECISION (ACCOUNT_KEY, PERSON_ID, DECISION, REASON, ACTOR, VIA, AT)',
+    'SELECT f.value:account::STRING, f.value:person::STRING, f.value:decision::STRING, f.value:reason::STRING, f.value:actor::STRING, '
+    "f.value:via::STRING, TO_TIMESTAMP_NTZ(REPLACE(f.value:at::STRING, 'Z', '')) FROM TABLE(FLATTEN(INPUT => PARSE_JSON($$%s$$))) f;"
+    % json.dumps(decisions, ensure_ascii=False, separators=(',', ':')),
+    '',
+]
+write(os.path.join(ROOT, 'snowflake', '04_seed.sql'), '\n'.join(sql))
+
+print('Wrote data/seed (%d accounts, %d contacts, %d signals), salesforce/seed.apex, snowflake/04_seed.sql'
+      % (len(accounts), len(contacts), len(signals)))
