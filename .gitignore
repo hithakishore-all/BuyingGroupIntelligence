@@ -7,3 +7,5 @@ salesforce/exports/
 postgres/06_sync_salesforce.sql
 .DS_Store
 *.log
+# walkthrough recordings (frames and the encoded video)
+scripts/video/out/

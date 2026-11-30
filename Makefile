@@ -1,5 +1,5 @@
 # Buying Group Intelligence · common tasks. Run from the repo root.
-.PHONY: install offline start test data build slate db engine
+.PHONY: install offline start test data build slate db engine video
 
 install:   ## install app dependencies
 	cd app && npm ci
@@ -28,3 +28,6 @@ db:        ## create the Postgres schema, load the data and build a run (needs a
 
 engine:    ## rebuild the buying groups in Postgres
 	cd app && npm run engine
+
+video:     ## re-record the captioned walkthrough (needs Playwright + ffmpeg; ORBIT=<GTM Orbit's orbit/ folder> films the real hand-off)
+	BGI_ORBIT_DIR=$(ORBIT) python3 scripts/video/record.py

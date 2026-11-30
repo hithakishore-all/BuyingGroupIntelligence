@@ -6,6 +6,8 @@ Account Focus tells a seller *which accounts* deserve attention today and *why n
 
 **Which accounts → Why now → Who to contact → What to do next → Execute through GTM Orbit**
 
+**[Watch the 3-minute walkthrough](https://hithakishore-all.github.io/buying-group-intelligence/)** (no sound, captioned, with chapters) · **[Try the live demo](https://hithakishore-all.github.io/buying-group-intelligence/#GTM-0024)**
+
 ![The cockpit: the next step, the decision chain and Keystone Elevator's account priority](docs/screenshots/cockpit.png)
 
 ![Who to contact: readiness, the role-coloured seat map and the empty seats](docs/screenshots/who-to-contact.png)
@@ -288,6 +290,7 @@ data/
   generate_data.py       builds data/seed, salesforce/seed.apex, postgres/03_seed.sql
   seed/                  generated
 demo/index.html          self-contained cockpit for GitHub Pages (generated)
+scripts/video/           records the captioned walkthrough from the real app (make video) and builds the site page
 salesforce/seed.apex     fictional accounts and contacts (generated)
 scripts/export-salesforce.sh
 postgres/01…06           schema, views, seed, app role, checks, Salesforce sync
