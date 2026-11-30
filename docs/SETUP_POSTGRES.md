@@ -82,7 +82,7 @@ Run this after you change data in Postgres or run the Salesforce sync. The cockp
 On a Mac or Linux machine, add a cron line (`crontab -e`) to rebuild at 6:15 each weekday, after Account Focus's 6:00 run:
 
 ```
-15 6 * * 1-5 cd /path/to/buying_group_intelligence/app && /usr/local/bin/npm run engine >> /tmp/bgi-engine.log 2>&1
+15 6 * * 1-5 cd /path/to/BuyingGroupIntelligence/app && /usr/local/bin/npm run engine >> /tmp/bgi-engine.log 2>&1
 ```
 
 The demo date stays pinned to 9 Nov 2026 until you change it:

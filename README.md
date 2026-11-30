@@ -100,15 +100,15 @@ Buying Group Intelligence sits between Account Focus and execution in GTM Orbit,
 You need [Node.js 20 or newer](https://nodejs.org/) and git.
 
 ```bash
-git clone https://github.com/hithakishore-all/buying_group_intelligence.git
-cd buying_group_intelligence/app
+git clone https://github.com/hithakishore-all/BuyingGroupIntelligence.git
+cd BuyingGroupIntelligence/app
 npm ci
 npm run offline
 ```
 
 Open **http://127.0.0.1:3300**. Keystone Elevator opens first, already accepted.
 
-No git? Download the ZIP from the green **Code** button on GitHub, unzip it, and run the last three commands in the `app` folder. No Node at all? Open [`demo/index.html`](demo/index.html) in a browser: the same cockpit with the data built in, no server needed.
+No git? Download the ZIP from the green **Code** button on GitHub, unzip it (the folder is `BuyingGroupIntelligence-main`), and run the last two commands in its `app` folder. No Node at all? Open [`demo/index.html`](demo/index.html) in a browser: the same cockpit with the data built in, no server needed.
 
 ## Ways to run it
 
