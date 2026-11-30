@@ -15,14 +15,37 @@
     <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div><strong>Buying Group Intelligence</strong><div class="tagline">Buying-group coverage, persona fit and stakeholder gaps, inside GTM Orbit</div></div>
   </div>
-  <div class="top-right"><span id="today"></span><button class="btn small ghost" id="reset" title="Clear your decisions in this demo">Reset demo</button></div>
+  <div class="top-right"><span class="proto" title="A working prototype. Every company, person and record is fictional sample data.">Prototype, sample data</span><span id="today"></span><button class="btn small" id="sources-btn">Data sources</button><button class="btn small ghost" id="reset" title="Clear your decisions in this demo">Reset demo</button></div>
 </header>
 <main class="layout">
   <nav class="list" aria-label="Accounts"><ul id="accounts"></ul></nav>
   <section class="detail" id="detail" aria-live="polite"></section>
 </main>
+<dialog id="sources" class="sources" aria-labelledby="sources-title">
+  <div class="dlg-head"><h2 id="sources-title">Where these people come from</h2><button class="btn small ghost" id="sources-close" aria-label="Close">Close</button></div>
+  <p class="dlg-lead">Buying Group Intelligence works with the systems a revenue team already has. Your own CRM and conversations come first; outside contact data is used only to fill seats that are still empty.</p>
+  <div class="dlg-table-wrap"><table class="src-table">
+    <thead><tr><th>Source</th><th>What it adds</th><th>In this prototype</th><th>For example</th></tr></thead>
+    <tbody>
+      <tr><td><b>CRM contacts</b></td><td>Names, titles, roles the rep assigned, opt-outs and bounces</td><td><span class="live">Live, sample data</span></td><td>Salesforce, HubSpot, Microsoft Dynamics</td></tr>
+      <tr><td><b>Call and meeting recordings</b></td><td>Who joined, who spoke, and what they asked about: budget, security, process</td><td><span class="live">Live, sample data</span></td><td>Gong, Chorus, Zoom</td></tr>
+      <tr><td><b>Public news</b></td><td>New executives and leadership changes, before they reach the CRM</td><td><span class="live">Live, sample data</span></td><td>Press releases, earnings calls, leadership pages</td></tr>
+      <tr><td><b>Account priority and why now</b></td><td>Which accounts to work today, with the cited reason</td><td><span class="live">Live, from Account Focus</span></td><td>Account Focus in GTM Orbit</td></tr>
+      <tr><td><b>Calendar and email</b></td><td>Who meets, replies and gets copied in</td><td><span class="next-up">Planned</span></td><td>Google Workspace, Microsoft 365</td></tr>
+      <tr><td><b>Contact data providers</b></td><td>New people for empty seats, with verified email and phone, checked in order until one matches</td><td><span class="next-up">Planned, empty seats only</span></td><td>ZoomInfo, Apollo, Clay, Demandbase</td></tr>
+      <tr><td><b>Job changes and intent</b></td><td>Former champions who moved to an account, and people researching the category</td><td><span class="next-up">Planned</span></td><td>UserGems, Common Room, 6sense</td></tr>
+      <tr><td><b>Product usage</b></td><td>Admins and power users at existing customers</td><td><span class="next-up">Planned</span></td><td>Your product analytics</td></tr>
+    </tbody></table></div>
+  <ul class="dlg-rules">
+    <li>People who opted out, bounced, left the company or are a shared inbox are shown with the reason and never recommended.</li>
+    <li>Duplicate records are merged; a speaker who can't be matched to a record is marked to confirm first.</li>
+    <li>Every reason shown for a person cites the record, call or news item behind it.</li>
+    <li>No personal information is inferred. Roles come from job titles, rep assignments and what people said about the purchase.</li>
+  </ul>
+  <p class="dlg-note">This is a prototype. Every company, person and record in it is fictional sample data.</p>
+</dialog>
 <div id="toast" class="toast" role="status" hidden></div>
-<footer class="foot">All companies, people and numbers are fictional. Emails use the <code>.example</code> domain.</footer>
+<footer class="foot">Prototype. All companies, people and numbers are fictional sample data; emails use the <code>.example</code> domain. People come from CRM contacts, call recordings and public news; see Data sources.</footer>
 <script src="service.js"></script>
 <script src="app.js"></script>
 </body>

@@ -15,6 +15,7 @@ Account Focus tells a seller *which accounts* deserve attention today and *why n
 ## Contents
 
 - [Why this exists](#why-this-exists)
+- [Where contacts come from](#where-contacts-come-from)
 - [Try it in 2 minutes, no accounts needed](#try-it-in-2-minutes-no-accounts-needed)
 - [Ways to run it](#ways-to-run-it)
 - [Using the web cockpit](#using-the-web-cockpit)
@@ -56,6 +57,25 @@ Everyone sells contacts. Buying Group Intelligence sells **coverage**: which sea
 | Four, not forty | Up to four people to act on now; the full template stays visible as coverage |
 | Numbers are deterministic | A model may add wording, never set a score |
 | The seller decides | Nothing is sent to a buyer from here; GTM Orbit drafts and the seller approves |
+
+## Where contacts come from
+
+This is a prototype: every company, person and record is fictional sample data. It is built to work with the systems a revenue team already runs. Your own CRM and conversations come first; outside contact data only fills seats that are still empty. The cockpit shows the same table under **Data sources**, and each person card shows where that person was found.
+
+| Source | What it adds | In this prototype | For example |
+| --- | --- | --- | --- |
+| CRM contacts | Names, titles, roles the rep assigned, opt-outs and bounces | Live, sample data | Salesforce, HubSpot, Microsoft Dynamics |
+| Call and meeting recordings | Who joined, who spoke, and what they asked about | Live, sample data | Gong, Chorus, Zoom |
+| Public news | New executives and leadership changes, before they reach the CRM | Live, sample data | Press releases, earnings calls, leadership pages |
+| Account priority and why now | Which accounts to work today, with the cited reason | Live, from Account Focus | Account Focus in GTM Orbit |
+| Calendar and email | Who meets, replies and gets copied in | Planned | Google Workspace, Microsoft 365 |
+| Contact data providers | New people for empty seats, with verified email and phone, checked in order until one matches | Planned, empty seats only | ZoomInfo, Apollo, Clay, Demandbase |
+| Job changes and intent | Former champions who moved to an account, and people researching the category | Planned | UserGems, Common Room, 6sense |
+| Product usage | Admins and power users at existing customers | Planned | Your product analytics |
+
+![Data sources in the cockpit](docs/screenshots/data-sources.png)
+
+The rules are the same whichever sources are connected: opted-out, bounced, departed and shared-inbox records are never recommended; duplicates are merged; every reason cites the record, call or news item behind it; and nothing personal is inferred.
 
 ## Try it in 2 minutes, no accounts needed
 
@@ -276,7 +296,7 @@ Everything else: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 **Has live mode been tested?** Yes, on Postgres 16: the test suite loads the schema, builds a run that matches the offline run exactly, logs in as the least-privilege `bgi_app` role and walks the whole decision chain. It hasn't been run on Neon or Supabase specifically. The Slack bot's layouts are tested, but the bot hasn't been run against a live workspace.
 
-**Where do new contacts come from?** Today: Salesforce, call speakers and public news in the demo data. Contact providers (Apollo, ZoomInfo, Clay) are the next step, behind a waterfall that only runs for empty seats.
+**Where do new contacts come from?** In the prototype: CRM contacts, call recordings and public news, all sample data. Contact data providers are the next step, checked in order and only for empty seats. See [Where contacts come from](#where-contacts-come-from).
 
 **Why up to four?** Sellers act on a short list; the full template stays visible as coverage. Whether four should scale by segment is an open question.
 

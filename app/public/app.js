@@ -5,6 +5,7 @@
    service in the browser over a snapshot and keeps your clicks in this browser only. */
 (function () {
   const STATE = { keep_warm: 'Keep warm', reach_out: 'Reach out', confirm: 'Confirm first', gap: 'Empty seat', connector: 'Connector', chosen: 'Chosen by you' };
+  const SOURCE = { crm: 'CRM record', call: 'Call recording', public: 'Public news' };
   const GATE = { accepted: 'Accepted', not_now: 'Not now', awaiting: 'Needs your call', not_picked: null };
   const VERDICT_COLOR = { ready: 'var(--good)', partial: 'var(--warn)', not_ready: 'var(--bad)' };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -130,13 +131,18 @@
       <div class="seats">${seats}</div>
       <div class="legend"><span><i style="background:var(--good)"></i>Engaged in the last 60 days</span><span><i style="background:var(--primary)"></i>Known, reach out</span><span><i style="background:var(--warn)"></i>Confirm who this is</span><span><i style="background:var(--bad)"></i>Empty seat</span></div>
       ${a.what.length ? `<div class="gaps">${a.what.map((g) => `<div class="gapcard" style="${rc(g.role)}"><span class="tag">Empty</span><div><div class="t">${esc(g.label)}${g.second ? ' (2nd)' : ''}</div><div class="l">Look for: ${esc(g.look_for)}</div><div class="p">${esc(g.path)}</div></div></div>`).join('')}</div>` : ''}</div>`;
-    const who = `<div class="sub" id="who"><h3>Who should you reach first?</h3><p class="hint">Up to ${cockpit.max_recommended} people, in the order to approach them. Every reason links to its evidence.</p>
+    const counts = a.people.reduce((m, p) => { p.sources.forEach((s) => { m[s] = (m[s] || 0) + 1; }); return m; }, {});
+    const NOUN = { crm: ['CRM record', 'CRM records'], call: ['call recording', 'call recordings'], public: ['news item', 'news items'] };
+    const found = Object.keys(NOUN).filter((k) => counts[k]).map((k) => `<b>${counts[k]}</b> ${NOUN[k][counts[k] === 1 ? 0 : 1]}`);
+    const strip = `<div class="source-strip"><span>These people were found in ${found.length > 1 ? found.slice(0, -1).join(', ') + ' and ' + found.slice(-1) : found.join('')}. Contact data providers will fill empty seats next.</span><button class="linkish" data-sources>See all data sources</button></div>`;
+    const who = `<div class="sub" id="who"><h3>Who should you reach first?</h3><p class="hint">Up to ${cockpit.max_recommended} people, in the order to approach them. Every reason links to its evidence.</p>${strip}
       <div class="who">${a.who.map((w) => person(a, w)).join('') || '<div class="lockmsg">Nobody eligible yet. Start with the empty seats above.</div>'}</div>
       <details class="everyone"><summary>See everyone we found (${a.people.length})</summary>${peopleTable(a)}</details></div>`;
     return sec('s3', 3, 'Who to contact', 'Readiness, gaps and recommended people', `${a.who.length} recommended, ${r.gaps} empty seat${r.gaps === 1 ? '' : 's'}`, whether + what + who);
   }
 
   function person(a, w) {
+    person.sources = Object.fromEntries(a.people.map((p) => [p.id, p.sources]));
     const st = w.decision || {};
     const sel = st.decision === 'selected', rej = st.decision === 'rejected';
     const swaps = a.people.filter((x) => !x.blocked && !a.who.some((y) => y.person === x.id));
@@ -148,6 +154,7 @@
         <div class="ptitle">${esc(w.title || 'No title on record')}</div>
         <div class="status-row"><span class="rolepill">${esc(w.role_label)}${w.seat ? '' : ', no seat'}</span><span class="state ${esc(w.state)}">${STATE[w.state] || esc(w.state)}</span>${w.path ? `<span class="nextstep">${esc(w.path)}</span>` : ''}
           ${sel ? '<span class="decided sel">✓ Selected</span>' : rej ? `<span class="decided rej">Not now: ${esc(st.reason)}</span>` : ''}</div>
+        <div class="found">Found in ${(person.sources[w.person] || []).map((s) => `<span class="src-chip">${esc(SOURCE[s] || s)}</span>`).join('')}</div>
         <div class="why"><details><summary>Why ${esc(w.name.split(' ')[0])}, with ${claims.length} cited reason${claims.length === 1 ? '' : 's'}</summary>
           <ul>${claims.map((c) => `<li>${esc(c.text)}${c.refs.map((r) => `<span class="ref">${esc(r)}</span>`).join('')}</li>`).join('')}</ul></details></div>
         <div class="pacts">
@@ -163,7 +170,7 @@
     return `<table><thead><tr><th>Person</th><th>Role</th><th>Found in</th><th>Score</th><th>Status</th></tr></thead><tbody>${a.people.map((p) => `<tr>
       <td><b>${esc(p.name)}</b><br><span class="q">${esc(p.title || 'No title')}</span></td>
       <td>${p.role ? `<span class="rolepill" style="${rc(p.role)}">${esc(p.role_label)}</span>` : '–'}<br><span class="q">${p.role_confidence ? Math.round(p.role_confidence * 100) + '% sure, from ' + esc(p.role_basis) : ''}</span></td>
-      <td>${p.sources.map((s) => `<span class="tchip">${esc({ crm: 'Salesforce', call: 'Calls', public: 'News' }[s] || s)}</span>`).join('')}</td>
+      <td>${p.sources.map((s) => `<span class="tchip">${esc(SOURCE[s] || s)}</span>`).join('')}</td>
       <td class="num">${p.score == null ? '–' : p.score}${p.caps.length ? `<br><span class="q">${esc(p.caps[0])}</span>` : ''}</td>
       <td>${p.blocked ? `<span class="tchip bad">${esc(p.blocked)}</span>` : a.who.some((w) => w.person === p.id) ? '<span class="tchip acc">Recommended</span>' : p.on_slate ? '<span class="tchip">In buying group</span>' : '<span class="tchip">Eligible</span>'}${p.identity === 'unverified' ? '<span class="tchip warn">Unconfirmed identity</span>' : ''}</td></tr>`).join('')}</tbody></table>`;
   }
@@ -186,6 +193,8 @@
         ${h ? `<div class="note ${h.orbit && h.orbit.status === 'started' ? 'ok' : 'warn'}">${esc(h.orbit ? h.orbit.message : 'Hand-off saved.')}</div>` : ''}
         ${mine.length ? `<div class="log">${mine.map((l) => `<div><b>${esc(String(l.at).replace('T', ' ').slice(0, 16))}</b> ${esc(l.detail.slice(a.account.name.length + 3))}</div>`).join('')}</div>` : ''}</div>`);
   }
+
+  function openSources() { const dlg = $('sources'); try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
 
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 4000); }
 
@@ -229,6 +238,7 @@
     on('[data-act=reject]', 'change', (ev) => { if (ev.target.value) act(api.decideContact(k, pid(ev.target), { decision: 'rejected', reason: ev.target.value }), k); });
     on('[data-act=swap]', 'change', (ev) => { if (ev.target.value) act(api.decideContact(k, pid(ev.target), { decision: 'rejected', reason: 'Swapped', swap_for: ev.target.value }), k); });
     on('[data-act=orbit]', 'click', doOrbit);
+    on('[data-sources]', 'click', openSources);
     on('[data-jump]', 'click', (ev) => jump(ev.currentTarget.dataset.jump));
     on('[data-next]', 'click', (ev) => {
       const n = ev.currentTarget.dataset.next;
@@ -240,7 +250,10 @@
     api = window.BGI_SNAPSHOT ? demoApi(window.BGI_SNAPSHOT) : httpApi();
     try {
       [cockpit, reasons] = await Promise.all([api.cockpit(), api.reasons()]);
-      $('today').textContent = 'Data as of ' + new Date(cockpit.as_of + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + (window.BGI_SNAPSHOT ? ', sample data' : '');
+      $('today').textContent = 'Data as of ' + new Date(cockpit.as_of + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '';
+      $('sources-btn').addEventListener('click', openSources);
+      $('sources-close').addEventListener('click', () => $('sources').close());
+      $('sources').addEventListener('click', (e) => { if (e.target === $('sources')) $('sources').close(); });
       const reset = $('reset');
       if (reset && api.mode && (await api.mode()) === 'live') reset.hidden = true;
       if (reset) reset.addEventListener('click', () => api.reset().then(() => api.cockpit()).then((c) => { cockpit = c; lastHandoff = {}; select(current); toast('Demo reset.'); }));

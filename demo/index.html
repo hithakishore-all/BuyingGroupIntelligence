@@ -254,6 +254,31 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
   .ready { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .chain .lab { font-size: 0.7rem; } .top .tagline, #today { display: none; } .top { padding: 10px 16px; } .next { flex-wrap: wrap; } }
+
+/* prototype label and the data sources dialog */
+.proto { font-size: 0.74rem; font-weight: 600; color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.sources { width: min(980px, 94vw); max-height: 88vh; border: 0; border-radius: 16px; padding: 0; color: var(--ink); box-shadow: 0 24px 64px rgba(23, 32, 58, 0.3); }
+.sources::backdrop { background: rgba(23, 32, 58, 0.45); }
+.dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px 0; }
+.dlg-head h2 { margin: 0; font-size: 1.3rem; letter-spacing: -0.01em; }
+.dlg-lead { margin: 8px 24px 16px; color: var(--ink-2); max-width: 75ch; }
+.dlg-table-wrap { overflow-x: auto; margin: 0 24px; border: 1px solid var(--line); border-radius: 12px; }
+.src-table { margin: 0; font-size: 0.86rem; }
+.src-table th { background: var(--canvas); }
+.src-table td:nth-child(3) { white-space: nowrap; }
+.src-table td:last-child { color: var(--ink-2); }
+.live, .next-up { font-size: 0.74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.live { background: var(--good-soft); color: var(--good); }
+.next-up { background: var(--canvas); color: var(--ink-2); border: 1px solid var(--line); }
+.dlg-rules { margin: 16px 24px 0; padding-left: 18px; color: var(--ink-2); font-size: 0.88rem; display: grid; gap: 4px; }
+.dlg-note { margin: 14px 24px 22px; font-size: 0.84rem; color: var(--warn); font-weight: 500; }
+.found { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; font-size: 0.78rem; color: var(--ink-3); }
+.src-chip { font-size: 0.72rem; border-radius: 6px; padding: 1px 7px; background: var(--canvas); color: var(--ink-2); border: 1px solid var(--line); }
+.source-strip { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 14px; border-radius: 10px; background: var(--canvas); font-size: 0.85rem; color: var(--ink-2); }
+.source-strip b { color: var(--ink); }
+.linkish { all: unset; cursor: pointer; color: var(--primary-2); font-weight: 500; }
+.linkish:focus-visible { outline: 2px solid var(--primary); border-radius: 4px; }
+@media (max-width: 760px) { .proto { display: none; } }
 </style>
 </head>
 <body>
@@ -262,14 +287,37 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
     <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div><strong>Buying Group Intelligence</strong><div class="tagline">Buying-group coverage, persona fit and stakeholder gaps, inside GTM Orbit</div></div>
   </div>
-  <div class="top-right"><span id="today"></span><button class="btn small ghost" id="reset" title="Clear your decisions in this demo">Reset demo</button></div>
+  <div class="top-right"><span class="proto" title="A working prototype. Every company, person and record is fictional sample data.">Prototype, sample data</span><span id="today"></span><button class="btn small" id="sources-btn">Data sources</button><button class="btn small ghost" id="reset" title="Clear your decisions in this demo">Reset demo</button></div>
 </header>
 <main class="layout">
   <nav class="list" aria-label="Accounts"><ul id="accounts"></ul></nav>
   <section class="detail" id="detail" aria-live="polite"></section>
 </main>
+<dialog id="sources" class="sources" aria-labelledby="sources-title">
+  <div class="dlg-head"><h2 id="sources-title">Where these people come from</h2><button class="btn small ghost" id="sources-close" aria-label="Close">Close</button></div>
+  <p class="dlg-lead">Buying Group Intelligence works with the systems a revenue team already has. Your own CRM and conversations come first; outside contact data is used only to fill seats that are still empty.</p>
+  <div class="dlg-table-wrap"><table class="src-table">
+    <thead><tr><th>Source</th><th>What it adds</th><th>In this prototype</th><th>For example</th></tr></thead>
+    <tbody>
+      <tr><td><b>CRM contacts</b></td><td>Names, titles, roles the rep assigned, opt-outs and bounces</td><td><span class="live">Live, sample data</span></td><td>Salesforce, HubSpot, Microsoft Dynamics</td></tr>
+      <tr><td><b>Call and meeting recordings</b></td><td>Who joined, who spoke, and what they asked about: budget, security, process</td><td><span class="live">Live, sample data</span></td><td>Gong, Chorus, Zoom</td></tr>
+      <tr><td><b>Public news</b></td><td>New executives and leadership changes, before they reach the CRM</td><td><span class="live">Live, sample data</span></td><td>Press releases, earnings calls, leadership pages</td></tr>
+      <tr><td><b>Account priority and why now</b></td><td>Which accounts to work today, with the cited reason</td><td><span class="live">Live, from Account Focus</span></td><td>Account Focus in GTM Orbit</td></tr>
+      <tr><td><b>Calendar and email</b></td><td>Who meets, replies and gets copied in</td><td><span class="next-up">Planned</span></td><td>Google Workspace, Microsoft 365</td></tr>
+      <tr><td><b>Contact data providers</b></td><td>New people for empty seats, with verified email and phone, checked in order until one matches</td><td><span class="next-up">Planned, empty seats only</span></td><td>ZoomInfo, Apollo, Clay, Demandbase</td></tr>
+      <tr><td><b>Job changes and intent</b></td><td>Former champions who moved to an account, and people researching the category</td><td><span class="next-up">Planned</span></td><td>UserGems, Common Room, 6sense</td></tr>
+      <tr><td><b>Product usage</b></td><td>Admins and power users at existing customers</td><td><span class="next-up">Planned</span></td><td>Your product analytics</td></tr>
+    </tbody></table></div>
+  <ul class="dlg-rules">
+    <li>People who opted out, bounced, left the company or are a shared inbox are shown with the reason and never recommended.</li>
+    <li>Duplicate records are merged; a speaker who can't be matched to a record is marked to confirm first.</li>
+    <li>Every reason shown for a person cites the record, call or news item behind it.</li>
+    <li>No personal information is inferred. Roles come from job titles, rep assignments and what people said about the purchase.</li>
+  </ul>
+  <p class="dlg-note">This is a prototype. Every company, person and record in it is fictional sample data.</p>
+</dialog>
 <div id="toast" class="toast" role="status" hidden></div>
-<footer class="foot">All companies, people and numbers are fictional. Emails use the <code>.example</code> domain.</footer>
+<footer class="foot">Prototype. All companies, people and numbers are fictional sample data; emails use the <code>.example</code> domain. People come from CRM contacts, call recordings and public news; see Data sources.</footer>
 <script>
 /* Buying Group Intelligence service: the rules for seller actions, shared by the web server, the Slack bot
    and the offline demo page (this file also runs in the browser; it has no dependencies).
@@ -458,6 +506,7 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
    service in the browser over a snapshot and keeps your clicks in this browser only. */
 (function () {
   const STATE = { keep_warm: 'Keep warm', reach_out: 'Reach out', confirm: 'Confirm first', gap: 'Empty seat', connector: 'Connector', chosen: 'Chosen by you' };
+  const SOURCE = { crm: 'CRM record', call: 'Call recording', public: 'Public news' };
   const GATE = { accepted: 'Accepted', not_now: 'Not now', awaiting: 'Needs your call', not_picked: null };
   const VERDICT_COLOR = { ready: 'var(--good)', partial: 'var(--warn)', not_ready: 'var(--bad)' };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -583,13 +632,18 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
       <div class="seats">${seats}</div>
       <div class="legend"><span><i style="background:var(--good)"></i>Engaged in the last 60 days</span><span><i style="background:var(--primary)"></i>Known, reach out</span><span><i style="background:var(--warn)"></i>Confirm who this is</span><span><i style="background:var(--bad)"></i>Empty seat</span></div>
       ${a.what.length ? `<div class="gaps">${a.what.map((g) => `<div class="gapcard" style="${rc(g.role)}"><span class="tag">Empty</span><div><div class="t">${esc(g.label)}${g.second ? ' (2nd)' : ''}</div><div class="l">Look for: ${esc(g.look_for)}</div><div class="p">${esc(g.path)}</div></div></div>`).join('')}</div>` : ''}</div>`;
-    const who = `<div class="sub" id="who"><h3>Who should you reach first?</h3><p class="hint">Up to ${cockpit.max_recommended} people, in the order to approach them. Every reason links to its evidence.</p>
+    const counts = a.people.reduce((m, p) => { p.sources.forEach((s) => { m[s] = (m[s] || 0) + 1; }); return m; }, {});
+    const NOUN = { crm: ['CRM record', 'CRM records'], call: ['call recording', 'call recordings'], public: ['news item', 'news items'] };
+    const found = Object.keys(NOUN).filter((k) => counts[k]).map((k) => `<b>${counts[k]}</b> ${NOUN[k][counts[k] === 1 ? 0 : 1]}`);
+    const strip = `<div class="source-strip"><span>These people were found in ${found.length > 1 ? found.slice(0, -1).join(', ') + ' and ' + found.slice(-1) : found.join('')}. Contact data providers will fill empty seats next.</span><button class="linkish" data-sources>See all data sources</button></div>`;
+    const who = `<div class="sub" id="who"><h3>Who should you reach first?</h3><p class="hint">Up to ${cockpit.max_recommended} people, in the order to approach them. Every reason links to its evidence.</p>${strip}
       <div class="who">${a.who.map((w) => person(a, w)).join('') || '<div class="lockmsg">Nobody eligible yet. Start with the empty seats above.</div>'}</div>
       <details class="everyone"><summary>See everyone we found (${a.people.length})</summary>${peopleTable(a)}</details></div>`;
     return sec('s3', 3, 'Who to contact', 'Readiness, gaps and recommended people', `${a.who.length} recommended, ${r.gaps} empty seat${r.gaps === 1 ? '' : 's'}`, whether + what + who);
   }
 
   function person(a, w) {
+    person.sources = Object.fromEntries(a.people.map((p) => [p.id, p.sources]));
     const st = w.decision || {};
     const sel = st.decision === 'selected', rej = st.decision === 'rejected';
     const swaps = a.people.filter((x) => !x.blocked && !a.who.some((y) => y.person === x.id));
@@ -601,6 +655,7 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
         <div class="ptitle">${esc(w.title || 'No title on record')}</div>
         <div class="status-row"><span class="rolepill">${esc(w.role_label)}${w.seat ? '' : ', no seat'}</span><span class="state ${esc(w.state)}">${STATE[w.state] || esc(w.state)}</span>${w.path ? `<span class="nextstep">${esc(w.path)}</span>` : ''}
           ${sel ? '<span class="decided sel">✓ Selected</span>' : rej ? `<span class="decided rej">Not now: ${esc(st.reason)}</span>` : ''}</div>
+        <div class="found">Found in ${(person.sources[w.person] || []).map((s) => `<span class="src-chip">${esc(SOURCE[s] || s)}</span>`).join('')}</div>
         <div class="why"><details><summary>Why ${esc(w.name.split(' ')[0])}, with ${claims.length} cited reason${claims.length === 1 ? '' : 's'}</summary>
           <ul>${claims.map((c) => `<li>${esc(c.text)}${c.refs.map((r) => `<span class="ref">${esc(r)}</span>`).join('')}</li>`).join('')}</ul></details></div>
         <div class="pacts">
@@ -616,7 +671,7 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
     return `<table><thead><tr><th>Person</th><th>Role</th><th>Found in</th><th>Score</th><th>Status</th></tr></thead><tbody>${a.people.map((p) => `<tr>
       <td><b>${esc(p.name)}</b><br><span class="q">${esc(p.title || 'No title')}</span></td>
       <td>${p.role ? `<span class="rolepill" style="${rc(p.role)}">${esc(p.role_label)}</span>` : '–'}<br><span class="q">${p.role_confidence ? Math.round(p.role_confidence * 100) + '% sure, from ' + esc(p.role_basis) : ''}</span></td>
-      <td>${p.sources.map((s) => `<span class="tchip">${esc({ crm: 'Salesforce', call: 'Calls', public: 'News' }[s] || s)}</span>`).join('')}</td>
+      <td>${p.sources.map((s) => `<span class="tchip">${esc(SOURCE[s] || s)}</span>`).join('')}</td>
       <td class="num">${p.score == null ? '–' : p.score}${p.caps.length ? `<br><span class="q">${esc(p.caps[0])}</span>` : ''}</td>
       <td>${p.blocked ? `<span class="tchip bad">${esc(p.blocked)}</span>` : a.who.some((w) => w.person === p.id) ? '<span class="tchip acc">Recommended</span>' : p.on_slate ? '<span class="tchip">In buying group</span>' : '<span class="tchip">Eligible</span>'}${p.identity === 'unverified' ? '<span class="tchip warn">Unconfirmed identity</span>' : ''}</td></tr>`).join('')}</tbody></table>`;
   }
@@ -639,6 +694,8 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
         ${h ? `<div class="note ${h.orbit && h.orbit.status === 'started' ? 'ok' : 'warn'}">${esc(h.orbit ? h.orbit.message : 'Hand-off saved.')}</div>` : ''}
         ${mine.length ? `<div class="log">${mine.map((l) => `<div><b>${esc(String(l.at).replace('T', ' ').slice(0, 16))}</b> ${esc(l.detail.slice(a.account.name.length + 3))}</div>`).join('')}</div>` : ''}</div>`);
   }
+
+  function openSources() { const dlg = $('sources'); try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
 
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 4000); }
 
@@ -682,6 +739,7 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
     on('[data-act=reject]', 'change', (ev) => { if (ev.target.value) act(api.decideContact(k, pid(ev.target), { decision: 'rejected', reason: ev.target.value }), k); });
     on('[data-act=swap]', 'change', (ev) => { if (ev.target.value) act(api.decideContact(k, pid(ev.target), { decision: 'rejected', reason: 'Swapped', swap_for: ev.target.value }), k); });
     on('[data-act=orbit]', 'click', doOrbit);
+    on('[data-sources]', 'click', openSources);
     on('[data-jump]', 'click', (ev) => jump(ev.currentTarget.dataset.jump));
     on('[data-next]', 'click', (ev) => {
       const n = ev.currentTarget.dataset.next;
@@ -693,7 +751,10 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
     api = window.BGI_SNAPSHOT ? demoApi(window.BGI_SNAPSHOT) : httpApi();
     try {
       [cockpit, reasons] = await Promise.all([api.cockpit(), api.reasons()]);
-      $('today').textContent = 'Data as of ' + new Date(cockpit.as_of + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + (window.BGI_SNAPSHOT ? ', sample data' : '');
+      $('today').textContent = 'Data as of ' + new Date(cockpit.as_of + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '';
+      $('sources-btn').addEventListener('click', openSources);
+      $('sources-close').addEventListener('click', () => $('sources').close());
+      $('sources').addEventListener('click', (e) => { if (e.target === $('sources')) $('sources').close(); });
       const reset = $('reset');
       if (reset && api.mode && (await api.mode()) === 'live') reset.hidden = true;
       if (reset) reset.addEventListener('click', () => api.reset().then(() => api.cockpit()).then((c) => { cockpit = c; lastHandoff = {}; select(current); toast('Demo reset.'); }));
