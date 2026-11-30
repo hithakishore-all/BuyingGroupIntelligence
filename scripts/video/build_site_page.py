@@ -18,7 +18,7 @@ COLOR = {"Alex": "#3a5bd9", "Buying Group Intelligence": "#7c3aed", "Dev": "#128
 site = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
 chapters = json.load(open(os.path.join(OUT, "chapters.json")))
 os.makedirs(os.path.join(site, "img"), exist_ok=True)
-for f in [NAME + ".mp4", NAME + "-poster.jpg"]:
+for f in [NAME + ".mp4", NAME + "-poster.jpg", "buying-group-intelligence-share.jpg"]:
     shutil.copyfile(os.path.join(OUT, f), os.path.join(site, "img", f))
 
 def mmss(t): t = max(0, int(t)); return f"{t // 60}:{t % 60:02d}"
@@ -28,6 +28,21 @@ items = "".join(
     f'<span class="wt-title">{html.escape(c["title"])}</span></button></li>' for c in chapters)
 length = chapters[-1]["t"] + 5
 
+URL = "https://hithakishore-all.github.io/buying-group-intelligence/"
+DESC = "Who to contact, and which seats are still empty. A 3-minute captioned walkthrough and a live demo: buying-group coverage, contact data quality and a provider waterfall by region. Fictional data."
+meta = f"""<meta name="description" content="{DESC}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hitha Kishore · AI product portfolio">
+<meta property="og:title" content="Buying Group Intelligence · walkthrough and live demo">
+<meta property="og:description" content="{DESC}">
+<meta property="og:url" content="{URL}">
+<meta property="og:image" content="https://hithakishore-all.github.io/img/buying-group-intelligence-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Buying Group Intelligence title card: who to contact, and which seats are still empty">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{URL}">
+"""
 css = """<style>
 .wt { max-width: 1240px; margin: 0 auto; padding: 26px 24px 8px; }
 .wt-intro h1 { margin: 0; font-size: 1.7rem; letter-spacing: -.01em; }
@@ -77,7 +92,7 @@ script = """<script>
 """
 page = open(os.path.join(ROOT, "demo", "index.html"), encoding="utf-8").read()
 assert page.count("<body>") == 1 and page.count("</body>") == 1 and page.count("</head>") == 1
-page = page.replace("</head>", css + "</head>", 1).replace("<body>", "<body>\n" + section, 1).replace("</body>", script + "</body>", 1)
+page = page.replace("</head>", meta + css + "</head>", 1).replace("<body>", "<body>\n" + section, 1).replace("</body>", script + "</body>", 1)
 dest = os.path.join(site, "buying-group-intelligence")
 os.makedirs(dest, exist_ok=True)
 open(os.path.join(dest, "index.html"), "w", encoding="utf-8").write(page)
