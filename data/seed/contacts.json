@@ -8,7 +8,10 @@
   "email": "dana.whitfield@keystoneelevator.example",
   "last_engaged": "2026-11-04",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-11-04",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000082AAA",
@@ -19,7 +22,10 @@
   "email": "luis.ortega@keystoneelevator.example",
   "last_engaged": "2026-11-04",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-11-04",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000083AAA",
@@ -30,7 +36,10 @@
   "email": "sam.okafor@keystoneelevator.example",
   "last_engaged": "2026-10-30",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-10-30",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000088AAA",
@@ -41,7 +50,11 @@
   "email": "renee.albright@keystoneelevator.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-03-30",
+  "email_status": "valid",
+  "_demo": "stale: re-verify before sending"
  },
  {
   "id": "003ORB000000001AAA",
@@ -52,7 +65,10 @@
   "email": "riley.chen@northstarfield.example",
   "last_engaged": "2026-10-14",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-10-14",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000002AAA",
@@ -63,7 +79,11 @@
   "email": "jordan.patel@northstarfield.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-06-15",
+  "email_status": "valid",
+  "_demo": "aging: re-verify in the next batch"
  },
  {
   "id": "003ORB000000003AAA",
@@ -74,7 +94,10 @@
   "email": "morgan.ellis@northstarfield.example",
   "last_engaged": null,
   "opted_out": true,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000111AAA",
@@ -85,7 +108,10 @@
   "email": "tom.becker@pacificcresthome.example",
   "last_engaged": "2026-11-03",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-11-03",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000112AAA",
@@ -96,7 +122,10 @@
   "email": "kevin.osei@pacificcresthome.example",
   "last_engaged": "2026-10-27",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-10-27",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000113AAA",
@@ -107,7 +136,10 @@
   "email": "grace.liu@pacificcresthome.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000114AAA",
@@ -118,7 +150,10 @@
   "email": "ana.ruiz@pacificcresthome.example",
   "last_engaged": "2026-11-03",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-11-03",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000121AAA",
@@ -129,7 +164,10 @@
   "email": "hannah.cole@meridianseniorliving.example",
   "last_engaged": "2026-09-23",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-09-23",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000122AAA",
@@ -140,7 +178,10 @@
   "email": "paul.hartley@meridianseniorliving.example",
   "last_engaged": "2026-06-10",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-06-10",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000123AAA",
@@ -151,7 +192,10 @@
   "email": "irene.vos@meridianseniorliving.example",
   "last_engaged": "2026-08-18",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-18",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000124AAA",
@@ -162,7 +206,10 @@
   "email": "daniel.shore@meridianseniorliving.example",
   "last_engaged": "2026-05-20",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-05-20",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000021AAA",
@@ -173,7 +220,10 @@
   "email": "tomás.ferreira@juniperridgehealth.example",
   "last_engaged": "2026-08-12",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "GB",
+  "last_verified": "2026-08-12",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000022AAA",
@@ -184,7 +234,10 @@
   "email": "elena.rossi@juniperridgehealth.example",
   "last_engaged": "2026-08-30",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "GB",
+  "last_verified": "2026-08-30",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000191AAA",
@@ -195,7 +248,10 @@
   "email": "greg.tanner@heartlandfoods.example",
   "last_engaged": "2026-10-27",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-10-27",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000192AAA",
@@ -206,7 +262,10 @@
   "email": "ray.kim@heartlandfoods.example",
   "last_engaged": "2026-10-30",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-10-30",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000193AAA",
@@ -217,7 +276,10 @@
   "email": "lisa.grant@heartlandfoods.example",
   "last_engaged": "2026-07-15",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-07-15",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000194AAA",
@@ -228,7 +290,10 @@
   "email": "ann.doyle@heartlandfoods.example",
   "last_engaged": "2026-06-02",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-06-02",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000031AAA",
@@ -239,7 +304,10 @@
   "email": "ivy.lam@cobaltledger.example",
   "last_engaged": "2026-09-02",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-09-02",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000032AAA",
@@ -250,7 +318,10 @@
   "email": "chris.moreno@cobaltledger.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000171AAA",
@@ -261,7 +332,10 @@
   "email": "nina.park@copperlinefiber.example",
   "last_engaged": "2026-10-21",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "CA",
+  "last_verified": "2026-10-21",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000101AAA",
@@ -272,7 +346,10 @@
   "email": "owen.hale@kestrelbio.example",
   "last_engaged": "2026-04-08",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "DE",
+  "last_verified": "2026-04-08",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000071AAA",
@@ -283,7 +360,10 @@
   "email": null,
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": null
  },
  {
   "id": "003ORB0013000000AAA",
@@ -294,7 +374,10 @@
   "email": "logan.foster@gtm-0013.example",
   "last_engaged": "2026-07-20",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-07-20",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0013010000AAA",
@@ -305,7 +388,10 @@
   "email": "harper.nolan@gtm-0013.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0016000000AAA",
@@ -316,7 +402,10 @@
   "email": "morgan.lowe@gtm-0016.example",
   "last_engaged": "2026-09-15",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-09-15",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0005000000AAA",
@@ -327,7 +416,10 @@
   "email": "kendall.hughes@gtm-0005.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "NL",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0005010000AAA",
@@ -338,7 +430,10 @@
   "email": "taylor.ellison@gtm-0005.example",
   "last_engaged": "2026-07-07",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "NL",
+  "last_verified": "2026-07-07",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0005020000AAA",
@@ -349,7 +444,10 @@
   "email": "quinn.price@gtm-0005.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "NL",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0014000000AAA",
@@ -360,7 +458,10 @@
   "email": "blake.mendes@gtm-0014.example",
   "last_engaged": "2026-07-12",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-07-12",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0021000000AAA",
@@ -371,7 +472,10 @@
   "email": "logan.ortiz@gtm-0021.example",
   "last_engaged": "2026-08-06",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-06",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0021010000AAA",
@@ -382,7 +486,10 @@
   "email": "blake.brooks@gtm-0021.example",
   "last_engaged": "2026-07-29",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-07-29",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0004000000AAA",
@@ -393,7 +500,10 @@
   "email": "parker.nolan@gtm-0004.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0004010000AAA",
@@ -404,7 +514,10 @@
   "email": "reese.garcia@gtm-0004.example",
   "last_engaged": "2026-07-19",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-07-19",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0015000000AAA",
@@ -415,7 +528,10 @@
   "email": "finley.mendes@gtm-0015.example",
   "last_engaged": "2026-08-02",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-02",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0015010000AAA",
@@ -426,7 +542,10 @@
   "email": "morgan.lowe@gtm-0015.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0023000000AAA",
@@ -437,7 +556,10 @@
   "email": "taylor.ortiz@gtm-0023.example",
   "last_engaged": "2026-06-26",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-06-26",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0009000000AAA",
@@ -448,7 +570,10 @@
   "email": "quinn.hughes@gtm-0009.example",
   "last_engaged": "2026-08-16",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-16",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0009010000AAA",
@@ -459,7 +584,10 @@
   "email": "avery.nolan@gtm-0009.example",
   "last_engaged": "2026-10-28",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-10-28",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0009020000AAA",
@@ -470,7 +598,10 @@
   "email": "morgan.jensen@gtm-0009.example",
   "last_engaged": "2026-09-23",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-09-23",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0018000000AAA",
@@ -481,7 +612,10 @@
   "email": "devon.nolan@gtm-0018.example",
   "last_engaged": "2026-10-09",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-10-09",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0018010000AAA",
@@ -492,7 +626,10 @@
   "email": "sage.garcia@gtm-0018.example",
   "last_engaged": "2026-06-19",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-06-19",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0018020000AAA",
@@ -503,7 +640,10 @@
   "email": "sage.abbott@gtm-0018.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0008000000AAA",
@@ -514,7 +654,10 @@
   "email": "sage.shah@gtm-0008.example",
   "last_engaged": "2026-07-20",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-07-20",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0020000000AAA",
@@ -525,7 +668,10 @@
   "email": "sage.ortiz@gtm-0020.example",
   "last_engaged": "2026-08-12",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "US",
+  "last_verified": "2026-08-12",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0006000000AAA",
@@ -536,7 +682,10 @@
   "email": "blake.brooks@gtm-0006.example",
   "last_engaged": "2026-09-22",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "AU",
+  "last_verified": "2026-09-22",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0025000000AAA",
@@ -547,7 +696,10 @@
   "email": "morgan.garcia@gtm-0025.example",
   "last_engaged": null,
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "AU",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0022000000AAA",
@@ -558,7 +710,10 @@
   "email": "taylor.hughes@gtm-0022.example",
   "last_engaged": "2026-08-08",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "GB",
+  "last_verified": "2026-08-08",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0022010000AAA",
@@ -569,7 +724,10 @@
   "email": "quinn.mendes@gtm-0022.example",
   "last_engaged": "2026-09-05",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "GB",
+  "last_verified": "2026-09-05",
+  "email_status": "valid"
  },
  {
   "id": "003ORB0022020000AAA",
@@ -580,7 +738,10 @@
   "email": "reese.jensen@gtm-0022.example",
   "last_engaged": "2026-08-04",
   "opted_out": false,
-  "do_not_call": false
+  "do_not_call": false,
+  "country": "GB",
+  "last_verified": "2026-08-04",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000089AAA",
@@ -592,7 +753,10 @@
   "last_engaged": null,
   "opted_out": false,
   "do_not_call": false,
-  "_demo": "duplicate email of Luis Ortega: merged"
+  "_demo": "duplicate email of Luis Ortega: merged",
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000090AAA",
@@ -604,7 +768,10 @@
   "last_engaged": null,
   "opted_out": false,
   "do_not_call": false,
-  "_demo": "shared inbox: suppressed"
+  "_demo": "shared inbox: suppressed",
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "valid"
  },
  {
   "id": "003ORB000000117AAA",
@@ -617,7 +784,10 @@
   "opted_out": false,
   "do_not_call": false,
   "email_bounced": true,
-  "_demo": "bounced email: suppressed"
+  "_demo": "bounced email: suppressed",
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "invalid"
  },
  {
   "id": "003ORB000000091AAA",
@@ -629,6 +799,9 @@
   "last_engaged": null,
   "opted_out": false,
   "do_not_call": false,
-  "_demo": "eligible but not recommended: the person a seller can swap in"
+  "_demo": "eligible but not recommended: the person a seller can swap in",
+  "country": "US",
+  "last_verified": "2026-08-24",
+  "email_status": "catch_all"
  }
 ]

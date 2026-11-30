@@ -1,8 +1,9 @@
 'use strict';
-// Buying Group Intelligence engine: discover -> resolve -> classify -> verify -> permit -> score -> slate.
+// Buying Group Intelligence engine: discover -> resolve -> classify -> verify -> permit -> score -> slate -> source gaps.
 // Deterministic: the same inputs always give the same slate. No network calls.
 const { ROLES, LEVELS, ORDER, templateFor } = require('./roles');
 const { classifyTitle, BEHAVIOR } = require('./classify');
+const sourcing = require('./sourcing');
 
 const DAY = 864e5;
 const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
@@ -21,7 +22,7 @@ const MAX_RECOMMENDED = 4;    // WHO: up to four people to act on now
 const SHARED_INBOX = /^(info|sales|admin|support|service|contact|hello|team|office|billing|accounts|help|noreply|no-reply)@/i;
 const MIN_ROLE_CONF = 0.6;
 const RESCUE_WARM_DAYS = 30;  // in a renewal rescue, a contact silent longer than this is not warm
-const VERSION = 'bgi_v0.2';
+const VERSION = 'bgi_v0.3';
 const UNVERIFIED_CAP = 60;
 
 // ---------- 1. Discover: every candidate from CRM, call speakers and public signals ----------
@@ -97,7 +98,7 @@ function resolve(candidates) {
 }
 
 // ---------- 3-6. Classify, verify, permit ----------
-function profile(p, today) {
+function profile(p, today, cfg, account) {
   const t = classifyTitle(p.title);
   let role = t.role, conf = t.confidence, basis = t.basis;
   if (p.crm && p.crm.role) { role = p.crm.role; conf = 0.95; basis = 'assigned by the AE in Salesforce'; }
@@ -115,16 +116,23 @@ function profile(p, today) {
   const crmRef = p.crm ? 'SFDC-' + p.crm.id : null;
   const evidence = [crmRef].concat(p.calls.map((s) => s.ref), p.public.map((s) => s.ref)).filter(Boolean);
 
+  // Quality gates (docs/SOURCING.md): blocking reasons first, then warnings that add a required step.
   let blocked = null;
   if (p.crm && p.crm.opted_out) blocked = 'Opted out of email';
   else if (p.crm && p.crm.left_company) blocked = 'Left the company';
   else if (email && SHARED_INBOX.test(email)) blocked = 'Shared inbox, not a person';
   else if (p.crm && p.crm.email_bounced) blocked = 'Email bounced';
+  else if (p.crm && p.crm.email_status === 'invalid') blocked = 'Email failed verification';
   else if (!p.title && !email) blocked = 'Record incomplete (no title or email)';
+  const fresh = p.crm ? sourcing.freshness(p.crm, today, cfg) : { verified_on: null, verified_days: null, freshness: 'unknown' };
+  const emailStatus = p.crm ? (p.crm.email_status || (email ? 'unknown' : null)) : null;
+  const rule = sourcing.channelRule((p.crm && p.crm.country) || account.country || 'US', p.crm || {}, cfg);
   const channels = [];
-  if (email && !(p.crm && p.crm.opted_out)) channels.push('email');
+  if (email && !(p.crm && p.crm.opted_out) && rule.email_allowed) channels.push('email');
   if (p.crm && !p.crm.do_not_call) channels.push('phone');
-  if (!email) channels.push('intro');
+  if (!email || !rule.email_allowed) channels.push('intro');
+  const quality = Object.assign({ email_status: emailStatus, source: p.crm ? 'CRM' : p.sources.has('public') ? 'Public news' : 'Call recording' }, fresh);
+  quality.flags = p.crm && !blocked ? sourcing.qualityFlags(fresh, emailStatus) : [];
 
   return Object.assign(p, {
     id: p.crm ? p.crm.id : 'NEW-' + norm(p.name).replace(/ /g, '-'),
@@ -134,6 +142,7 @@ function profile(p, today) {
     last_engaged: lastEngaged, engaged_days: engagedDays,
     engaged: engagedDays != null && engagedDays <= ENGAGED_DAYS,
     email, channels, blocked, crm_ref: crmRef, evidence,
+    quality, channel_note: email && !rule.email_allowed ? rule.note : null, email_withheld: !!email && !rule.email_allowed,
   });
 }
 
@@ -152,7 +161,9 @@ function score(p, segKey, today) {
   const engagement = d == null ? 0 : d <= 30 ? 1 : d <= ENGAGED_DAYS ? 0.7 : d <= 120 ? 0.3 : 0;
   const strengths = p.calls.map((s) => s.strength || 0.5).concat(p.public.map((s) => s.strength || 0.6));
   const relevance = strengths.length ? Math.max(...strengths) : 0;
-  const reach = (p.email ? 0.7 : 0) + (p.channels.includes('phone') && p.email ? 0.3 : 0) + (!p.email && p.sources.includes('public') ? 0.2 : 0);
+  // An email withheld by a country rule still leaves the phone: reachable, but less so.
+  const reach = p.email_withheld ? (p.channels.includes('phone') ? 0.4 : 0.2)
+    : (p.email ? 0.7 : 0) + (p.channels.includes('phone') && p.email ? 0.3 : 0) + (!p.email && p.sources.includes('public') ? 0.2 : 0);
   const newDays = p.new_exec_date ? daysBetween(p.new_exec_date, today) : null;
   const timing = newDays != null && newDays <= 90 ? 1 : 0;
   const factors = {
@@ -225,6 +236,7 @@ function buildSlate(account, people, tpl) {
         if (tpl.motion === 'rescue' && pick.role === 'champion' && pick.last_engaged) path = `Re-engage now: silent ${pick.engaged_days} days`;
         else if (warmChampion && warmChampion.id !== pick.id) path = `Intro via ${warmChampion.name}`;
         else if (pick.channels.includes('email')) path = 'Direct email';
+        else if (pick.email_withheld) path = 'Call or warm intro (country rules)';
         else path = 'Find a verified email (provider step)';
       }
       seats.push({ role: seat.role, required: seat.required, second: !!seat.second, note: seat.note || null, state, person: pick.id, path });
@@ -232,7 +244,7 @@ function buildSlate(account, people, tpl) {
       seats.push({
         role: seat.role, required: true, second: !!seat.second, note: seat.note || null, state: 'gap', person: null,
         look_for: ROLES[seat.role].look_for,
-        path: warmChampion ? `Ask ${warmChampion.name} who this is` : 'Search call participants, then a contact provider',
+        path: warmChampion ? `Ask ${warmChampion.name} who this is` : 'Search call participants and meeting invites',
       });
     }
   }
@@ -272,8 +284,9 @@ function readiness(seats, people) {
 function runAccount(account, data, opts = {}) {
   const today = opts.today || data.config.demo_today;
   const tpl = templateFor(account, Object.assign({ aiDeal: account.ai_deal }, opts));
+  const cfg = sourcing.settings(data);
   const candidates = discover(account, data);
-  const people = resolve(candidates).map((p) => profile(p, today));
+  const people = resolve(candidates).map((p) => profile(p, today, cfg, account));
   // Evidence known for this account: its CRM records and its signals. A claim citing anything else is removed.
   const known = new Set(data.contacts.filter((c) => c.account === account.key).map((c) => 'SFDC-' + c.id)
     .concat(data.signals.filter((s) => s.account === account.key).map((s) => s.ref)));
@@ -290,6 +303,9 @@ function runAccount(account, data, opts = {}) {
   }
   const seats = buildSlate(account, people, tpl);
   const ready = readiness(seats, people);
+  // Empty required seats go to the provider waterfall. Suggestions never change readiness.
+  const sourced = sourcing.waterfall(account, seats, people, data, cfg);
+  const quality = sourcing.summarize(people, today, cfg);
   // WHO: up to four people to act on now, in slate order. If fewer seats are filled, add the best
   // remaining eligible people as connectors: they hold no seat but can open the door to one.
   const cap = opts.maxRecommended || MAX_RECOMMENDED;
@@ -306,7 +322,7 @@ function runAccount(account, data, opts = {}) {
   return {
     where: af ? Object.assign({ picked: picks.includes(account.key), source: 'Account Focus ' + data.accountFocus.version + ' · ' + data.accountFocus.as_of }, af) : null,
     whether: Object.assign({ verdict: verdict(ready) }, ready),
-    what: seats.filter((s) => s.required && s.state === 'gap').map((s) => ({ role: s.role, label: ROLES[s.role].label, second: s.second, look_for: s.look_for, path: s.path })),
+    what: seats.filter((s) => s.required && s.state === 'gap').map((s) => ({ role: s.role, label: ROLES[s.role].label, second: s.second, look_for: s.look_for, path: s.path, suggestion: s.suggestion || null })),
     who: recommended,
     eligibility: {
       found: people.length + people.reduce((t, p) => t + p.duplicates.length, 0),
@@ -314,7 +330,7 @@ function runAccount(account, data, opts = {}) {
       suppressed: people.filter((p) => p.blocked).map((p) => ({ id: p.id, name: p.name, reason: p.blocked })),
       duplicates: people.filter((p) => p.duplicates.length).map((p) => ({ kept: p.name, id: p.id, dropped: p.duplicates })),
     },
-    account: { key: account.key, name: account.name, employees: account.employees, type: account.type, motion: account.motion, industry: account.industry },
+    account: { key: account.key, name: account.name, employees: account.employees, type: account.type, motion: account.motion, industry: account.industry, region: account.region || null, country: account.country || null },
     segment: tpl.segment, motion: tpl.motion,
     template: tpl.seats.map((s) => ({ role: s.role, label: ROLES[s.role].label, required: s.required, second: !!s.second })),
     slate: seats,
@@ -324,8 +340,11 @@ function runAccount(account, data, opts = {}) {
       sources: p.sources, identity: p.identity, identity_note: p.identity_note, last_engaged: p.last_engaged, engaged: p.engaged,
       email: p.email, channels: p.channels, blocked: p.blocked, score: p.score == null ? null : p.score, factors: p.factors || null,
       caps: p.caps || [], why: p.why || null, why_claims: p.why_claims || [], evidence: p.evidence, on_slate: seats.some((s) => s.person === p.id),
+      quality: p.quality, channel_note: p.channel_note,
     })).sort((a, b) => (a.blocked ? 1 : 0) - (b.blocked ? 1 : 0) || (b.score || 0) - (a.score || 0)),
     readiness: ready,
+    quality,
+    sourcing: sourced,
     validation: { claims: claimCount, removed },
     stages: { discovered: candidates.length, people: people.length },
   };
@@ -341,6 +360,8 @@ function runAll(data, opts = {}) {
     { at: at(1), actor: 'bgi', event: 'DISCOVER', detail: `${sum((a) => a.stages.discovered)} candidate records from Salesforce, call speakers and public news` },
     { at: at(2), actor: 'bgi', event: 'RESEARCH', detail: `${sum((a) => a.stages.people)} people · ${sum((a) => a.eligibility.suppressed.length)} suppressed · ${sum((a) => a.eligibility.duplicates.length)} duplicate emails merged` },
     { at: at(3), actor: 'bgi', event: 'COMPOSE', detail: `${sum((a) => a.slate.length)} seats · ${sum((a) => a.what.length)} gaps · ${sum((a) => a.who.length)} recommended` },
+    { at: at(3), actor: 'bgi', event: 'DATA_QUALITY', detail: `${sum((a) => a.quality.fresh)} fresh · ${sum((a) => a.quality.aging)} aging · ${sum((a) => a.quality.stale)} stale · ${sum((a) => a.quality.blocked)} blocked · ${sum((a) => a.quality.risky_email)} risky emails` },
+    { at: at(3), actor: 'bgi', event: 'SOURCE_GAPS', detail: `${sum((a) => a.sourcing.empty_seats)} empty required seats sent to the sample provider waterfall · ${sum((a) => a.sourcing.filled)} verified · ${sum((a) => a.sourcing.risky)} risky only · ${sum((a) => a.sourcing.credits)} sample credits` },
     { at: at(4), actor: 'bgi', event: 'VALIDATE', detail: `${sum((a) => a.validation.claims)} claims checked · ${sum((a) => a.validation.removed.length)} removed` },
   ];
   accounts.forEach((a) => a.validation.removed.forEach((r) => audit.push({ at: at(5), actor: 'validator', event: 'CLAIM_REMOVED', level: 'WARN',
@@ -352,6 +373,8 @@ function runAll(data, opts = {}) {
     max_recommended: opts.maxRecommended || MAX_RECOMMENDED,
     picks: (data.accountFocus && data.accountFocus.picks) || [],
     weights: WEIGHTS,
+    sourcing: { orchestrator: sourcing.settings(data).orchestrator, routes: sourcing.settings(data).routes, providers: sourcing.settings(data).providers,
+      fresh_days: sourcing.settings(data).fresh_days, stale_days: sourcing.settings(data).stale_days, sample: true },
     accounts,
     audit,
   };

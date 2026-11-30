@@ -16,6 +16,7 @@ Account Focus tells a seller *which accounts* deserve attention today and *why n
 
 - [Why this exists](#why-this-exists)
 - [Where contacts come from](#where-contacts-come-from)
+- [Contact sourcing and data quality](#contact-sourcing-and-data-quality)
 - [Try it in 2 minutes, no accounts needed](#try-it-in-2-minutes-no-accounts-needed)
 - [Ways to run it](#ways-to-run-it)
 - [Using the web cockpit](#using-the-web-cockpit)
@@ -52,7 +53,8 @@ Everyone sells contacts. Buying Group Intelligence sells **coverage**: which sea
 | --- | --- |
 | Roles before people | Seats come from the account's segment and motion: SMB 5, mid-market 6, enterprise 7, strategic 9 |
 | The gate | No buying group until the seller accepts the account from Account Focus |
-| Permission before scoring | Opted-out, bounced, departed, shared-inbox and incomplete records are shown with the reason and never recommended |
+| Permission before scoring | Opted-out, bounced, unverifiable, departed, shared-inbox and incomplete records are shown with the reason and never recommended |
+| CRM first, providers for gaps | Outside providers are asked only for required seats that are still empty, in a set order by region, stopping at the first verified match |
 | Cited or removed | Every reason carries evidence IDs; the validator removes the rest |
 | Four, not forty | Up to four people to act on now; the full template stays visible as coverage |
 | Numbers are deterministic | A model may add wording, never set a score |
@@ -60,22 +62,38 @@ Everyone sells contacts. Buying Group Intelligence sells **coverage**: which sea
 
 ## Where contacts come from
 
-This is a prototype: every company, person and record is fictional sample data. It is built to work with the systems a revenue team already runs. Your own CRM and conversations come first; outside contact data only fills seats that are still empty. The cockpit shows the same table under **Data sources**, and each person card shows where that person was found.
+This is a prototype: every company, person and record is fictional sample data, and vendor names describe common market options, not partnerships. It is built to work with the systems a revenue team already runs. Your own CRM and conversations come first; outside contact data only fills seats that are still empty. The cockpit shows the same table under **Data sources**, and each person card shows where that person was found and when their email was last verified.
 
 | Source | What it adds | In this prototype | For example |
 | --- | --- | --- | --- |
-| CRM contacts | Names, titles, roles the rep assigned, opt-outs and bounces | Live, sample data | Salesforce, HubSpot, Microsoft Dynamics |
+| CRM contacts | Names, titles, roles the rep assigned, opt-outs, bounces, country, last verified date, email status | Live, sample data | Salesforce, HubSpot, Microsoft Dynamics |
 | Call and meeting recordings | Who joined, who spoke, and what they asked about | Live, sample data | Gong, Chorus, Zoom |
 | Public news | New executives and leadership changes, before they reach the CRM | Live, sample data | Press releases, earnings calls, leadership pages |
 | Account priority and why now | Which accounts to work today, with the cited reason | Live, from Account Focus | Account Focus in GTM Orbit |
 | Calendar and email | Who meets, replies and gets copied in | Planned | Google Workspace, Microsoft 365 |
-| Contact data providers | New people for empty seats, with verified email and phone, checked in order until one matches | Planned, empty seats only | ZoomInfo, Apollo, Clay, Demandbase |
+| Contact data providers, North America | New people for empty seats; the first verified match stops the search | Live, sample data, empty seats only | ZoomInfo, then Demandbase |
+| Contact data providers, EMEA | The same, from providers built for European data rules | Live, sample data, empty seats only | Lusha, then Cognism |
+| Waterfall orchestration | Runs the provider order, keys and credits | Simulated | Clay, or a small internal service |
 | Job changes and intent | Former champions who moved to an account, and people researching the category | Planned | UserGems, Common Room, 6sense |
 | Product usage | Admins and power users at existing customers | Planned | Your product analytics |
 
 ![Data sources in the cockpit](docs/screenshots/data-sources.png)
 
 The rules are the same whichever sources are connected: opted-out, bounced, departed and shared-inbox records are never recommended; duplicates are merged; every reason cites the record, call or news item behind it; and nothing personal is inferred.
+
+## Contact sourcing and data quality
+
+Buying Group Intelligence sits between Account Focus and execution in GTM Orbit, so it is where contact data either earns trust or loses it. Full design, rules and sources: [docs/SOURCING.md](docs/SOURCING.md).
+
+- **Quality gates on every record.** Before scoring, each contact is checked for opt-out, bounce, failed verification, job change, shared inbox, duplicates and freshness. Blocking problems keep a person off the list; warnings (verified more than 180 days ago, catch-all email) keep them on it with a required step such as *Re-verify before sending*.
+- **A data quality panel per account.** The share of usable contacts verified in the last 90 days, counts of aging, stale, blocked and risky records, and each check with its action.
+- **A provider waterfall for empty seats only.** North America tries ZoomInfo, then Demandbase; EMEA tries Lusha, then Cognism; APAC tries ZoomInfo, then Lusha. The first verified match stops the search, a catch-all keeps it going, no match costs nothing, and every attempt and credit is recorded. If a provider returns someone who opted out in the CRM, the CRM wins.
+- **Suggestions, not changes.** A provider-found person appears on the gap card with **Add to buying group**. It never changes readiness and nobody is contacted until the seller adds them; the hand-off to Orbit says where they came from.
+- **Channel rules by country.** In Germany, Austria and Canada, cold email is withheld unless consent is on file, so the next step becomes a call or a warm intro.
+
+![Data quality: freshness, blocks and warnings for one account](docs/screenshots/data-quality.png)
+
+![The provider waterfall on Keystone's empty seats](docs/screenshots/provider-waterfall.png)
 
 ## Try it in 2 minutes, no accounts needed
 
@@ -112,7 +130,8 @@ The page follows the decision chain from top to bottom.
 2. **Why now.** Account Focus's cited reason, its suggested action and the evidence IDs.
 3. **Who to contact.** Opens only after you accept the account.
    - **Whether** you can execute: a readiness score on this account's template, next to the old four-role number, with a funnel from records found to eligible people.
-   - **What** is missing: every seat, filled or empty, and a gap card for each empty required seat with the titles to look for and the path in.
+   - **Can you trust the contact data?** The data quality panel: how fresh the records are, what is blocked and why, and what to re-verify.
+   - **What** is missing: every seat, filled or empty, and a gap card for each empty required seat with the titles to look for, the path in, each provider the waterfall tried, and a suggestion you can **Add to buying group**.
    - **Who** to reach: up to four people in order, each with a score, a next step and reasons that show their evidence IDs. **Everyone we found** lists everyone, including suppressed people and why.
 4. **What to do next.** **Select**, **Not now…** (pick a reason) or **Swap for…** another eligible person. The plan updates as you go.
 5. **Execute.** **Send to Orbit** hands the selected people to GTM Orbit with the why-now and evidence. Orbit drafts; you approve there.
@@ -144,7 +163,12 @@ Each record proves one behavior. The first two accounts start accepted.
 | Meridian Senior Living (renewal risk) | Rescue rules: executive sponsor required; the champion, silent 47 days, is flagged "Re-engage now" and nobody is routed through her |
 | Pacific Crest Home Services | A procurement manager with no CRM role is classified from her title; a bounced email is suppressed |
 | Quarry & Pine (no employee count) | Missing data shown as unknown: segment defaults with a note; an untitled, emailless record is blocked; nothing to recommend |
-| Kestrel Biotech (SMB, deprioritized) | A five-seat SMB template, and the gate: nothing opens until the seller accepts |
+| Kestrel Biotech (SMB, deprioritized, Germany) | A five-seat SMB template, and the gate: nothing opens until the seller accepts. Cold email withheld by country rules: call or warm intro only |
+| Keystone Elevator, data quality | Renee Albright last verified in March: *Re-verify before sending*. Marco Bellini sits on a catch-all domain. 80% of usable records are fresh |
+| Keystone Elevator, provider waterfall | ZoomInfo fills the end-user lead seat in one step. For procurement ZoomInfo returns a catch-all, so Demandbase is tried and verifies Priya Raman. Security finds no match and costs nothing |
+| Northstar Field Services, opt-out wins | ZoomInfo returns Morgan Ellis, who opted out in the CRM: ignored. Demandbase fills the champion seat instead |
+| Juniper Ridge Health, EMEA | Lusha, then Cognism. The IT director is only a catch-all match, so the suggestion carries a flag |
+| Copperline Fiber (Canada) | CASL: email withheld without consent |
 
 ## How it works
 
@@ -155,7 +179,9 @@ flowchart LR
   SF[Salesforce contacts] --> D
   CALLS[Call speakers] --> D
   NEWS[Public news] --> D
-  D --> R[Research] --> C[Compose] --> V[Validate]
+  D --> R[Research and quality gates] --> C[Compose] --> V[Validate]
+  C -- empty required seats --> W[Provider waterfall by region, sample data]
+  W --> COCKPIT
   V --> COCKPIT[Cockpit and Slack: whether, what, who]
   COCKPIT --> ACT[Select, swap, not now]
   ACT --> ORBIT[GTM Orbit drafts; seller approves]
@@ -164,15 +190,16 @@ flowchart LR
 | Stage | Reads | Produces | Guardrail |
 | --- | --- | --- | --- |
 | Discover | Salesforce contacts, customer call speakers, public executive news | Candidate records | Seller-side speakers ignored |
-| Research | Candidates | One person each, with identity, role and confidence, engagement, evidence IDs, eligibility | Duplicate emails merged; unmatched speakers *unverified*; ineligible people suppressed before scoring |
+| Research | Candidates | One person each, with identity, role and confidence, engagement, evidence IDs, eligibility, freshness, email status, allowed channels | Duplicate emails merged; unmatched speakers *unverified*; ineligible people suppressed before scoring; country rules applied |
 | Compose | Eligible people, segment template | Scores, seats, gap cards, up to four recommendations, reasons as cited claims | Rule-based numbers; a model may only add wording |
 | Validate | Claims | Kept claims | No known evidence ID → removed and logged |
+| Source gaps | Empty required seats, sample provider records | One request per seat: each attempt, credits, a suggestion | Stops at the first verified match; the CRM opt-out wins; suggestions never change readiness |
 
-One engine (`app/lib/roles.js`, `classify.js`, `engine.js`) builds every run. Offline, the run is a snapshot file; live, `npm run engine` reads the inputs from Postgres and writes the run back, and a test checks that both runs are identical. Full logic, data model and event catalog: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+One engine (`app/lib/roles.js`, `classify.js`, `engine.js`, `sourcing.js`) builds every run. Offline, the run is a snapshot file; live, `npm run engine` reads the inputs from Postgres and writes the run back, and a test checks that both runs are identical. Full logic, data model and event catalog: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Beyond the prototype
 
-- **Contact-provider waterfall** for empty seats only: Apollo (MCP), ZoomInfo (GTM.AI), or a Clay waterfall, behind one adapter.
+- **Real provider adapters** behind the sample waterfall's contract: ZoomInfo (GTM.AI over MCP), Demandbase, Lusha, Cognism, or a Clay table, with real email verification and CRM write-back.
 - **Research agent** for public sources (leadership pages, news, job posts) that returns citations, so new people arrive with evidence.
 - **Job-change triggers:** former champions as warm paths; departures as champion risk.
 - **Claude via MCP:** expose `V_BUYING_GROUP` so a seller can ask "who am I missing at Keystone?" from Claude.
@@ -211,7 +238,7 @@ Copy `app/.env.example` to `app/.env`. Nothing is needed offline.
 
 Command-line flags: `--offline`, `--no-slack`, `--no-orbit`, `--port=3301`, `--host=0.0.0.0`.
 
-Settings in Postgres (`bgi.config`, JSON values): `demo_today` (pins the demo date), `max_recommended` (4).
+Settings in Postgres (`bgi.config`, JSON values): `demo_today` (pins the demo date), `max_recommended` (4), and `sourcing`: `routes` (provider order per region), `providers` (labels and credits), `fresh_days` (90), `stale_days` (180), `consent_email_countries` (`DE`, `AT`, `CA`).
 
 ## HTTP API
 
@@ -235,7 +262,7 @@ Errors: 400 for bad input (unknown decision, missing reason, suppressed person),
 cd app && npm test
 ```
 
-25 tests: segment bands and template sizes, motion and rescue rules, title classification, eligibility and dedupe, the validator, every demo record above, a whole-book guardrail (no suppressed person on any slate; identical output every run), the service rules (gate, select, reject reasons, swap, hand-off, 4xx errors), the Slack layouts, generated files being up to date, and an end-to-end run that starts the real server offline on a free port and walks the whole chain through the API, including Orbit being unreachable. The 25th runs live mode against a real Postgres when you point `TEST_DATABASE_URL` at a throwaway database (it drops and recreates schema `bgi` there), and is skipped otherwise.
+28 tests: segment bands and template sizes, motion and rescue rules, title classification, eligibility and dedupe, data quality gates and country rules, the provider waterfall (order by region, stop at the first verified match, the CRM opt-out wins, suggestions never change readiness), adding a suggestion, the validator, every demo record above, a whole-book guardrail (no suppressed person on any slate; identical output every run), the service rules (gate, select, reject reasons, swap, hand-off, 4xx errors), the Slack layouts, generated files being up to date, and an end-to-end run that starts the real server offline on a free port and walks the whole chain through the API, including Orbit being unreachable. The last one runs live mode against a real Postgres when you point `TEST_DATABASE_URL` at a throwaway database (it drops and recreates schema `bgi` there), and is skipped otherwise.
 
 ## Project layout
 
@@ -244,6 +271,7 @@ app/
   lib/roles.js           role library, segment templates, motion adjustments, approach order
   lib/classify.js        title and call behavior -> role, with confidence
   lib/engine.js          discover, research, compose, validate, slate, readiness
+  lib/sourcing.js        quality gates, freshness, channel rules by country, provider waterfall
   lib/service.js         seller rules: gate, decisions, swaps, hand-off; in-memory store (also runs in the browser)
   lib/store-postgres.js  live store; lib/db.js reads inputs and writes runs
   lib/slack.js           Slack bot (Socket Mode); lib/slack-blocks.js layouts
@@ -296,11 +324,11 @@ Everything else: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 **Has live mode been tested?** Yes, on Postgres 16: the test suite loads the schema, builds a run that matches the offline run exactly, logs in as the least-privilege `bgi_app` role and walks the whole decision chain. It hasn't been run on Neon or Supabase specifically. The Slack bot's layouts are tested, but the bot hasn't been run against a live workspace.
 
-**Where do new contacts come from?** In the prototype: CRM contacts, call recordings and public news, all sample data. Contact data providers are the next step, checked in order and only for empty seats. See [Where contacts come from](#where-contacts-come-from).
+**Where do new contacts come from?** CRM contacts, call recordings and public news first. For required seats that are still empty, a provider waterfall (ZoomInfo and Demandbase in North America, Lusha and Cognism in EMEA) suggests people. In the prototype the provider results are fictional sample data; no provider is called. See [Contact sourcing and data quality](#contact-sourcing-and-data-quality).
 
 **Why up to four?** Sellers act on a short list; the full template stays visible as coverage. Whether four should scale by segment is an open question.
 
-**Known limitations:** offline decisions reset on restart; regional contact rules (EU and UK lawful basis) aren't built yet; identity matching is deliberately narrow (same first name and last initial, one match); weights aren't tuned from feedback yet.
+**Known limitations:** offline decisions reset on restart; provider results are sample data and no real provider or email verifier is called; an added suggestion isn't written back to a CRM; country rules cover cold email by country only, not every national nuance (legal review sets the final rules); identity matching is deliberately narrow (same first name and last initial, one match); weights aren't tuned from feedback yet.
 
 ## License
 

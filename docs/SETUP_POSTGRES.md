@@ -35,7 +35,7 @@ printf "BGI_ADMIN_DATABASE_URL=%s\n" "$(pbpaste)" >> .env
 npm run db:setup -- --app-role
 ```
 
-It runs `postgres/01_schema.sql` (schema `bgi` and its tables), `02_views.sql`, `03_seed.sql` (the fictional data) and `04_app_role.sql` (a least-privilege login, `bgi_app`), then builds a run. Expect `Run 1 written: 25 accounts, 52 recommended, 1 claim(s) removed`.
+It runs `postgres/01_schema.sql` (schema `bgi` and its tables, including the sample provider records), `02_views.sql` (including `v_data_quality` and `v_sourcing_attempt`), `03_seed.sql` (the fictional data) and `04_app_role.sql` (a least-privilege login, `bgi_app`), then builds a run. Expect `Run 1 written: 25 accounts, 52 recommended, 1 claim(s) removed`.
 
 It's safe to re-run: inputs reload, and earlier runs and your decisions are kept.
 

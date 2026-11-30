@@ -98,6 +98,15 @@ Mid-market averages the two columns; strategic uses enterprise. An unverified id
 - **Who:** up to four seated people in slate order. If fewer seats are filled, the best remaining eligible people are added as *connectors* ("Ask who the economic buyer is").
 - **Whether:** readiness = engaged 1, reach out or confirm 0.5, gap 0, averaged over required seats. The old four-fixed-role number is kept beside it. ≥ 60 *can execute*, 40–59 *can start, but key seats are thin*, < 40 *not yet: multithread*.
 
+### Data quality and sourcing
+
+Rules and rationale: [SOURCING.md](SOURCING.md). Code: `app/lib/sourcing.js`, called from `engine.js`.
+
+- **Gates** run in `profile()`: blocking reasons set `blocked`; warnings go to `quality.flags` (`Re-verify before sending` past `stale_days`, `Re-verify in the next batch` past `fresh_days`, catch-all or unknown email). Freshness uses the later of `last_verified` and `last_engaged`.
+- **Channel rules:** for a country in `consent_email_countries`, email is removed from `channels` unless the record has `consent`; the next step becomes "Call or warm intro (country rules)" and reachability scores 0.4 instead of 1.
+- **Waterfall** runs after the slate, once per required gap seat, over `sourcing.routes[region]`. A record matches when its title classifies to the seat's role. Results per attempt: `match`, `risky` (catch-all, keep looking), `no_match` (no credits), `blocked` (opted out or blocked in the CRM), `in_crm`, `invalid`. The first `match` stops; with none, the first `risky` is suggested with a flag. The suggestion is attached to the gap (`what[].suggestion`) and never changes readiness.
+- **Adding a suggestion** records a `selected` decision for its `PRV-…` id; the person joins the list as `added`, and the hand-off carries `source`, `channels` and `checks`.
+
 ## Seller workflow (state)
 
 ```mermaid
@@ -125,9 +134,10 @@ The latest decision wins, per account and per person. The buying group, contact 
 
 | Table | Purpose |
 | --- | --- |
-| `bgi.account`, `bgi.contact`, `bgi.signal`, `bgi.draft` | Inputs as VARIANT, keyed by account key, contact ID and evidence ID |
+| `bgi.account`, `bgi.contact`, `bgi.signal`, `bgi.draft` | Inputs as jsonb, keyed by account key, contact ID and evidence ID. Contacts carry `country`, `last_verified` and `email_status` |
+| `bgi.provider_record` | Sample enrichment results (ZoomInfo, Demandbase, Lusha, Cognism), used only for empty required seats. Fictional |
 | `bgi.account_focus` | Which accounts and why now, exported from Account Focus |
-| `bgi.config` | `demo_today`, `max_recommended` (jsonb values) |
+| `bgi.config` | `demo_today`, `max_recommended`, `sourcing` (jsonb values) |
 | `bgi.run` | One row per run; the whole result as `PAYLOAD` |
 | `bgi.decision` | Seller decisions: account (person null) and person |
 | `bgi.handoff` | Selected people sent to Orbit, with cited reasons |
@@ -149,7 +159,7 @@ One row per seat, from the latest run. Every fact carries its date, its sources 
 | `why` | Validated reasons |
 | `evidence`, `sources`, `identity` | Evidence IDs, source systems, verified or unverified |
 
-Other views: `v_readiness` (whether, per account, with the gate), `v_recommended` (who, for accepted accounts, with decisions), `v_account_gate`, `v_contact_decision`, `v_decision_summary`, `v_latest_run`.
+Other views: `v_readiness` (whether, per account, with the gate), `v_recommended` (who, for accepted accounts, with decisions), `v_data_quality` (fresh, aging, stale, blocked and risky counts per account), `v_sourcing_attempt` (one row per provider attempt for each empty seat, with credits), `v_account_gate`, `v_contact_decision`, `v_decision_summary`, `v_latest_run`.
 
 ### Evidence ID patterns
 
@@ -184,10 +194,10 @@ A locked account returns `where`, `gate`, `locked: true`, `template` and `readin
 
 | Event | Actor | When |
 | --- | --- | --- |
-| `RUN_STARTED`, `DISCOVER`, `RESEARCH`, `COMPOSE`, `VALIDATE` | bgi | Each run stage, with counts |
+| `RUN_STARTED`, `DISCOVER`, `RESEARCH`, `COMPOSE`, `DATA_QUALITY`, `SOURCE_GAPS`, `VALIDATE` | bgi | Each run stage, with counts (`SOURCE_GAPS`: empty seats sent to the sample waterfall, verified matches, credits) |
 | `CLAIM_REMOVED` | validator | A claim had no known evidence ID |
 | `ACCOUNT_ACCEPTED`, `ACCOUNT_NOT_NOW`, `ACCOUNT_REOPENED` | seller | Account gate decisions |
-| `CONTACT_SELECTED`, `CONTACT_REJECTED`, `CONTACT_SWAPPED` | seller | Person decisions (rejections carry a reason) |
+| `CONTACT_SELECTED`, `CONTACT_REJECTED`, `CONTACT_SWAPPED` | seller | Person decisions (rejections carry a reason; adding a provider suggestion is a `CONTACT_SELECTED` reading "Added … from …") |
 | `HANDOFF_TO_ORBIT` | seller | Selected people sent to Orbit |
 | `ORBIT_RUN_STARTED`, `ORBIT_NOT_REACHED` | bgi | Orbit's answer |
 

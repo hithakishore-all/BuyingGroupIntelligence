@@ -164,3 +164,46 @@ test('guardrails across the whole book: no blocked person on any slate; determin
     for (const p of r.people) if (p.score != null) assert.ok(p.score >= 0 && p.score <= 100);
   }
 });
+
+test('data quality: stale and catch-all records are flagged, country rules withhold cold email', () => {
+  const k = run('GTM-0024');
+  assert.deepStrictEqual(person(k, 'Renee Albright').quality.flags, ['Re-verify before sending']);
+  assert.strictEqual(person(k, 'Renee Albright').quality.freshness, 'stale');
+  assert.ok(person(k, 'Marco Bellini').quality.flags.includes('Catch-all email: one-to-one only'));
+  assert.strictEqual(k.quality.fresh_share, 80);
+  assert.ok(k.quality.issues.some((i) => i.level === 'block' && i.name === 'Service Desk'));
+  const de = run('GTM-0010');
+  const owen = de.people.find((p) => p.crm_ref || p.sources.includes('crm'));
+  assert.ok(!owen.channels.includes('email'), 'Germany: no cold email without consent');
+  assert.match(owen.channel_note, /Germany/);
+  assert.ok(de.slate.some((s) => s.path === 'Call or warm intro (country rules)'));
+  const ca = run('GTM-0017');
+  assert.ok(ca.people.every((p) => !p.channels.includes('email')), 'Canada: CASL needs consent');
+});
+
+test('sourcing: providers fill only empty required seats, stop at the first verified match, and the CRM opt-out wins', () => {
+  const k = run('GTM-0024');
+  const req = (r, role) => r.sourcing.requests.find((q) => q.role === role);
+  assert.deepStrictEqual(k.sourcing.route, ['ZoomInfo', 'Demandbase']);
+  assert.strictEqual(k.sourcing.empty_seats, k.what.length, 'one request per empty required seat');
+  assert.deepStrictEqual(req(k, 'end_user_lead').attempts.map((t) => t.result), ['match'], 'stops at the first verified match');
+  assert.deepStrictEqual(req(k, 'procurement').attempts.map((t) => t.result), ['risky', 'match'], 'a catch-all keeps the search going');
+  assert.strictEqual(k.what.find((g) => g.role === 'procurement').suggestion.provider_label, 'Demandbase');
+  assert.strictEqual(req(k, 'security_risk').credits, 0, 'no match costs nothing');
+  assert.strictEqual(k.whether.template, 50, 'suggestions never change readiness');
+  const n = run('GTM-0001');
+  assert.strictEqual(req(n, 'champion').attempts[0].result, 'blocked', 'Morgan Ellis opted out in CRM; provider record ignored');
+  assert.strictEqual(n.what.find((g) => g.role === 'champion').suggestion.name, 'Avery Brooks');
+  assert.strictEqual(n.whether.template, 21);
+  const j = run('GTM-0002');
+  assert.deepStrictEqual(j.sourcing.route, ['Lusha', 'Cognism'], 'EMEA routes to Lusha first');
+  const ai = j.what.find((g) => g.role === 'technical_evaluator').suggestion;
+  assert.strictEqual(ai.verified, false, 'only a risky match: suggested, flagged');
+  assert.ok(ai.flags.includes('Catch-all email: one-to-one only'));
+  const kv = run('GTM-0010').what.find((g) => g.role === 'economic_buyer').suggestion;
+  assert.strictEqual(kv.email, null, 'Germany: email withheld from the suggestion');
+  assert.ok(!kv.channels.includes('email'));
+  for (const r of runAll(data).accounts) {
+    for (const s of r.slate) if (s.suggestion) assert.ok(s.required && s.state === 'gap', 'suggestions only on empty required seats');
+  }
+});

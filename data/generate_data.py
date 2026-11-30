@@ -43,7 +43,30 @@ account_focus = read('account_focus.json')
 
 # Settings this product adds to the shared config.
 config = dict(config)
-config.update({'product': 'Buying Group Intelligence', 'bgi_version': 'bgi_v0.2', 'max_recommended': 4})
+config.update({'product': 'Buying Group Intelligence', 'bgi_version': 'bgi_v0.3', 'max_recommended': 4})
+
+# Contact sourcing and data quality (docs/SOURCING.md). Provider names describe common market options;
+# every provider record below is fictional sample data, not output from any real service.
+config['sourcing'] = {
+    'orchestrator': 'Clay (sample)',
+    'routes': {'NA': ['zoominfo', 'demandbase'], 'EMEA': ['lusha', 'cognism'], 'APAC': ['zoominfo', 'lusha']},
+    'providers': {
+        'zoominfo': {'label': 'ZoomInfo', 'credits': 1},
+        'demandbase': {'label': 'Demandbase', 'credits': 1},
+        'lusha': {'label': 'Lusha', 'credits': 1},
+        'cognism': {'label': 'Cognism', 'credits': 1},
+    },
+    'fresh_days': 90,
+    'stale_days': 180,
+    # Countries where cold B2B email generally needs prior consent: email is withheld unless consent is on file.
+    'consent_email_countries': ['DE', 'AT', 'CA'],
+}
+
+# Country per account (shared base data carries only the region). Everything else defaults by region.
+COUNTRY_BY_ACCOUNT = {'GTM-0002': 'GB', 'GTM-0022': 'GB', 'GTM-0005': 'NL', 'GTM-0010': 'DE', 'GTM-0017': 'CA'}
+REGION_COUNTRY = {'NA': 'US', 'EMEA': 'GB', 'APAC': 'AU'}
+accounts = [dict(a, country=COUNTRY_BY_ACCOUNT.get(a['key'], REGION_COUNTRY.get(a.get('region'), 'US'))) for a in accounts]
+country_of = {a['key']: a['country'] for a in accounts}
 
 # Records that prove the eligibility rules (each one is named in the README's demo table).
 ELIGIBILITY_DEMO = [
@@ -62,6 +85,59 @@ ELIGIBILITY_DEMO = [
 ]
 known = {c['id'] for c in contacts}
 contacts = contacts + [c for c in ELIGIBILITY_DEMO if c['id'] not in known]
+
+# CRM data quality fields. Default: verified when last engaged, else on the last CRM hygiene pass.
+HYGIENE_PASS = '2026-08-24'
+QUALITY = {
+    '003ORB000000088AAA': {'last_verified': '2026-03-30', '_demo': 'stale: re-verify before sending'},   # Renee Albright
+    '003ORB000000002AAA': {'last_verified': '2026-06-15', '_demo': 'aging: re-verify in the next batch'},  # Jordan Patel
+    '003ORB000000091AAA': {'email_status': 'catch_all', '_demo': 'catch-all domain: one-to-one only'},   # Marco Bellini
+}
+
+
+def with_quality(c):
+    c = dict(c)
+    q = QUALITY.get(c['id'], {})
+    c['country'] = country_of.get(c['account'], 'US')
+    c['last_verified'] = q.get('last_verified') or c.get('last_engaged') or HYGIENE_PASS
+    c['email_status'] = q.get('email_status') or ('invalid' if c.get('email_bounced') else 'valid' if c.get('email') else None)
+    if q.get('_demo') and not c.get('_demo'):
+        c['_demo'] = q['_demo']
+    return c
+
+
+contacts = [with_quality(c) for c in contacts]
+
+
+# Sample provider records: what an enrichment waterfall would return for empty seats. Fictional people.
+def prv(provider, account, name, title, status='valid', as_of='2026-11-08', email=None, demo=None):
+    first, last = name.lower().replace('.', '').split(' ', 1)
+    domain = {'GTM-0024': 'keystoneelevator', 'GTM-0001': 'northstarfield', 'GTM-0002': 'juniperridgehealth',
+              'GTM-0010': 'kestrelbio', 'GTM-0005': 'verdantgrid', 'GTM-0006': 'tessellateretail'}[account]
+    r = {'provider': provider, 'account': account, 'name': name, 'title': title,
+         'email': email or '%s.%s@%s.example' % (first, last.replace(' ', ''), domain),
+         'email_status': status, 'country': country_of[account], 'as_of': as_of}
+    if demo:
+        r['_demo'] = demo
+    return r
+
+
+providers = [
+    prv('zoominfo', 'GTM-0024', 'Tasha Greene', 'Field Service Manager', demo='first provider matches: waterfall stops'),
+    prv('zoominfo', 'GTM-0024', 'Owen Pratt', 'Procurement Manager', 'catch_all', demo='catch-all: kept looking'),
+    prv('demandbase', 'GTM-0024', 'Priya Raman', 'Director of Procurement', demo='second provider verifies the seat'),
+    prv('zoominfo', 'GTM-0001', 'Morgan Ellis', 'Director of Field Service', email='morgan.ellis@northstarfield.example',
+        demo='opted out in CRM: the opt-out wins over provider data'),
+    prv('demandbase', 'GTM-0001', 'Avery Brooks', 'Head of Field Operations'),
+    prv('zoominfo', 'GTM-0001', 'Grace Liu', 'CFO'),
+    prv('demandbase', 'GTM-0001', 'Ben Carter', 'IT Director'),
+    prv('lusha', 'GTM-0002', 'Fiona Marsh', 'Head of Clinical Operations', demo='EMEA routes to Lusha first'),
+    prv('cognism', 'GTM-0002', 'Gareth Hughes', 'Finance Director', demo='Cognism fills what Lusha missed'),
+    prv('cognism', 'GTM-0002', 'Aisha Rahman', 'IT Director', 'catch_all', demo='only a risky match: one-to-one only'),
+    prv('lusha', 'GTM-0010', 'Katrin Vogel', 'CFO', demo='Germany: call or warm intro only'),
+    prv('lusha', 'GTM-0005', 'Sanne de Vries', 'IT Director'),
+    prv('lusha', 'GTM-0006', 'Mia Thompson', 'CFO', demo='APAC: ZoomInfo missed, Lusha matched'),
+]
 
 # Scripted agent wording. Every claim is validated; the second has no evidence ID and is removed on purpose.
 drafts = [
@@ -85,7 +161,7 @@ decisions = [
 # ---- data/seed ----
 for name, obj in [('accounts.json', accounts), ('contacts.json', contacts), ('signals.json', signals),
                   ('config.json', config), ('account_focus.json', account_focus), ('drafts.json', drafts),
-                  ('decisions.json', decisions)]:
+                  ('decisions.json', decisions), ('providers.json', providers)]:
     write(os.path.join(SEED, name), dump(obj))
 
 
@@ -95,7 +171,6 @@ def apex_str(s):
 
 
 TYPE = {'Customer': 'Customer - Direct', 'Prospect': 'Prospect'}
-COUNTRY = {'NA': 'US', 'EMEA': 'GB', 'APAC': 'AU'}
 lines = [
     '// Buying Group Intelligence demo seed. Generated by data/generate_data.py. All data is fictional.',
     "// Safe to re-run: it deletes only records it created (Account.Site = '%s')." % MARK,
@@ -110,13 +185,14 @@ for a in accounts:
     emp = 'null' if a.get('employees') is None else str(a['employees'])
     lines.append("acc.put(%s, new Account(Name=%s, AccountNumber=%s, Site=MARK, Industry=%s, NumberOfEmployees=%s, Type=%s, BillingCountryCode=%s));" % (
         apex_str(a['key']), apex_str(a['name']), apex_str(a['key']), apex_str(a.get('industry') or 'Other'), emp,
-        apex_str(TYPE.get(a['type'], 'Prospect')), apex_str(COUNTRY.get(a.get('region'), 'US'))))
+        apex_str(TYPE.get(a['type'], 'Prospect')), apex_str(a['country'])))
 lines.append('insert acc.values();')
 lines.append('List<Contact> cons = new List<Contact>();')
 for c in contacts:
     parts = c['name'].split(' ', 1)
     first, last = (parts[0], parts[1]) if len(parts) == 2 else ('', parts[0])
-    desc = 'bgi_key=%s; bgi_role=%s; last_engaged=%s' % (c['id'], c.get('role') or '', c.get('last_engaged') or '')
+    desc = 'bgi_key=%s; bgi_role=%s; last_engaged=%s; last_verified=%s; email_status=%s' % (
+        c['id'], c.get('role') or '', c.get('last_engaged') or '', c.get('last_verified') or '', c.get('email_status') or '')
     fields = ['AccountId=acc.get(%s).Id' % apex_str(c['account']), 'FirstName=%s' % apex_str(first), 'LastName=%s' % apex_str(last),
               'Title=%s' % apex_str(c.get('title') or ''), 'HasOptedOutOfEmail=%s' % ('true' if c.get('opted_out') else 'false'),
               'DoNotCall=%s' % ('true' if c.get('do_not_call') else 'false'), 'Description=%s' % apex_str(desc)]
@@ -151,6 +227,7 @@ sql = [
     pg_load('account', "x.value->>'key'", "x.value->>'key'", accounts),
     pg_load('contact', "x.value->>'id'", "x.value->>'account'", contacts),
     pg_load('signal', "x.value->>'ref'", "x.value->>'account'", signals),
+    pg_load('provider_record', "(x.value->>'provider') || '|' || (x.value->>'account') || '|' || x.n", "x.value->>'account'", providers),
     pg_load('draft', "(x.value->>'account') || '|' || (x.value->>'person') || '|' || x.n", "x.value->>'account'", drafts),
     'TRUNCATE bgi.account_focus;',
     "INSERT INTO bgi.account_focus (data, source) VALUES (%s, 'seed export');" % pg_json(account_focus),
@@ -168,5 +245,5 @@ sql = [
 ]
 write(os.path.join(ROOT, 'postgres', '03_seed.sql'), '\n'.join(sql))
 
-print('Wrote data/seed (%d accounts, %d contacts, %d signals), salesforce/seed.apex, postgres/03_seed.sql'
-      % (len(accounts), len(contacts), len(signals)))
+print('Wrote data/seed (%d accounts, %d contacts, %d signals, %d sample provider records), salesforce/seed.apex, postgres/03_seed.sql'
+      % (len(accounts), len(contacts), len(signals), len(providers)))

@@ -1,7 +1,7 @@
 {
  "generated_from": "data/seed + app/lib/engine.js",
  "run": {
-  "version": "bgi_v0.2",
+  "version": "bgi_v0.3",
   "as_of": "2026-11-09",
   "model": "scripted",
   "owner": {
@@ -53,6 +53,44 @@
     "timing": 10
    }
   },
+  "sourcing": {
+   "orchestrator": "Clay (sample)",
+   "routes": {
+    "NA": [
+     "zoominfo",
+     "demandbase"
+    ],
+    "EMEA": [
+     "lusha",
+     "cognism"
+    ],
+    "APAC": [
+     "zoominfo",
+     "lusha"
+    ]
+   },
+   "providers": {
+    "zoominfo": {
+     "label": "ZoomInfo",
+     "credits": 1
+    },
+    "demandbase": {
+     "label": "Demandbase",
+     "credits": 1
+    },
+    "lusha": {
+     "label": "Lusha",
+     "credits": 1
+    },
+    "cognism": {
+     "label": "Cognism",
+     "credits": 1
+    }
+   },
+   "fresh_days": 90,
+   "stale_days": 180,
+   "sample": true
+  },
   "accounts": [
    {
     "where": {
@@ -95,21 +133,70 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Luis Ortega who this is"
+      "path": "Ask Luis Ortega who this is",
+      "suggestion": {
+       "id": "PRV-zoominfo-tasha-greene",
+       "name": "Tasha Greene",
+       "title": "Field Service Manager",
+       "role": "end_user_lead",
+       "role_label": "End-user lead",
+       "seniority": "MGR",
+       "provider": "zoominfo",
+       "provider_label": "ZoomInfo",
+       "via": "Clay (sample)",
+       "email": "tasha.greene@keystoneelevator.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Luis Ortega who this is"
+      "path": "Ask Luis Ortega who this is",
+      "suggestion": {
+       "id": "PRV-demandbase-priya-raman",
+       "name": "Priya Raman",
+       "title": "Director of Procurement",
+       "role": "procurement",
+       "role_label": "Procurement",
+       "seniority": "DIR",
+       "provider": "demandbase",
+       "provider_label": "Demandbase",
+       "via": "Clay (sample)",
+       "email": "priya.raman@keystoneelevator.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Luis Ortega who this is"
+      "path": "Ask Luis Ortega who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -176,7 +263,9 @@
      "employees": 4200,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Machinery"
+     "industry": "Machinery",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -278,7 +367,31 @@
       "person": null,
       "look_for": "Manager or Team Lead of the people who will use it",
       "path": "Ask Luis Ortega who this is",
-      "order": 5
+      "order": 5,
+      "suggestion": {
+       "id": "PRV-zoominfo-tasha-greene",
+       "name": "Tasha Greene",
+       "title": "Field Service Manager",
+       "role": "end_user_lead",
+       "role_label": "End-user lead",
+       "seniority": "MGR",
+       "provider": "zoominfo",
+       "provider_label": "ZoomInfo",
+       "via": "Clay (sample)",
+       "email": "tasha.greene@keystoneelevator.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "procurement",
@@ -289,7 +402,31 @@
       "person": null,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
       "path": "Ask Luis Ortega who this is",
-      "order": 6
+      "order": 6,
+      "suggestion": {
+       "id": "PRV-demandbase-priya-raman",
+       "name": "Priya Raman",
+       "title": "Director of Procurement",
+       "role": "procurement",
+       "role_label": "Procurement",
+       "seniority": "DIR",
+       "provider": "demandbase",
+       "provider_label": "Demandbase",
+       "via": "Clay (sample)",
+       "email": "priya.raman@keystoneelevator.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "security_risk",
@@ -379,7 +516,16 @@
        "GONG-9120#4",
        "PUB-NEWS-0024-01"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-11-04",
+       "verified_days": 5,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000082AAA",
@@ -440,7 +586,16 @@
        "SFDC-003ORB000000082AAA",
        "GONG-9120#7"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-11-04",
+       "verified_days": 5,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000083AAA",
@@ -493,7 +648,16 @@
       "evidence": [
        "SFDC-003ORB000000083AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-10-30",
+       "verified_days": 10,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000088AAA",
@@ -546,7 +710,18 @@
       "evidence": [
        "SFDC-003ORB000000088AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-03-30",
+       "verified_days": 224,
+       "freshness": "stale",
+       "flags": [
+        "Re-verify before sending"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000091AAA",
@@ -599,7 +774,18 @@
       "evidence": [
        "SFDC-003ORB000000091AAA"
       ],
-      "on_slate": false
+      "on_slate": false,
+      "quality": {
+       "email_status": "catch_all",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": [
+        "Catch-all email: one-to-one only"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000090AAA",
@@ -632,7 +818,16 @@
       "evidence": [
        "SFDC-003ORB000000090AAA"
       ],
-      "on_slate": false
+      "on_slate": false,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -641,6 +836,131 @@
      "seats_required": 7,
      "seats_engaged": 3,
      "gaps": 3
+    },
+    "quality": {
+     "contacts": 6,
+     "fresh": 4,
+     "aging": 0,
+     "stale": 1,
+     "blocked": 1,
+     "risky_email": 1,
+     "duplicates": 1,
+     "fresh_share": 80,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB000000082AAA",
+       "name": "Luis Ortega",
+       "level": "info",
+       "issue": "Duplicate record L. Ortega (003ORB000000089AAA) shares this email",
+       "action": "Merged into one person"
+      },
+      {
+       "person": "003ORB000000088AAA",
+       "name": "Renee Albright",
+       "level": "warn",
+       "issue": "Re-verify before sending",
+       "action": "Re-check the email before the first send"
+      },
+      {
+       "person": "003ORB000000090AAA",
+       "name": "Service Desk",
+       "level": "block",
+       "issue": "Shared inbox, not a person",
+       "action": "Not a person; never recommended"
+      },
+      {
+       "person": "003ORB000000091AAA",
+       "name": "Marco Bellini",
+       "level": "warn",
+       "issue": "Catch-all email: one-to-one only",
+       "action": "Send one-to-one, never in bulk"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "match",
+         "credits": 1,
+         "detail": "Tasha Greene: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-zoominfo-tasha-greene",
+       "credits": 1
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "risky",
+         "credits": 1,
+         "detail": "Owen Pratt: catch-all email, kept looking"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "match",
+         "credits": 1,
+         "detail": "Priya Raman: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-demandbase-priya-raman",
+       "credits": 2
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 3,
+     "filled": 2,
+     "risky": 0,
+     "credits": 3,
+     "sample": true
     },
     "validation": {
      "claims": 15,
@@ -698,35 +1018,109 @@
       "label": "Champion",
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Riley Chen who this is"
+      "path": "Ask Riley Chen who this is",
+      "suggestion": {
+       "id": "PRV-demandbase-avery-brooks",
+       "name": "Avery Brooks",
+       "title": "Head of Field Operations",
+       "role": "champion",
+       "role_label": "Champion",
+       "seniority": "DIR",
+       "provider": "demandbase",
+       "provider_label": "Demandbase",
+       "via": "Clay (sample)",
+       "email": "avery.brooks@northstarfield.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Riley Chen who this is"
+      "path": "Ask Riley Chen who this is",
+      "suggestion": {
+       "id": "PRV-zoominfo-grace-liu",
+       "name": "Grace Liu",
+       "title": "CFO",
+       "role": "economic_buyer",
+       "role_label": "Economic buyer",
+       "seniority": "C",
+       "provider": "zoominfo",
+       "provider_label": "ZoomInfo",
+       "via": "Clay (sample)",
+       "email": "grace.liu@northstarfield.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Riley Chen who this is"
+      "path": "Ask Riley Chen who this is",
+      "suggestion": {
+       "id": "PRV-demandbase-ben-carter",
+       "name": "Ben Carter",
+       "title": "IT Director",
+       "role": "technical_evaluator",
+       "role_label": "Technical evaluator",
+       "seniority": "DIR",
+       "provider": "demandbase",
+       "provider_label": "Demandbase",
+       "via": "Clay (sample)",
+       "email": "ben.carter@northstarfield.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Riley Chen who this is"
+      "path": "Ask Riley Chen who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Riley Chen who this is"
+      "path": "Ask Riley Chen who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -765,7 +1159,9 @@
      "employees": 1800,
      "type": "Customer",
      "motion": "Expansion",
-     "industry": "Consulting"
+     "industry": "Consulting",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -859,7 +1255,31 @@
       "person": null,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
       "path": "Ask Riley Chen who this is",
-      "order": 3
+      "order": 3,
+      "suggestion": {
+       "id": "PRV-demandbase-avery-brooks",
+       "name": "Avery Brooks",
+       "title": "Head of Field Operations",
+       "role": "champion",
+       "role_label": "Champion",
+       "seniority": "DIR",
+       "provider": "demandbase",
+       "provider_label": "Demandbase",
+       "via": "Clay (sample)",
+       "email": "avery.brooks@northstarfield.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "economic_buyer",
@@ -870,7 +1290,31 @@
       "person": null,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
       "path": "Ask Riley Chen who this is",
-      "order": 4
+      "order": 4,
+      "suggestion": {
+       "id": "PRV-zoominfo-grace-liu",
+       "name": "Grace Liu",
+       "title": "CFO",
+       "role": "economic_buyer",
+       "role_label": "Economic buyer",
+       "seniority": "C",
+       "provider": "zoominfo",
+       "provider_label": "ZoomInfo",
+       "via": "Clay (sample)",
+       "email": "grace.liu@northstarfield.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "technical_evaluator",
@@ -881,7 +1325,31 @@
       "person": null,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
       "path": "Ask Riley Chen who this is",
-      "order": 5
+      "order": 5,
+      "suggestion": {
+       "id": "PRV-demandbase-ben-carter",
+       "name": "Ben Carter",
+       "title": "IT Director",
+       "role": "technical_evaluator",
+       "role_label": "Technical evaluator",
+       "seniority": "DIR",
+       "provider": "demandbase",
+       "provider_label": "Demandbase",
+       "via": "Clay (sample)",
+       "email": "ben.carter@northstarfield.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
@@ -969,7 +1437,16 @@
        "GONG-8812#6",
        "GONG-8812#4"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-10-14",
+       "verified_days": 26,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000002AAA",
@@ -1022,7 +1499,18 @@
       "evidence": [
        "SFDC-003ORB000000002AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-06-15",
+       "verified_days": 147,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000003AAA",
@@ -1054,7 +1542,16 @@
       "evidence": [
        "SFDC-003ORB000000003AAA"
       ],
-      "on_slate": false
+      "on_slate": false,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -1063,6 +1560,165 @@
      "seats_required": 7,
      "seats_engaged": 1,
      "gaps": 5
+    },
+    "quality": {
+     "contacts": 3,
+     "fresh": 1,
+     "aging": 1,
+     "stale": 0,
+     "blocked": 1,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 50,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB000000002AAA",
+       "name": "Jordan Patel",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      },
+      {
+       "person": "003ORB000000003AAA",
+       "name": "Morgan Ellis",
+       "level": "block",
+       "issue": "Opted out of email",
+       "action": "Never contacted; the opt-out wins over any provider data"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": true,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "blocked",
+         "credits": 1,
+         "detail": "Morgan Ellis: Opted out of email in the CRM. The CRM wins; provider record ignored"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "match",
+         "credits": 1,
+         "detail": "Avery Brooks: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-demandbase-avery-brooks",
+       "credits": 2
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "match",
+         "credits": 1,
+         "detail": "Grace Liu: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-zoominfo-grace-liu",
+       "credits": 1
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "match",
+         "credits": 1,
+         "detail": "Ben Carter: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-demandbase-ben-carter",
+       "credits": 1
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 5,
+     "filled": 3,
+     "risky": 0,
+     "credits": 4,
+     "sample": true
     },
     "validation": {
      "claims": 5,
@@ -1114,21 +1770,24 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Tom Becker who this is"
+      "path": "Ask Tom Becker who this is",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Ask Tom Becker who this is"
+      "path": "Ask Tom Becker who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Tom Becker who this is"
+      "path": "Ask Tom Becker who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -1183,7 +1842,9 @@
      "employees": 2600,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Construction"
+     "industry": "Construction",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -1370,7 +2031,16 @@
        "SFDC-003ORB000000111AAA",
        "GONG-9033#2"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-11-03",
+       "verified_days": 6,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000114AAA",
@@ -1431,7 +2101,16 @@
        "SFDC-003ORB000000114AAA",
        "GONG-9033#5"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-11-03",
+       "verified_days": 6,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000112AAA",
@@ -1484,7 +2163,16 @@
       "evidence": [
        "SFDC-003ORB000000112AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-10-27",
+       "verified_days": 13,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000113AAA",
@@ -1537,7 +2225,16 @@
       "evidence": [
        "SFDC-003ORB000000113AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000117AAA",
@@ -1570,7 +2267,16 @@
       "evidence": [
        "SFDC-003ORB000000117AAA"
       ],
-      "on_slate": false
+      "on_slate": false,
+      "quality": {
+       "email_status": "invalid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -1579,6 +2285,117 @@
      "seats_required": 7,
      "seats_engaged": 3,
      "gaps": 3
+    },
+    "quality": {
+     "contacts": 5,
+     "fresh": 4,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 1,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 100,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB000000117AAA",
+       "name": "Mark Dunn",
+       "level": "block",
+       "issue": "Email bounced",
+       "action": "Find and verify a new address"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 3,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 10,
@@ -1630,28 +2447,32 @@
       "label": "Implementer / admin",
       "second": false,
       "look_for": "Systems admin, RevOps, IT operations or Business Systems analyst",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      }
     ],
     "who": [
@@ -1700,7 +2521,9 @@
      "employees": 3100,
      "type": "Customer",
      "motion": "Renewal risk",
-     "industry": "Healthcare"
+     "industry": "Healthcare",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -1807,7 +2630,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Systems admin, RevOps, IT operations or Business Systems analyst",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 5
      },
      {
@@ -1818,7 +2641,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 6
      },
      {
@@ -1829,7 +2652,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 7
      },
      {
@@ -1840,7 +2663,7 @@
       "state": "gap",
       "person": null,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 8
      }
     ],
@@ -1911,7 +2734,16 @@
        "SFDC-003ORB000000121AAA",
        "GONG-8790#9"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-09-23",
+       "verified_days": 47,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000122AAA",
@@ -1964,7 +2796,18 @@
       "evidence": [
        "SFDC-003ORB000000122AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-06-10",
+       "verified_days": 152,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000124AAA",
@@ -2017,7 +2860,18 @@
       "evidence": [
        "SFDC-003ORB000000124AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-05-20",
+       "verified_days": 173,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000123AAA",
@@ -2070,7 +2924,16 @@
       "evidence": [
        "SFDC-003ORB000000123AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-18",
+       "verified_days": 83,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -2079,6 +2942,148 @@
      "seats_required": 7,
      "seats_engaged": 0,
      "gaps": 4
+    },
+    "quality": {
+     "contacts": 4,
+     "fresh": 2,
+     "aging": 2,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 50,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB000000122AAA",
+       "name": "Paul Hartley",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      },
+      {
+       "person": "003ORB000000124AAA",
+       "name": "Daniel Shore",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "implementer_admin",
+       "label": "Implementer / admin",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 4,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 10,
@@ -2129,35 +3134,111 @@
       "label": "Champion",
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Elena Rossi who this is"
+      "path": "Ask Elena Rossi who this is",
+      "suggestion": {
+       "id": "PRV-lusha-fiona-marsh",
+       "name": "Fiona Marsh",
+       "title": "Head of Clinical Operations",
+       "role": "champion",
+       "role_label": "Champion",
+       "seniority": "DIR",
+       "provider": "lusha",
+       "provider_label": "Lusha",
+       "via": "Clay (sample)",
+       "email": "fiona.marsh@juniperridgehealth.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "GB",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Elena Rossi who this is"
+      "path": "Ask Elena Rossi who this is",
+      "suggestion": {
+       "id": "PRV-cognism-gareth-hughes",
+       "name": "Gareth Hughes",
+       "title": "Finance Director",
+       "role": "economic_buyer",
+       "role_label": "Economic buyer",
+       "seniority": "DIR",
+       "provider": "cognism",
+       "provider_label": "Cognism",
+       "via": "Clay (sample)",
+       "email": "gareth.hughes@juniperridgehealth.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "GB",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Elena Rossi who this is"
+      "path": "Ask Elena Rossi who this is",
+      "suggestion": {
+       "id": "PRV-cognism-aisha-rahman",
+       "name": "Aisha Rahman",
+       "title": "IT Director",
+       "role": "technical_evaluator",
+       "role_label": "Technical evaluator",
+       "seniority": "DIR",
+       "provider": "cognism",
+       "provider_label": "Cognism",
+       "via": "Clay (sample)",
+       "email": "aisha.rahman@juniperridgehealth.example",
+       "email_status": "catch_all",
+       "verified_on": "2026-11-08",
+       "country": "GB",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": false,
+       "flags": [
+        "Catch-all email: one-to-one only"
+       ],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Elena Rossi who this is"
+      "path": "Ask Elena Rossi who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Elena Rossi who this is"
+      "path": "Ask Elena Rossi who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -2198,7 +3279,9 @@
      "employees": 5400,
      "type": "Customer",
      "motion": "Expansion",
-     "industry": "Healthcare"
+     "industry": "Healthcare",
+     "region": "EMEA",
+     "country": "GB"
     },
     "segment": {
      "key": "enterprise",
@@ -2292,7 +3375,31 @@
       "person": null,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
       "path": "Ask Elena Rossi who this is",
-      "order": 3
+      "order": 3,
+      "suggestion": {
+       "id": "PRV-lusha-fiona-marsh",
+       "name": "Fiona Marsh",
+       "title": "Head of Clinical Operations",
+       "role": "champion",
+       "role_label": "Champion",
+       "seniority": "DIR",
+       "provider": "lusha",
+       "provider_label": "Lusha",
+       "via": "Clay (sample)",
+       "email": "fiona.marsh@juniperridgehealth.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "GB",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "economic_buyer",
@@ -2303,7 +3410,31 @@
       "person": null,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
       "path": "Ask Elena Rossi who this is",
-      "order": 4
+      "order": 4,
+      "suggestion": {
+       "id": "PRV-cognism-gareth-hughes",
+       "name": "Gareth Hughes",
+       "title": "Finance Director",
+       "role": "economic_buyer",
+       "role_label": "Economic buyer",
+       "seniority": "DIR",
+       "provider": "cognism",
+       "provider_label": "Cognism",
+       "via": "Clay (sample)",
+       "email": "gareth.hughes@juniperridgehealth.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "GB",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "technical_evaluator",
@@ -2314,7 +3445,33 @@
       "person": null,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
       "path": "Ask Elena Rossi who this is",
-      "order": 5
+      "order": 5,
+      "suggestion": {
+       "id": "PRV-cognism-aisha-rahman",
+       "name": "Aisha Rahman",
+       "title": "IT Director",
+       "role": "technical_evaluator",
+       "role_label": "Technical evaluator",
+       "seniority": "DIR",
+       "provider": "cognism",
+       "provider_label": "Cognism",
+       "via": "Clay (sample)",
+       "email": "aisha.rahman@juniperridgehealth.example",
+       "email_status": "catch_all",
+       "verified_on": "2026-11-08",
+       "country": "GB",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": false,
+       "flags": [
+        "Catch-all email: one-to-one only"
+       ],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
@@ -2396,7 +3553,16 @@
       "evidence": [
        "PUB-NEWS-0002-01"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": null,
+       "source": "Public news",
+       "verified_on": null,
+       "verified_days": null,
+       "freshness": "unknown",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000021AAA",
@@ -2449,7 +3615,16 @@
       "evidence": [
        "SFDC-003ORB000000021AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-12",
+       "verified_days": 89,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000022AAA",
@@ -2502,7 +3677,16 @@
       "evidence": [
        "SFDC-003ORB000000022AAA"
       ],
-      "on_slate": false
+      "on_slate": false,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-30",
+       "verified_days": 71,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -2511,6 +3695,150 @@
      "seats_required": 7,
      "seats_engaged": 0,
      "gaps": 5
+    },
+    "quality": {
+     "contacts": 2,
+     "fresh": 2,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 100,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": []
+    },
+    "sourcing": {
+     "region": "EMEA",
+     "country": "GB",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "Lusha",
+      "Cognism"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": true,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "match",
+         "credits": 1,
+         "detail": "Fiona Marsh: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-lusha-fiona-marsh",
+       "credits": 1
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "match",
+         "credits": 1,
+         "detail": "Gareth Hughes: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-cognism-gareth-hughes",
+       "credits": 1
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "risky",
+         "credits": 1,
+         "detail": "Aisha Rahman: catch-all email, kept looking"
+        }
+       ],
+       "outcome": "risky",
+       "suggestion": "PRV-cognism-aisha-rahman",
+       "credits": 1
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 5,
+     "filled": 2,
+     "risky": 1,
+     "credits": 3,
+     "sample": true
     },
     "validation": {
      "claims": 7,
@@ -2561,21 +3889,24 @@
       "label": "Champion",
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Greg Tanner who this is"
+      "path": "Ask Greg Tanner who this is",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Greg Tanner who this is"
+      "path": "Ask Greg Tanner who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Greg Tanner who this is"
+      "path": "Ask Greg Tanner who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -2624,7 +3955,9 @@
      "employees": 2200,
      "type": "Customer",
      "motion": "Expansion",
-     "industry": "Food & Beverage"
+     "industry": "Food & Beverage",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -2823,7 +4156,16 @@
        "SFDC-003ORB000000191AAA",
        "GONG-9101#3"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-10-27",
+       "verified_days": 13,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000192AAA",
@@ -2876,7 +4218,16 @@
       "evidence": [
        "SFDC-003ORB000000192AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-10-30",
+       "verified_days": 10,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000193AAA",
@@ -2929,7 +4280,18 @@
       "evidence": [
        "SFDC-003ORB000000193AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-07-15",
+       "verified_days": 117,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000194AAA",
@@ -2982,7 +4344,18 @@
       "evidence": [
        "SFDC-003ORB000000194AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-06-02",
+       "verified_days": 160,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -2991,6 +4364,124 @@
      "seats_required": 7,
      "seats_engaged": 2,
      "gaps": 3
+    },
+    "quality": {
+     "contacts": 4,
+     "fresh": 2,
+     "aging": 2,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 50,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB000000193AAA",
+       "name": "Lisa Grant",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      },
+      {
+       "person": "003ORB000000194AAA",
+       "name": "Ann Doyle",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": true,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 3,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 9,
@@ -3041,28 +4532,32 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "champion",
       "label": "Champion",
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      }
     ],
     "who": [
@@ -3095,7 +4590,9 @@
      "employees": 900,
      "type": "Customer",
      "motion": "Expansion",
-     "industry": "Finance"
+     "industry": "Finance",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "midmarket",
@@ -3182,7 +4679,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 3
      },
      {
@@ -3193,7 +4690,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 4
      },
      {
@@ -3204,7 +4701,7 @@
       "state": "gap",
       "person": null,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 5
      },
      {
@@ -3215,7 +4712,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 6
      }
     ],
@@ -3288,7 +4785,16 @@
        "GONG-8981#2",
        "GONG-8981#5"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB000000031AAA",
@@ -3341,7 +4847,16 @@
       "evidence": [
        "SFDC-003ORB000000031AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-09-02",
+       "verified_days": 68,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -3350,6 +4865,133 @@
      "seats_required": 6,
      "seats_engaged": 0,
      "gaps": 4
+    },
+    "quality": {
+     "contacts": 2,
+     "fresh": 2,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 100,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": []
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": true,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 4,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 6,
@@ -3400,42 +5042,48 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Nina Park who this is"
+      "path": "Ask Nina Park who this is",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Ask Nina Park who this is"
+      "path": "Ask Nina Park who this is",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Nina Park who this is"
+      "path": "Ask Nina Park who this is",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Nina Park who this is"
+      "path": "Ask Nina Park who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Nina Park who this is"
+      "path": "Ask Nina Park who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Nina Park who this is"
+      "path": "Ask Nina Park who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -3460,7 +5108,9 @@
      "employees": 1300,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Telecommunications"
+     "industry": "Telecommunications",
+     "region": "NA",
+     "country": "CA"
     },
     "segment": {
      "key": "enterprise",
@@ -3611,17 +5261,17 @@
       "engaged": true,
       "email": "nina.park@copperlinefiber.example",
       "channels": [
-       "email",
-       "phone"
+       "phone",
+       "intro"
       ],
       "blocked": null,
-      "score": 47,
+      "score": 41,
       "factors": {
        "role_fit": 0.95,
        "authority": 0.75,
        "engagement": 1,
        "relevance": -0.8,
-       "reachability": 1,
+       "reachability": 0.4,
        "timing": 0
       },
       "caps": [],
@@ -3650,7 +5300,16 @@
        "SFDC-003ORB000000171AAA",
        "GONG-8955#6"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-10-21",
+       "verified_days": 19,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": "Canada: cold email needs prior consent. Call or warm intro only."
      }
     ],
     "readiness": {
@@ -3659,6 +5318,189 @@
      "seats_required": 7,
      "seats_engaged": 1,
      "gaps": 6
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 1,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 100,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB000000171AAA",
+       "name": "Nina Park",
+       "level": "info",
+       "issue": "Canada: cold email needs prior consent. Call or warm intro only.",
+       "action": "Email hidden at hand-off"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "CA",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 6,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 3,
@@ -3708,42 +5550,48 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      }
     ],
     "who": [],
@@ -3765,7 +5613,9 @@
      "employees": null,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Machinery"
+     "industry": "Machinery",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "midmarket",
@@ -3821,7 +5671,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 1
      },
      {
@@ -3832,7 +5682,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 2
      },
      {
@@ -3843,7 +5693,7 @@
       "state": "gap",
       "person": null,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 3
      },
      {
@@ -3854,7 +5704,7 @@
       "state": "gap",
       "person": null,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 4
      },
      {
@@ -3865,7 +5715,7 @@
       "state": "gap",
       "person": null,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 5
      },
      {
@@ -3876,7 +5726,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 6
      }
     ],
@@ -3912,7 +5762,16 @@
       "evidence": [
        "SFDC-003ORB000000071AAA"
       ],
-      "on_slate": false
+      "on_slate": false,
+      "quality": {
+       "email_status": null,
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -3921,6 +5780,189 @@
      "seats_required": 6,
      "seats_engaged": 0,
      "gaps": 6
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 0,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 1,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 0,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB000000071AAA",
+       "name": "Pat Quinn",
+       "level": "block",
+       "issue": "Record incomplete (no title or email)",
+       "action": "Fix the record in the CRM"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 6,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 0,
@@ -3970,28 +6012,56 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": {
+       "id": "PRV-lusha-katrin-vogel",
+       "name": "Katrin Vogel",
+       "title": "CFO",
+       "role": "economic_buyer",
+       "role_label": "Economic buyer",
+       "seniority": "C",
+       "provider": "lusha",
+       "provider_label": "Lusha",
+       "via": "Clay (sample)",
+       "email": null,
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "DE",
+       "channels": [
+        "phone",
+        "intro"
+       ],
+       "channel_note": "Germany: cold email needs prior consent. Call or warm intro only.",
+       "verified": true,
+       "flags": [
+        "Germany: cold email needs prior consent. Call or warm intro only."
+       ],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "implementer_admin",
       "label": "Implementer / admin",
       "second": false,
       "look_for": "Systems admin, RevOps, IT operations or Business Systems analyst",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      }
     ],
     "who": [
@@ -3999,7 +6069,7 @@
       "person": "003ORB000000101AAA",
       "role": "champion",
       "state": "reach_out",
-      "path": "Direct email",
+      "path": "Call or warm intro (country rules)",
       "seat": true,
       "rank": 1
      }
@@ -4016,7 +6086,9 @@
      "employees": 140,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Biotechnology"
+     "industry": "Biotechnology",
+     "region": "EMEA",
+     "country": "DE"
     },
     "segment": {
      "key": "smb",
@@ -4064,7 +6136,7 @@
       "note": null,
       "state": "reach_out",
       "person": "003ORB000000101AAA",
-      "path": "Direct email",
+      "path": "Call or warm intro (country rules)",
       "order": 1
      },
      {
@@ -4075,7 +6147,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 2
      },
      {
@@ -4086,8 +6158,33 @@
       "state": "gap",
       "person": null,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Search call participants, then a contact provider",
-      "order": 3
+      "path": "Search call participants and meeting invites",
+      "order": 3,
+      "suggestion": {
+       "id": "PRV-lusha-katrin-vogel",
+       "name": "Katrin Vogel",
+       "title": "CFO",
+       "role": "economic_buyer",
+       "role_label": "Economic buyer",
+       "seniority": "C",
+       "provider": "lusha",
+       "provider_label": "Lusha",
+       "via": "Clay (sample)",
+       "email": null,
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "DE",
+       "channels": [
+        "phone",
+        "intro"
+       ],
+       "channel_note": "Germany: cold email needs prior consent. Call or warm intro only.",
+       "verified": true,
+       "flags": [
+        "Germany: cold email needs prior consent. Call or warm intro only."
+       ],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "technical_evaluator",
@@ -4097,7 +6194,7 @@
       "state": "gap",
       "person": null,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 4
      },
      {
@@ -4108,7 +6205,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Systems admin, RevOps, IT operations or Business Systems analyst",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 5
      }
     ],
@@ -4132,17 +6229,17 @@
       "engaged": false,
       "email": "owen.hale@kestrelbio.example",
       "channels": [
-       "email",
-       "phone"
+       "phone",
+       "intro"
       ],
       "blocked": null,
-      "score": 42,
+      "score": 33,
       "factors": {
        "role_fit": 0.95,
        "authority": 0.5,
        "engagement": 0,
        "relevance": 0,
-       "reachability": 1,
+       "reachability": 0.4,
        "timing": 0
       },
       "caps": [],
@@ -4164,7 +6261,18 @@
       "evidence": [
        "SFDC-003ORB000000101AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-04-08",
+       "verified_days": 215,
+       "freshness": "stale",
+       "flags": [
+        "Re-verify before sending"
+       ]
+      },
+      "channel_note": "Germany: cold email needs prior consent. Call or warm intro only."
      }
     ],
     "readiness": {
@@ -4173,6 +6281,141 @@
      "seats_required": 5,
      "seats_engaged": 0,
      "gaps": 4
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 0,
+     "aging": 0,
+     "stale": 1,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 0,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB000000101AAA",
+       "name": "Owen Hale",
+       "level": "warn",
+       "issue": "Re-verify before sending",
+       "action": "Re-check the email before the first send"
+      },
+      {
+       "person": "003ORB000000101AAA",
+       "name": "Owen Hale",
+       "level": "info",
+       "issue": "Germany: cold email needs prior consent. Call or warm intro only.",
+       "action": "Email hidden at hand-off"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "EMEA",
+     "country": "DE",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "Lusha",
+      "Cognism"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "match",
+         "credits": 1,
+         "detail": "Katrin Vogel: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-lusha-katrin-vogel",
+       "credits": 1
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "implementer_admin",
+       "label": "Implementer / admin",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 4,
+     "filled": 1,
+     "risky": 0,
+     "credits": 1,
+     "sample": true
     },
     "validation": {
      "claims": 2,
@@ -4223,35 +6466,40 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Logan Foster who this is"
+      "path": "Ask Logan Foster who this is",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Logan Foster who this is"
+      "path": "Ask Logan Foster who this is",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Logan Foster who this is"
+      "path": "Ask Logan Foster who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Logan Foster who this is"
+      "path": "Ask Logan Foster who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Logan Foster who this is"
+      "path": "Ask Logan Foster who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -4284,7 +6532,9 @@
      "employees": 1500,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Construction"
+     "industry": "Construction",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -4465,7 +6715,18 @@
       "evidence": [
        "SFDC-003ORB0013000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-07-20",
+       "verified_days": 112,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0013010000AAA",
@@ -4518,7 +6779,16 @@
       "evidence": [
        "SFDC-003ORB0013010000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -4527,6 +6797,165 @@
      "seats_required": 7,
      "seats_engaged": 0,
      "gaps": 5
+    },
+    "quality": {
+     "contacts": 2,
+     "fresh": 1,
+     "aging": 1,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 50,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0013000000AAA",
+       "name": "Logan Foster",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 5,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 4,
@@ -4576,42 +7005,48 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Morgan Lowe who this is"
+      "path": "Ask Morgan Lowe who this is",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Morgan Lowe who this is"
+      "path": "Ask Morgan Lowe who this is",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Ask Morgan Lowe who this is"
+      "path": "Ask Morgan Lowe who this is",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Morgan Lowe who this is"
+      "path": "Ask Morgan Lowe who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Morgan Lowe who this is"
+      "path": "Ask Morgan Lowe who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Morgan Lowe who this is"
+      "path": "Ask Morgan Lowe who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -4636,7 +7071,9 @@
      "employees": 2900,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Healthcare"
+     "industry": "Healthcare",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -4818,7 +7255,16 @@
       "evidence": [
        "SFDC-003ORB0016000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-09-15",
+       "verified_days": 55,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -4827,6 +7273,181 @@
      "seats_required": 7,
      "seats_engaged": 1,
      "gaps": 6
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 1,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 100,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": []
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 6,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 2,
@@ -4876,28 +7497,55 @@
       "label": "Champion",
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Taylor Ellison who this is"
+      "path": "Ask Taylor Ellison who this is",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Taylor Ellison who this is"
+      "path": "Ask Taylor Ellison who this is",
+      "suggestion": {
+       "id": "PRV-lusha-sanne-de-vries",
+       "name": "Sanne de Vries",
+       "title": "IT Director",
+       "role": "technical_evaluator",
+       "role_label": "Technical evaluator",
+       "seniority": "DIR",
+       "provider": "lusha",
+       "provider_label": "Lusha",
+       "via": "Clay (sample)",
+       "email": "sanne.devries@verdantgrid.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "NL",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Taylor Ellison who this is"
+      "path": "Ask Taylor Ellison who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Taylor Ellison who this is"
+      "path": "Ask Taylor Ellison who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -4938,7 +7586,9 @@
      "employees": 3600,
      "type": "Customer",
      "motion": "Expansion",
-     "industry": "Energy"
+     "industry": "Energy",
+     "region": "EMEA",
+     "country": "NL"
     },
     "segment": {
      "key": "enterprise",
@@ -5053,7 +7703,31 @@
       "person": null,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
       "path": "Ask Taylor Ellison who this is",
-      "order": 5
+      "order": 5,
+      "suggestion": {
+       "id": "PRV-lusha-sanne-de-vries",
+       "name": "Sanne de Vries",
+       "title": "IT Director",
+       "role": "technical_evaluator",
+       "role_label": "Technical evaluator",
+       "seniority": "DIR",
+       "provider": "lusha",
+       "provider_label": "Lusha",
+       "via": "Clay (sample)",
+       "email": "sanne.devries@verdantgrid.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "NL",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
@@ -5130,7 +7804,18 @@
       "evidence": [
        "SFDC-003ORB0005010000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-07-07",
+       "verified_days": 125,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0005000000AAA",
@@ -5183,7 +7868,16 @@
       "evidence": [
        "SFDC-003ORB0005000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0005020000AAA",
@@ -5236,7 +7930,16 @@
       "evidence": [
        "SFDC-003ORB0005020000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -5245,6 +7948,134 @@
      "seats_required": 7,
      "seats_engaged": 0,
      "gaps": 4
+    },
+    "quality": {
+     "contacts": 3,
+     "fresh": 2,
+     "aging": 1,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 67,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0005010000AAA",
+       "name": "Taylor Ellison",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "EMEA",
+     "country": "NL",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "Lusha",
+      "Cognism"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": true,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "match",
+         "credits": 1,
+         "detail": "Sanne de Vries: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-lusha-sanne-de-vries",
+       "credits": 1
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 4,
+     "filled": 1,
+     "risky": 0,
+     "credits": 1,
+     "sample": true
     },
     "validation": {
      "claims": 6,
@@ -5294,35 +8125,40 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Blake Mendes who this is"
+      "path": "Ask Blake Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Blake Mendes who this is"
+      "path": "Ask Blake Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Ask Blake Mendes who this is"
+      "path": "Ask Blake Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Blake Mendes who this is"
+      "path": "Ask Blake Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Blake Mendes who this is"
+      "path": "Ask Blake Mendes who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -5347,7 +8183,9 @@
      "employees": 700,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Banking"
+     "industry": "Banking",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "midmarket",
@@ -5512,7 +8350,18 @@
       "evidence": [
        "SFDC-003ORB0014000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-07-12",
+       "verified_days": 120,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -5521,6 +8370,165 @@
      "seats_required": 6,
      "seats_engaged": 0,
      "gaps": 5
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 0,
+     "aging": 1,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 0,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0014000000AAA",
+       "name": "Blake Mendes",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 5,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 2,
@@ -5571,35 +8579,40 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Logan Ortiz who this is"
+      "path": "Ask Logan Ortiz who this is",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Ask Logan Ortiz who this is"
+      "path": "Ask Logan Ortiz who this is",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Logan Ortiz who this is"
+      "path": "Ask Logan Ortiz who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Logan Ortiz who this is"
+      "path": "Ask Logan Ortiz who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Logan Ortiz who this is"
+      "path": "Ask Logan Ortiz who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -5632,7 +8645,9 @@
      "employees": 2400,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Hospitality"
+     "industry": "Hospitality",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -5813,7 +8828,18 @@
       "evidence": [
        "SFDC-003ORB0021000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-06",
+       "verified_days": 95,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0021010000AAA",
@@ -5866,7 +8892,18 @@
       "evidence": [
        "SFDC-003ORB0021010000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-07-29",
+       "verified_days": 103,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -5875,6 +8912,172 @@
      "seats_required": 7,
      "seats_engaged": 0,
      "gaps": 5
+    },
+    "quality": {
+     "contacts": 2,
+     "fresh": 0,
+     "aging": 2,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 0,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0021000000AAA",
+       "name": "Logan Ortiz",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      },
+      {
+       "person": "003ORB0021010000AAA",
+       "name": "Blake Brooks",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 5,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 4,
@@ -5924,35 +9127,40 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Reese Garcia who this is"
+      "path": "Ask Reese Garcia who this is",
+      "suggestion": null
      },
      {
       "role": "champion",
       "label": "Champion",
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Reese Garcia who this is"
+      "path": "Ask Reese Garcia who this is",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Reese Garcia who this is"
+      "path": "Ask Reese Garcia who this is",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Reese Garcia who this is"
+      "path": "Ask Reese Garcia who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Reese Garcia who this is"
+      "path": "Ask Reese Garcia who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -5985,7 +9193,9 @@
      "employees": 3300,
      "type": "Customer",
      "motion": "Expansion",
-     "industry": "Transportation"
+     "industry": "Transportation",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -6178,7 +9388,18 @@
       "evidence": [
        "SFDC-003ORB0004010000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-07-19",
+       "verified_days": 113,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0004000000AAA",
@@ -6231,7 +9452,16 @@
       "evidence": [
        "SFDC-003ORB0004000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -6240,6 +9470,165 @@
      "seats_required": 7,
      "seats_engaged": 0,
      "gaps": 5
+    },
+    "quality": {
+     "contacts": 2,
+     "fresh": 1,
+     "aging": 1,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 50,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0004010000AAA",
+       "name": "Reese Garcia",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": true,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 5,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 4,
@@ -6289,35 +9678,40 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Finley Mendes who this is"
+      "path": "Ask Finley Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Finley Mendes who this is"
+      "path": "Ask Finley Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Finley Mendes who this is"
+      "path": "Ask Finley Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Finley Mendes who this is"
+      "path": "Ask Finley Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Finley Mendes who this is"
+      "path": "Ask Finley Mendes who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -6350,7 +9744,9 @@
      "employees": 1900,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Utilities"
+     "industry": "Utilities",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -6531,7 +9927,18 @@
       "evidence": [
        "SFDC-003ORB0015000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-02",
+       "verified_days": 99,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0015010000AAA",
@@ -6584,7 +9991,16 @@
       "evidence": [
        "SFDC-003ORB0015010000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -6593,6 +10009,165 @@
      "seats_required": 7,
      "seats_engaged": 0,
      "gaps": 5
+    },
+    "quality": {
+     "contacts": 2,
+     "fresh": 1,
+     "aging": 1,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 50,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0015000000AAA",
+       "name": "Finley Mendes",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 5,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 4,
@@ -6643,42 +10218,48 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "champion",
       "label": "Champion",
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Search call participants, then a contact provider"
+      "path": "Search call participants and meeting invites",
+      "suggestion": null
      }
     ],
     "who": [
@@ -6703,7 +10284,9 @@
      "employees": 1100,
      "type": "Customer",
      "motion": "Expansion",
-     "industry": "Transportation"
+     "industry": "Transportation",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -6786,7 +10369,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 2
      },
      {
@@ -6797,7 +10380,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 3
      },
      {
@@ -6808,7 +10391,7 @@
       "state": "gap",
       "person": null,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 4
      },
      {
@@ -6819,7 +10402,7 @@
       "state": "gap",
       "person": null,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 5
      },
      {
@@ -6830,7 +10413,7 @@
       "state": "gap",
       "person": null,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 6
      },
      {
@@ -6841,7 +10424,7 @@
       "state": "gap",
       "person": null,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Search call participants, then a contact provider",
+      "path": "Search call participants and meeting invites",
       "order": 7
      }
     ],
@@ -6897,7 +10480,18 @@
       "evidence": [
        "SFDC-003ORB0023000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-06-26",
+       "verified_days": 136,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -6906,6 +10500,189 @@
      "seats_required": 7,
      "seats_engaged": 0,
      "gaps": 6
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 0,
+     "aging": 1,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 0,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0023000000AAA",
+       "name": "Taylor Ortiz",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": true,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 6,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 2,
@@ -6956,28 +10733,32 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Avery Nolan who this is"
+      "path": "Ask Avery Nolan who this is",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Avery Nolan who this is"
+      "path": "Ask Avery Nolan who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Avery Nolan who this is"
+      "path": "Ask Avery Nolan who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Avery Nolan who this is"
+      "path": "Ask Avery Nolan who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -7018,7 +10799,9 @@
      "employees": 2100,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Insurance"
+     "industry": "Insurance",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "enterprise",
@@ -7198,7 +10981,16 @@
       "evidence": [
        "SFDC-003ORB0009010000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-10-28",
+       "verified_days": 12,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0009020000AAA",
@@ -7251,7 +11043,16 @@
       "evidence": [
        "SFDC-003ORB0009020000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-09-23",
+       "verified_days": 47,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0009000000AAA",
@@ -7304,7 +11105,16 @@
       "evidence": [
        "SFDC-003ORB0009000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-16",
+       "verified_days": 85,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -7313,6 +11123,133 @@
      "seats_required": 7,
      "seats_engaged": 2,
      "gaps": 4
+    },
+    "quality": {
+     "contacts": 3,
+     "fresh": 3,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 100,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": []
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 4,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 6,
@@ -7363,21 +11300,24 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Devon Nolan who this is"
+      "path": "Ask Devon Nolan who this is",
+      "suggestion": null
      },
      {
       "role": "champion",
       "label": "Champion",
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Devon Nolan who this is"
+      "path": "Ask Devon Nolan who this is",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Devon Nolan who this is"
+      "path": "Ask Devon Nolan who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -7418,7 +11358,9 @@
      "employees": 600,
      "type": "Customer",
      "motion": "Expansion",
-     "industry": "Other"
+     "industry": "Other",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "midmarket",
@@ -7593,7 +11535,16 @@
       "evidence": [
        "SFDC-003ORB0018000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-10-09",
+       "verified_days": 31,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0018010000AAA",
@@ -7646,7 +11597,18 @@
       "evidence": [
        "SFDC-003ORB0018010000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-06-19",
+       "verified_days": 143,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0018020000AAA",
@@ -7699,7 +11661,16 @@
       "evidence": [
        "SFDC-003ORB0018020000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -7708,6 +11679,117 @@
      "seats_required": 6,
      "seats_engaged": 1,
      "gaps": 3
+    },
+    "quality": {
+     "contacts": 3,
+     "fresh": 2,
+     "aging": 1,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 67,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0018010000AAA",
+       "name": "Sage Garcia",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": true,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 3,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 6,
@@ -7758,35 +11840,40 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Sage Shah who this is"
+      "path": "Ask Sage Shah who this is",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Ask Sage Shah who this is"
+      "path": "Ask Sage Shah who this is",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Sage Shah who this is"
+      "path": "Ask Sage Shah who this is",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Sage Shah who this is"
+      "path": "Ask Sage Shah who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Sage Shah who this is"
+      "path": "Ask Sage Shah who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -7811,7 +11898,9 @@
      "employees": 800,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Media"
+     "industry": "Media",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "midmarket",
@@ -7976,7 +12065,18 @@
       "evidence": [
        "SFDC-003ORB0008000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-07-20",
+       "verified_days": 112,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -7985,6 +12085,165 @@
      "seats_required": 6,
      "seats_engaged": 0,
      "gaps": 5
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 0,
+     "aging": 1,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 0,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0008000000AAA",
+       "name": "Sage Shah",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 5,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 2,
@@ -8035,35 +12294,40 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Sage Ortiz who this is"
+      "path": "Ask Sage Ortiz who this is",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Ask Sage Ortiz who this is"
+      "path": "Ask Sage Ortiz who this is",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Sage Ortiz who this is"
+      "path": "Ask Sage Ortiz who this is",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Sage Ortiz who this is"
+      "path": "Ask Sage Ortiz who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Sage Ortiz who this is"
+      "path": "Ask Sage Ortiz who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -8088,7 +12352,9 @@
      "employees": 450,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Government"
+     "industry": "Government",
+     "region": "NA",
+     "country": "US"
     },
     "segment": {
      "key": "midmarket",
@@ -8253,7 +12519,16 @@
       "evidence": [
        "SFDC-003ORB0020000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-12",
+       "verified_days": 89,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -8262,6 +12537,157 @@
      "seats_required": 6,
      "seats_engaged": 0,
      "gaps": 5
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 1,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 100,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": []
+    },
+    "sourcing": {
+     "region": "NA",
+     "country": "US",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Demandbase"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "demandbase",
+         "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 5,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 2,
@@ -8312,42 +12738,71 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Blake Brooks who this is"
+      "path": "Ask Blake Brooks who this is",
+      "suggestion": null
      },
      {
       "role": "champion",
       "label": "Champion",
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Blake Brooks who this is"
+      "path": "Ask Blake Brooks who this is",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Ask Blake Brooks who this is"
+      "path": "Ask Blake Brooks who this is",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Blake Brooks who this is"
+      "path": "Ask Blake Brooks who this is",
+      "suggestion": {
+       "id": "PRV-lusha-mia-thompson",
+       "name": "Mia Thompson",
+       "title": "CFO",
+       "role": "economic_buyer",
+       "role_label": "Economic buyer",
+       "seniority": "C",
+       "provider": "lusha",
+       "provider_label": "Lusha",
+       "via": "Clay (sample)",
+       "email": "mia.thompson@tessellateretail.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "AU",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Blake Brooks who this is"
+      "path": "Ask Blake Brooks who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Blake Brooks who this is"
+      "path": "Ask Blake Brooks who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -8372,7 +12827,9 @@
      "employees": 5200,
      "type": "Customer",
      "motion": "Expansion",
-     "industry": "Retail"
+     "industry": "Retail",
+     "region": "APAC",
+     "country": "AU"
     },
     "segment": {
      "key": "enterprise",
@@ -8489,7 +12946,31 @@
       "person": null,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
       "path": "Ask Blake Brooks who this is",
-      "order": 5
+      "order": 5,
+      "suggestion": {
+       "id": "PRV-lusha-mia-thompson",
+       "name": "Mia Thompson",
+       "title": "CFO",
+       "role": "economic_buyer",
+       "role_label": "Economic buyer",
+       "seniority": "C",
+       "provider": "lusha",
+       "provider_label": "Lusha",
+       "via": "Clay (sample)",
+       "email": "mia.thompson@tessellateretail.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "AU",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
@@ -8566,7 +13047,16 @@
       "evidence": [
        "SFDC-003ORB0006000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-09-22",
+       "verified_days": 48,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -8575,6 +13065,181 @@
      "seats_required": 7,
      "seats_engaged": 1,
      "gaps": 6
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 1,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 100,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": []
+    },
+    "sourcing": {
+     "region": "APAC",
+     "country": "AU",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Lusha"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": true,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "match",
+         "credits": 1,
+         "detail": "Mia Thompson: verified email"
+        }
+       ],
+       "outcome": "matched",
+       "suggestion": "PRV-lusha-mia-thompson",
+       "credits": 1
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 6,
+     "filled": 1,
+     "risky": 0,
+     "credits": 1,
+     "sample": true
     },
     "validation": {
      "claims": 2,
@@ -8625,42 +13290,48 @@
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Morgan Garcia who this is"
+      "path": "Ask Morgan Garcia who this is",
+      "suggestion": null
      },
      {
       "role": "executive_sponsor",
       "label": "Executive sponsor",
       "second": false,
       "look_for": "COO, CIO, CRO or the SVP of the line of business",
-      "path": "Ask Morgan Garcia who this is"
+      "path": "Ask Morgan Garcia who this is",
+      "suggestion": null
      },
      {
       "role": "economic_buyer",
       "label": "Economic buyer",
       "second": false,
       "look_for": "CFO, VP Finance, Controller or the budget-owning VP (owner or CEO in SMB)",
-      "path": "Ask Morgan Garcia who this is"
+      "path": "Ask Morgan Garcia who this is",
+      "suggestion": null
      },
      {
       "role": "technical_evaluator",
       "label": "Technical evaluator",
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
-      "path": "Ask Morgan Garcia who this is"
+      "path": "Ask Morgan Garcia who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Morgan Garcia who this is"
+      "path": "Ask Morgan Garcia who this is",
+      "suggestion": null
      },
      {
       "role": "security_risk",
       "label": "Security and risk",
       "second": false,
       "look_for": "CISO, Security Manager or GRC lead",
-      "path": "Ask Morgan Garcia who this is"
+      "path": "Ask Morgan Garcia who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -8685,7 +13356,9 @@
      "employees": 1400,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Consulting"
+     "industry": "Consulting",
+     "region": "APAC",
+     "country": "AU"
     },
     "segment": {
      "key": "enterprise",
@@ -8867,7 +13540,16 @@
       "evidence": [
        "SFDC-003ORB0025000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-24",
+       "verified_days": 77,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -8876,6 +13558,181 @@
      "seats_required": 7,
      "seats_engaged": 0,
      "gaps": 6
+    },
+    "quality": {
+     "contacts": 1,
+     "fresh": 1,
+     "aging": 0,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 100,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": []
+    },
+    "sourcing": {
+     "region": "APAC",
+     "country": "AU",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "ZoomInfo",
+      "Lusha"
+     ],
+     "requests": [
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "executive_sponsor",
+       "label": "Executive sponsor",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "economic_buyer",
+       "label": "Economic buyer",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "technical_evaluator",
+       "label": "Technical evaluator",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "security_risk",
+       "label": "Security and risk",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 6,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 2,
@@ -8925,21 +13782,24 @@
       "label": "Champion",
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
-      "path": "Ask Quinn Mendes who this is"
+      "path": "Ask Quinn Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "end_user_lead",
       "label": "End-user lead",
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
-      "path": "Ask Quinn Mendes who this is"
+      "path": "Ask Quinn Mendes who this is",
+      "suggestion": null
      },
      {
       "role": "procurement",
       "label": "Procurement",
       "second": false,
       "look_for": "Procurement Manager or Strategic Sourcing lead",
-      "path": "Ask Quinn Mendes who this is"
+      "path": "Ask Quinn Mendes who this is",
+      "suggestion": null
      }
     ],
     "who": [
@@ -8980,7 +13840,9 @@
      "employees": 650,
      "type": "Prospect",
      "motion": "New logo",
-     "industry": "Healthcare"
+     "industry": "Healthcare",
+     "region": "EMEA",
+     "country": "GB"
     },
     "segment": {
      "key": "midmarket",
@@ -9143,7 +14005,16 @@
       "evidence": [
        "SFDC-003ORB0022010000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-09-05",
+       "verified_days": 65,
+       "freshness": "fresh",
+       "flags": []
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0022000000AAA",
@@ -9196,7 +14067,18 @@
       "evidence": [
        "SFDC-003ORB0022000000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-08",
+       "verified_days": 93,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      },
      {
       "id": "003ORB0022020000AAA",
@@ -9249,7 +14131,18 @@
       "evidence": [
        "SFDC-003ORB0022020000AAA"
       ],
-      "on_slate": true
+      "on_slate": true,
+      "quality": {
+       "email_status": "valid",
+       "source": "CRM",
+       "verified_on": "2026-08-04",
+       "verified_days": 97,
+       "freshness": "aging",
+       "flags": [
+        "Re-verify in the next batch"
+       ]
+      },
+      "channel_note": null
      }
     ],
     "readiness": {
@@ -9258,6 +14151,124 @@
      "seats_required": 6,
      "seats_engaged": 0,
      "gaps": 3
+    },
+    "quality": {
+     "contacts": 3,
+     "fresh": 1,
+     "aging": 2,
+     "stale": 0,
+     "blocked": 0,
+     "risky_email": 0,
+     "duplicates": 0,
+     "fresh_share": 33,
+     "windows": {
+      "fresh_days": 90,
+      "stale_days": 180
+     },
+     "issues": [
+      {
+       "person": "003ORB0022000000AAA",
+       "name": "Taylor Hughes",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      },
+      {
+       "person": "003ORB0022020000AAA",
+       "name": "Reese Jensen",
+       "level": "warn",
+       "issue": "Re-verify in the next batch",
+       "action": "Re-check the email before the first send"
+      }
+     ]
+    },
+    "sourcing": {
+     "region": "EMEA",
+     "country": "GB",
+     "orchestrator": "Clay (sample)",
+     "route": [
+      "Lusha",
+      "Cognism"
+     ],
+     "requests": [
+      {
+       "role": "champion",
+       "label": "Champion",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "end_user_lead",
+       "label": "End-user lead",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      },
+      {
+       "role": "procurement",
+       "label": "Procurement",
+       "second": false,
+       "attempts": [
+        {
+         "provider": "lusha",
+         "label": "Lusha",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "cognism",
+         "label": "Cognism",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        }
+       ],
+       "outcome": "no_match",
+       "suggestion": null,
+       "credits": 0
+      }
+     ],
+     "empty_seats": 3,
+     "filled": 0,
+     "risky": 0,
+     "credits": 0,
+     "sample": true
     },
     "validation": {
      "claims": 6,
@@ -9274,7 +14285,7 @@
     "at": "2026-11-09T06:10:00Z",
     "actor": "bgi",
     "event": "RUN_STARTED",
-    "detail": "25 accounts · bgi_v0.2 · model scripted"
+    "detail": "25 accounts · bgi_v0.3 · model scripted"
    },
    {
     "at": "2026-11-09T06:10:01Z",
@@ -9293,6 +14304,18 @@
     "actor": "bgi",
     "event": "COMPOSE",
     "detail": "167 seats · 116 gaps · 52 recommended"
+   },
+   {
+    "at": "2026-11-09T06:10:03Z",
+    "actor": "bgi",
+    "event": "DATA_QUALITY",
+    "detail": "33 fresh · 17 aging · 2 stale · 4 blocked · 1 risky emails"
+   },
+   {
+    "at": "2026-11-09T06:10:03Z",
+    "actor": "bgi",
+    "event": "SOURCE_GAPS",
+    "detail": "116 empty required seats sent to the sample provider waterfall · 10 verified · 1 risky only · 13 sample credits"
    },
    {
     "at": "2026-11-09T06:10:04Z",

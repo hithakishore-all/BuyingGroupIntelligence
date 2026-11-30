@@ -83,3 +83,21 @@ test('Slack layouts render for a locked and an open account', async () => {
   assert.ok(text.includes('bgi_select') && text.includes('bgi_orbit') && text.includes('What is missing'));
   assert.ok(open.length < 50, 'Slack allows at most 50 blocks');
 });
+
+test('a provider suggestion is added only by the seller, and the hand-off says where it came from', async () => {
+  const svc = fresh();
+  await assert.rejects(svc.decideContact('GTM-0002', 'PRV-lusha-fiona-marsh', Object.assign({ decision: 'selected' }, who)), (e) => e.status === 409);
+  const k = await svc.account('keystone');
+  assert.deepStrictEqual(k.suggestions.map((s) => s.id), ['PRV-zoominfo-tasha-greene', 'PRV-demandbase-priya-raman']);
+  assert.ok(!k.who.some((w) => w.person === 'PRV-zoominfo-tasha-greene'), 'not on the list until added');
+  const after = await svc.decideContact('keystone', 'PRV-zoominfo-tasha-greene', Object.assign({ decision: 'selected' }, who));
+  const tasha = after.who.find((w) => w.person === 'PRV-zoominfo-tasha-greene');
+  assert.strictEqual(tasha.state, 'added');
+  assert.strictEqual(after.whether.template, 50, 'readiness is unchanged by an added suggestion');
+  const h = await svc.handoff('keystone', who);
+  const c = h.contacts.find((x) => x.id === 'PRV-zoominfo-tasha-greene');
+  assert.strictEqual(c.source, 'ZoomInfo');
+  assert.ok(c.channels.includes('email'));
+  const log = await svc.audit();
+  assert.ok(log.some((e) => /Added Tasha Greene from ZoomInfo/.test(e.detail)));
+});

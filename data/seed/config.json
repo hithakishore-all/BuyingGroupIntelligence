@@ -19,6 +19,48 @@
  "min_confidence": 50,
  "scoring_version": "af_v1.0",
  "product": "Buying Group Intelligence",
- "bgi_version": "bgi_v0.2",
- "max_recommended": 4
+ "bgi_version": "bgi_v0.3",
+ "max_recommended": 4,
+ "sourcing": {
+  "orchestrator": "Clay (sample)",
+  "routes": {
+   "NA": [
+    "zoominfo",
+    "demandbase"
+   ],
+   "EMEA": [
+    "lusha",
+    "cognism"
+   ],
+   "APAC": [
+    "zoominfo",
+    "lusha"
+   ]
+  },
+  "providers": {
+   "zoominfo": {
+    "label": "ZoomInfo",
+    "credits": 1
+   },
+   "demandbase": {
+    "label": "Demandbase",
+    "credits": 1
+   },
+   "lusha": {
+    "label": "Lusha",
+    "credits": 1
+   },
+   "cognism": {
+    "label": "Cognism",
+    "credits": 1
+   }
+  },
+  "fresh_days": 90,
+  "stale_days": 180,
+  "consent_email_countries": [
+   "DE",
+   "AT",
+   "CA"
+  ]
+ }
 }

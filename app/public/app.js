@@ -4,7 +4,7 @@
    Talks to the HTTP API when served by app/server.js. The static demo page (demo/index.html) runs the same
    service in the browser over a snapshot and keeps your clicks in this browser only. */
 (function () {
-  const STATE = { keep_warm: 'Keep warm', reach_out: 'Reach out', confirm: 'Confirm first', gap: 'Empty seat', connector: 'Connector', chosen: 'Chosen by you' };
+  const STATE = { keep_warm: 'Keep warm', reach_out: 'Reach out', confirm: 'Confirm first', gap: 'Empty seat', connector: 'Connector', chosen: 'Chosen by you', added: 'Added from a provider' };
   const SOURCE = { crm: 'CRM record', call: 'Call recording', public: 'Public news' };
   const GATE = { accepted: 'Accepted', not_now: 'Not now', awaiting: 'Needs your call', not_picked: null };
   const VERDICT_COLOR = { ready: 'var(--good)', partial: 'var(--warn)', not_ready: 'var(--bad)' };
@@ -112,6 +112,41 @@
         ${(w.refs || []).length ? `<div class="refs">${w.refs.map((r) => `<span class="ref">${esc(r)}</span>`).join('')}</div>` : ''}</div>`);
   }
 
+  // Data quality: can the seller trust these records? Freshness, blocks and warnings, per account.
+  function qualityPanel(a) {
+    const q = a.quality;
+    if (!q) return '';
+    const parts = [['fresh', q.fresh, 'Fresh'], ['aging', q.aging, 'Aging'], ['stale', q.stale, 'Stale'], ['blocked', q.blocked, 'Blocked']];
+    const total = Math.max(1, q.fresh + q.aging + q.stale + q.blocked);
+    const bar = parts.filter((x) => x[1]).map(([k, n, l]) => `<i class="qb ${k}" style="flex:${n}" title="${l}: ${n}"></i>`).join('');
+    const legend = parts.map(([k, n, l]) => `<span><i class="qb ${k}"></i>${l} <b class="num">${n}</b></span>`).join('');
+    const lvl = { block: 'bad', warn: 'warn', info: '' };
+    const issues = q.issues.length ? `<ul class="issues">${q.issues.map((i) => `<li><span class="tchip ${lvl[i.level]}">${esc(i.name)}</span> ${esc(i.issue)}<span class="q"> · ${esc(i.action)}</span></li>`).join('')}</ul>` : '<p class="q">No issues on these records.</p>';
+    return `<div class="sub" id="quality"><h3>Can you trust the contact data?</h3>
+      <p class="hint">Every record passes the same checks before it is scored, whether it came from the CRM or a provider. Fresh means the email was verified or the person engaged in the last ${q.windows.fresh_days} days; stale means more than ${q.windows.stale_days}.</p>
+      <div class="qwrap"><div class="qscore"><b class="num">${q.fresh_share}%</b><small>fresh</small></div>
+        <div class="qmain"><div class="qbar" role="img" aria-label="${q.fresh} fresh, ${q.aging} aging, ${q.stale} stale, ${q.blocked} blocked of ${total}">${bar}</div><div class="qlegend">${legend}${q.risky_email ? `<span>Risky email <b class="num">${q.risky_email}</b></span>` : ''}</div></div></div>
+      <details class="everyone"${q.issues.some((i) => i.level !== 'info') ? ' open' : ''}><summary>Checks on this account (${q.issues.length})</summary>${issues}</details></div>`;
+  }
+
+  // Provider waterfall shown on an empty seat: each attempt, then the suggestion (sample data).
+  const RESULT = { match: 'verified match', risky: 'catch-all, kept looking', no_match: 'no match', blocked: 'opted out in CRM', in_crm: 'already in CRM', invalid: 'invalid email' };
+  function gapCard(a, g, i) {
+    const req = a.sourcing && a.sourcing.requests[i];
+    const trail = req ? `<div class="trail"><span class="via">Waterfall via ${esc(a.sourcing.orchestrator)}:</span>${req.attempts.map((t) => `<span class="try ${esc(t.result)}" title="${esc(t.detail)}">${esc(t.label)}: ${esc(RESULT[t.result] || t.result)}</span>`).join('<span class="arrow">›</span>')}</div>` : '';
+    const sg = g.suggestion;
+    const dec = sg && (a.suggestions || []).find((x) => x.id === sg.id);
+    const added = dec && dec.decision && dec.decision.decision === 'selected';
+    const sugg = sg ? `<div class="suggestion" data-id="${esc(sg.id)}">
+        <div class="avatar sm">${esc(initials(sg.name))}</div>
+        <div><div class="sname">${esc(sg.name)}<span class="q">, ${esc(sg.title)}</span></div>
+          <div class="smeta">Found by <b>${esc(sg.provider_label)}</b> · email ${sg.email ? esc(sg.email_status.replace('_', '-')) : 'withheld'} · verified ${esc(sg.verified_on)}</div>
+          ${sg.flags.length ? `<div class="flags">${sg.flags.map((f) => `<span class="flag warnflag">${esc(f)}</span>`).join('')}</div>` : ''}</div>
+        ${added ? '<span class="decided sel">✓ Added</span>' : '<button class="btn small primary" data-act="add">Add to buying group</button>'}</div>` : '';
+    return `<div class="gapcard" style="${rc(g.role)}"><span class="tag">Empty</span><div class="gapbody"><div class="t">${esc(g.label)}${g.second ? ' (2nd)' : ''}</div><div class="l">Look for: ${esc(g.look_for)}</div>
+      <div class="p">${esc(sg ? 'Provider suggestion below; or ' + g.path.charAt(0).toLowerCase() + g.path.slice(1) : g.path)}</div>${trail}${sugg}</div></div>`;
+  }
+
   // 3: Who to contact = whether (readiness) -> what (gaps) -> who (recommended)
   function whoToContact(a) {
     if (a.gate !== 'accepted') return sec('s3', 3, 'Who to contact', 'Opens after you accept the account', '', `<div class="lockmsg">This account needs a ${a.template.length}-seat buying group: ${a.template.map((t) => esc(t.label)).join(', ')}.</div>`, true);
@@ -130,15 +165,17 @@
     const what = `<div class="sub" id="what"><h3>What is missing?</h3><p class="hint">Each tile is a seat this ${esc(a.segment.label.toLowerCase())} ${esc(a.account.motion.toLowerCase())} deal needs, coloured by role.</p>
       <div class="seats">${seats}</div>
       <div class="legend"><span><i style="background:var(--good)"></i>Engaged in the last 60 days</span><span><i style="background:var(--primary)"></i>Known, reach out</span><span><i style="background:var(--warn)"></i>Confirm who this is</span><span><i style="background:var(--bad)"></i>Empty seat</span></div>
-      ${a.what.length ? `<div class="gaps">${a.what.map((g) => `<div class="gapcard" style="${rc(g.role)}"><span class="tag">Empty</span><div><div class="t">${esc(g.label)}${g.second ? ' (2nd)' : ''}</div><div class="l">Look for: ${esc(g.look_for)}</div><div class="p">${esc(g.path)}</div></div></div>`).join('')}</div>` : ''}</div>`;
+      ${a.what.length ? `<p class="hint">Empty required seats go to contact data providers in this region's order (${esc((a.sourcing && a.sourcing.route || []).join(', then '))}). The first verified match stops the search. Suggestions are sample data and never change readiness until you add them.</p><div class="gaps">${a.what.map((g, i) => gapCard(a, g, i)).join('')}</div>` : ''}</div>`;
     const counts = a.people.reduce((m, p) => { p.sources.forEach((s) => { m[s] = (m[s] || 0) + 1; }); return m; }, {});
     const NOUN = { crm: ['CRM record', 'CRM records'], call: ['call recording', 'call recordings'], public: ['news item', 'news items'] };
     const found = Object.keys(NOUN).filter((k) => counts[k]).map((k) => `<b>${counts[k]}</b> ${NOUN[k][counts[k] === 1 ? 0 : 1]}`);
-    const strip = `<div class="source-strip"><span>These people were found in ${found.length > 1 ? found.slice(0, -1).join(', ') + ' and ' + found.slice(-1) : found.join('')}. Contact data providers will fill empty seats next.</span><button class="linkish" data-sources>See all data sources</button></div>`;
+    const sc = a.sourcing;
+    const prov = sc && sc.empty_seats ? ` Providers found <b>${sc.filled}</b> verified ${sc.filled === 1 ? 'person' : 'people'}${sc.risky ? ` and <b>${sc.risky}</b> risky` : ''} for <b>${sc.empty_seats}</b> empty seat${sc.empty_seats === 1 ? '' : 's'} (${sc.credits} sample credit${sc.credits === 1 ? '' : 's'}).` : '';
+    const strip = `<div class="source-strip"><span>These people were found in ${found.length > 1 ? found.slice(0, -1).join(', ') + ' and ' + found.slice(-1) : found.join('')}.${prov}</span><button class="linkish" data-sources>See all data sources</button></div>`;
     const who = `<div class="sub" id="who"><h3>Who should you reach first?</h3><p class="hint">Up to ${cockpit.max_recommended} people, in the order to approach them. Every reason links to its evidence.</p>${strip}
       <div class="who">${a.who.map((w) => person(a, w)).join('') || '<div class="lockmsg">Nobody eligible yet. Start with the empty seats above.</div>'}</div>
       <details class="everyone"><summary>See everyone we found (${a.people.length})</summary>${peopleTable(a)}</details></div>`;
-    return sec('s3', 3, 'Who to contact', 'Readiness, gaps and recommended people', `${a.who.length} recommended, ${r.gaps} empty seat${r.gaps === 1 ? '' : 's'}`, whether + what + who);
+    return sec('s3', 3, 'Who to contact', 'Readiness, data quality, gaps and recommended people', `${a.who.length} recommended, ${r.gaps} empty seat${r.gaps === 1 ? '' : 's'}`, whether + qualityPanel(a) + what + who);
   }
 
   function person(a, w) {
@@ -147,6 +184,10 @@
     const sel = st.decision === 'selected', rej = st.decision === 'rejected';
     const swaps = a.people.filter((x) => !x.blocked && !a.who.some((y) => y.person === x.id));
     const claims = w.why_claims || [];
+    const qf = ((w.quality && w.quality.flags) || []).filter((f) => f !== w.channel_note);
+    const checks = qf.length || w.channel_note ? `<div class="flags">${qf.map((f) => `<span class="flag warnflag">${esc(f)}</span>`).join('')}${w.channel_note ? `<span class="flag infoflag">${esc(w.channel_note)}</span>` : ''}</div>` : '';
+    const foundIn = w.provider ? `<span class="src-chip prov">${esc(w.provider)}, sample</span>` : (person.sources[w.person] || []).map((s) => `<span class="src-chip">${esc(SOURCE[s] || s)}</span>`).join('');
+    const fresh = w.quality && w.quality.verified_on ? `<span class="fresh ${esc(w.quality.freshness)}">Verified ${esc(w.quality.verified_on)}</span>` : '';
     return `<article class="person ${sel ? 'selected' : ''} ${rej ? 'dropped' : ''}" data-id="${esc(w.person)}" style="${rc(w.role)}">
       <div class="avatar">${esc(initials(w.name))}<span class="n">${esc(w.rank)}</span></div>
       <div>
@@ -154,7 +195,7 @@
         <div class="ptitle">${esc(w.title || 'No title on record')}</div>
         <div class="status-row"><span class="rolepill">${esc(w.role_label)}${w.seat ? '' : ', no seat'}</span><span class="state ${esc(w.state)}">${STATE[w.state] || esc(w.state)}</span>${w.path ? `<span class="nextstep">${esc(w.path)}</span>` : ''}
           ${sel ? '<span class="decided sel">✓ Selected</span>' : rej ? `<span class="decided rej">Not now: ${esc(st.reason)}</span>` : ''}</div>
-        <div class="found">Found in ${(person.sources[w.person] || []).map((s) => `<span class="src-chip">${esc(SOURCE[s] || s)}</span>`).join('')}</div>
+        <div class="found">Found in ${foundIn}${fresh}</div>${checks}
         <div class="why"><details><summary>Why ${esc(w.name.split(' ')[0])}, with ${claims.length} cited reason${claims.length === 1 ? '' : 's'}</summary>
           <ul>${claims.map((c) => `<li>${esc(c.text)}${c.refs.map((r) => `<span class="ref">${esc(r)}</span>`).join('')}</li>`).join('')}</ul></details></div>
         <div class="pacts">
@@ -163,7 +204,7 @@
           ${swaps.length ? `<select class="btn small" data-act="swap" aria-label="Swap for someone else"><option value="">Swap for…</option>${swaps.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}, ${esc(x.role_label || '')}</option>`).join('')}</select>` : ''}
         </div>
       </div>
-      <div class="pscore"><b class="num">${w.score}</b><small>fit score</small></div></article>`;
+      <div class="pscore"><b class="num">${w.score == null ? 'New' : w.score}</b><small>${w.score == null ? 'not scored yet' : 'fit score'}</small></div></article>`;
   }
 
   function peopleTable(a) {
@@ -227,7 +268,7 @@
   function wire(a) {
     const k = a.key, d = $('detail');
     const on = (sel, ev, fn) => d.querySelectorAll(sel).forEach((el) => el.addEventListener(ev, fn));
-    const pid = (el) => el.closest('.person').dataset.id;
+    const pid = (el) => el.closest('.person, .suggestion').dataset.id;
     const jump = (id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
     const doAccept = () => act(api.decideAccount(k, { decision: 'accepted' }).then(() => toast(`Accepted ${a.account.name}. Its buying group is open.`)), k);
     const doOrbit = () => act(api.handoff(k).then((h) => { lastHandoff[k] = h; toast(h.orbit ? h.orbit.message : 'Sent to Orbit'); }), k);
@@ -238,6 +279,7 @@
     on('[data-act=reject]', 'change', (ev) => { if (ev.target.value) act(api.decideContact(k, pid(ev.target), { decision: 'rejected', reason: ev.target.value }), k); });
     on('[data-act=swap]', 'change', (ev) => { if (ev.target.value) act(api.decideContact(k, pid(ev.target), { decision: 'rejected', reason: 'Swapped', swap_for: ev.target.value }), k); });
     on('[data-act=orbit]', 'click', doOrbit);
+    on('[data-act=add]', 'click', (ev) => act(api.decideContact(k, pid(ev.target), { decision: 'selected' }).then(() => toast('Added to the buying group. In production it is written to the CRM and re-checked first.')), k));
     on('[data-sources]', 'click', openSources);
     on('[data-jump]', 'click', (ev) => jump(ev.currentTarget.dataset.jump));
     on('[data-next]', 'click', (ev) => {

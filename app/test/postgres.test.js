@@ -28,6 +28,10 @@ test('Postgres: setup, engine run, views, least-privilege app login, and the who
     // The run in Postgres is the same run offline mode uses.
     const payload = (await one('SELECT payload FROM bgi.run'))[0].payload;
     assert.deepStrictEqual(payload, require('../mock/fixtures.json').run);
+    // Data quality and the provider waterfall are queryable as views.
+    assert.deepStrictEqual((await one("SELECT fresh_share_pct, stale, blocked FROM bgi.v_data_quality WHERE account_key = 'GTM-0024'"))[0], { fresh_share_pct: 80, stale: 1, blocked: 1 });
+    assert.deepStrictEqual((await one("SELECT provider, result FROM bgi.v_sourcing_attempt WHERE account_key = 'GTM-0024' AND seat_role = 'procurement' ORDER BY step")).map((r) => r.provider + ':' + r.result), ['ZoomInfo:risky', 'Demandbase:match']);
+    assert.strictEqual((await one('SELECT count(*)::int n FROM bgi.provider_record'))[0].n, 13);
     const ready = await one("SELECT account_key, readiness, readiness_four_roles, gate FROM bgi.v_readiness WHERE account_key IN ('GTM-0024','GTM-0001') ORDER BY account_key");
     assert.deepStrictEqual(ready.map((r) => [r.account_key, r.readiness, r.readiness_four_roles, r.gate]), [['GTM-0001', 21, 38, 'accepted'], ['GTM-0024', 50, 88, 'accepted']]);
     const seats = await one("SELECT state FROM bgi.v_buying_group WHERE account_key = 'GTM-0024' ORDER BY seat_order");

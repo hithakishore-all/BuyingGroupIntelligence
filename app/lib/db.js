@@ -18,6 +18,7 @@ async function loadInputs(db) {
     contacts: await rows('SELECT data FROM bgi.contact ORDER BY ord, k'),
     signals: await rows('SELECT data FROM bgi.signal ORDER BY ord, k'),
     drafts: await rows('SELECT data FROM bgi.draft ORDER BY ord, k'),
+    providers: await rows('SELECT data FROM bgi.provider_record ORDER BY ord, k'),
     accountFocus: (await rows('SELECT data FROM bgi.account_focus ORDER BY loaded_at DESC, id DESC LIMIT 1'))[0] || null,
   };
 }

@@ -44,7 +44,8 @@ function accountBlocks(a) {
   const r = a.whether;
   blocks.push({ type: 'section', text: { type: 'mrkdwn',
     text: `*Whether you can execute* ${VERDICT[r.verdict.level]} readiness *${r.template}* (was ${r.legacy_four_roles} on four fixed roles)\n${r.verdict.text}. ${r.seats_engaged} of ${r.seats_required} required seats engaged.` } });
-  if (a.what.length) blocks.push({ type: 'section', text: { type: 'mrkdwn', text: '*What is missing*\n' + a.what.map((g) => `• *${g.label}${g.second ? ' (2nd)' : ''}*: look for ${g.look_for}. _${g.path}_`).join('\n') } });
+  if (a.what.length) blocks.push({ type: 'section', text: { type: 'mrkdwn', text: '*What is missing*\n' + a.what.map((g) => `• *${g.label}${g.second ? ' (2nd)' : ''}*: look for ${g.look_for}. _${g.path}_`
+    + (g.suggestion ? `\n    Suggested by ${g.suggestion.provider_label} (sample): ${g.suggestion.name}, ${g.suggestion.title}${g.suggestion.verified ? '' : ', catch-all email'}. Add it in the cockpit.` : '')).join('\n') } });
   blocks.push({ type: 'section', text: { type: 'mrkdwn', text: `*Who to reach* (up to ${a.who.length})` } });
   a.who.forEach((p) => {
     const d = p.decision;

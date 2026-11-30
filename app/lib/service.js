@@ -4,6 +4,7 @@
    Decision chain: Which accounts -> Why now -> Who to contact -> What to do next -> Execute through GTM Orbit.
    - The buying group is shown only for accounts the seller has accepted (the gate).
    - People can be selected, swapped, or rejected with a reason; suppressed people can never be selected.
+   - A provider suggestion for an empty seat can be added by the seller; it is never added or contacted automatically.
    - A hand-off to GTM Orbit needs at least one selected person and carries the cited reasons.
    A store supplies the run (built by the engine) and keeps decisions, hand-offs and audit events. */
 (function (root, factory) {
@@ -14,6 +15,10 @@
   var REASONS = ['Wrong person', 'Already in touch', 'Not the right time', 'Left the company', 'Other'];
   var ACCOUNT_DECISIONS = ['accepted', 'not_now', 'reopened'];
 
+  // Provider suggestions sit on empty seats (engine: sourcing.waterfall). Sample data in this prototype.
+  function suggestionsOf(a) {
+    return (a.what || []).map(function (g) { return g.suggestion; }).filter(Boolean);
+  }
   function fail(status, message) { var e = new Error(message); e.status = status; return e; }
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
@@ -69,16 +74,26 @@
             decision: d.account, locked: sum.gate !== 'accepted', template: a.template };
           if (out.locked) { out.readiness_preview = a.whether.template; return out; }
           out.whether = a.whether; out.what = a.what; out.eligibility = a.eligibility; out.slate = a.slate; out.people = a.people;
+          out.quality = a.quality || null; out.sourcing = a.sourcing || null;
+          out.suggestions = suggestionsOf(a).map(function (g) { return Object.assign({}, g, { decision: d.people[g.id] || null }); });
+          var extra = function (p) { return { quality: p.quality || null, channels: p.channels || [], channel_note: p.channel_note || null }; };
           out.who = a.who.map(function (w) {
             var p = a.people.filter(function (x) { return x.id === w.person; })[0];
-            return Object.assign({}, w, { name: p.name, title: p.title, role_label: p.role_label, score: p.score, why: p.why, why_claims: p.why_claims, decision: d.people[w.person] || null });
+            return Object.assign({}, w, { name: p.name, title: p.title, role_label: p.role_label, score: p.score, why: p.why, why_claims: p.why_claims, decision: d.people[w.person] || null }, extra(p));
           });
           // People the seller swapped in hold no seat but join the list.
           Object.keys(d.people).forEach(function (id) {
             if (d.people[id].decision === 'selected' && !out.who.some(function (w) { return w.person === id; })) {
               var p = a.people.filter(function (x) { return x.id === id; })[0];
-              if (p) out.who.push({ rank: out.who.length + 1, person: id, role: p.role, state: 'chosen', path: 'Chosen by you', seat: false,
-                name: p.name, title: p.title, role_label: p.role_label, score: p.score, why: p.why, why_claims: p.why_claims, decision: d.people[id] });
+              if (p) out.who.push(Object.assign({ rank: out.who.length + 1, person: id, role: p.role, state: 'chosen', path: 'Chosen by you', seat: false,
+                name: p.name, title: p.title, role_label: p.role_label, score: p.score, why: p.why, why_claims: p.why_claims, decision: d.people[id] }, extra(p)));
+              var g = suggestionsOf(a).filter(function (x) { return x.id === id; })[0];
+              if (g) out.who.push({ rank: out.who.length + 1, person: id, role: g.role, state: 'added', seat: false,
+                path: g.email ? 'Verify, then direct email' : 'Call or warm intro', name: g.name, title: g.title, role_label: g.role_label, score: null,
+                why: 'Fills the empty ' + g.role_label.toLowerCase() + ' seat. Found by ' + g.provider_label + ' via ' + g.via + ', verified ' + g.verified_on,
+                why_claims: [{ text: 'Found by ' + g.provider_label + ' for the empty ' + g.role_label.toLowerCase() + ' seat; email ' + g.email_status + ', verified ' + g.verified_on, refs: [g.id] }],
+                decision: d.people[id], provider: g.provider_label, quality: { source: g.provider_label, email_status: g.email_status, verified_on: g.verified_on, freshness: 'fresh', flags: g.flags },
+                channels: g.channels, channel_note: g.channel_note });
             }
           });
           out.selected = out.who.filter(function (w) { return w.decision && w.decision.decision === 'selected'; }).map(function (w) { return w.person; });
@@ -105,7 +120,8 @@
         return self.account(q).then(function (acc) {
           if (acc.locked) throw fail(409, 'Accept ' + acc.account.name + ' first. The buying group opens after the account is accepted.');
           var check = function (id) {
-            var p = acc.people.filter(function (x) { return x.id === id; })[0];
+            var p = acc.people.filter(function (x) { return x.id === id; })[0]
+              || acc.suggestions.filter(function (x) { return x.id === id; })[0];
             if (!p) throw fail(404, 'No person ' + id + ' at ' + acc.account.name);
             if (p.blocked) throw fail(400, p.name + ' cannot be selected: ' + p.blocked);
             return p;
@@ -119,7 +135,9 @@
           } else writes.push(Object.assign({ person: p.id, decision: body.decision, reason: body.reason || null }, base));
           return writes.reduce(function (pr, d) { return pr.then(function () { return store.addDecision(d); }); }, Promise.resolve())
             .then(function () {
-              var detail = swapFor ? 'Swapped ' + p.name + ' for ' + swapFor.name : (body.decision === 'selected' ? 'Selected ' : 'Not now: ') + p.name + (body.reason ? ' (' + body.reason + ')' : '');
+              var detail = swapFor ? 'Swapped ' + p.name + ' for ' + swapFor.name
+                : p.provider_label && body.decision === 'selected' ? 'Added ' + p.name + ' from ' + p.provider_label + ' to the empty ' + p.role_label.toLowerCase() + ' seat'
+                : (body.decision === 'selected' ? 'Selected ' : 'Not now: ') + p.name + (body.reason ? ' (' + body.reason + ')' : '');
               return audit({ actor: base.actor, level: 'HUMAN', event: swapFor ? 'CONTACT_SWAPPED' : 'CONTACT_' + body.decision.toUpperCase(), detail: acc.account.name + ' · ' + detail + ' · via ' + base.via });
             })
             .then(function () { return self.account(acc.key); });
@@ -134,6 +152,7 @@
           var w = acc.where || {};
           var h = { account_key: acc.key, account_name: acc.account.name, why_now: w.why || null, why_refs: w.refs || [],
             contacts: chosen.map(function (c) { return { id: c.person, name: c.name, title: c.title, role: c.role_label, next_step: c.path,
+              channels: c.channels || [], checks: (c.quality && c.quality.flags) || [], source: (c.quality && c.quality.source) || 'CRM',
               reasons: (c.why_claims || []).map(function (x) { return { text: x.text, refs: x.refs }; }) }; }),
             readiness: acc.whether.template, gaps: acc.what.map(function (g) { return g.label; }),
             requested_by: body.actor || 'unknown', via: body.via || 'web', at: store.now() };

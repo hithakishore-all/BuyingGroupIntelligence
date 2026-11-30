@@ -57,3 +57,23 @@ SELECT at::date AS day,
        count(*) FILTER (WHERE person_id IS NOT NULL AND decision = 'rejected') AS people_rejected,
        array_remove(array_agg(DISTINCT reason), NULL) AS reasons_seen
 FROM bgi.decision GROUP BY 1;
+
+-- Data quality per account: freshness of CRM contacts and what blocks them (docs/SOURCING.md).
+CREATE OR REPLACE VIEW bgi.v_data_quality AS
+SELECT r.as_of, a->'account'->>'key' AS account_key, a->'account'->>'name' AS account_name,
+       (a->'quality'->>'contacts')::int AS contacts, (a->'quality'->>'fresh')::int AS fresh,
+       (a->'quality'->>'aging')::int AS aging, (a->'quality'->>'stale')::int AS stale,
+       (a->'quality'->>'blocked')::int AS blocked, (a->'quality'->>'risky_email')::int AS risky_email,
+       (a->'quality'->>'fresh_share')::int AS fresh_share_pct
+FROM bgi.v_latest_run r
+CROSS JOIN LATERAL jsonb_array_elements(r.payload->'accounts') a;
+
+-- Provider waterfall: one row per attempt for each empty required seat, with credits used.
+CREATE OR REPLACE VIEW bgi.v_sourcing_attempt AS
+SELECT r.as_of, a->'account'->>'key' AS account_key, a->'sourcing'->>'region' AS region,
+       q->>'role' AS seat_role, (t.n)::int AS step, t.x->>'label' AS provider, t.x->>'result' AS result,
+       (t.x->>'credits')::int AS credits, q->>'outcome' AS seat_outcome
+FROM bgi.v_latest_run r
+CROSS JOIN LATERAL jsonb_array_elements(r.payload->'accounts') a
+CROSS JOIN LATERAL jsonb_array_elements(a->'sourcing'->'requests') q
+CROSS JOIN LATERAL jsonb_array_elements(q->'attempts') WITH ORDINALITY AS t(x, n);

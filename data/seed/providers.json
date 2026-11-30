@@ -1,0 +1,141 @@
+[
+ {
+  "provider": "zoominfo",
+  "account": "GTM-0024",
+  "name": "Tasha Greene",
+  "title": "Field Service Manager",
+  "email": "tasha.greene@keystoneelevator.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08",
+  "_demo": "first provider matches: waterfall stops"
+ },
+ {
+  "provider": "zoominfo",
+  "account": "GTM-0024",
+  "name": "Owen Pratt",
+  "title": "Procurement Manager",
+  "email": "owen.pratt@keystoneelevator.example",
+  "email_status": "catch_all",
+  "country": "US",
+  "as_of": "2026-11-08",
+  "_demo": "catch-all: kept looking"
+ },
+ {
+  "provider": "demandbase",
+  "account": "GTM-0024",
+  "name": "Priya Raman",
+  "title": "Director of Procurement",
+  "email": "priya.raman@keystoneelevator.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08",
+  "_demo": "second provider verifies the seat"
+ },
+ {
+  "provider": "zoominfo",
+  "account": "GTM-0001",
+  "name": "Morgan Ellis",
+  "title": "Director of Field Service",
+  "email": "morgan.ellis@northstarfield.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08",
+  "_demo": "opted out in CRM: the opt-out wins over provider data"
+ },
+ {
+  "provider": "demandbase",
+  "account": "GTM-0001",
+  "name": "Avery Brooks",
+  "title": "Head of Field Operations",
+  "email": "avery.brooks@northstarfield.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08"
+ },
+ {
+  "provider": "zoominfo",
+  "account": "GTM-0001",
+  "name": "Grace Liu",
+  "title": "CFO",
+  "email": "grace.liu@northstarfield.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08"
+ },
+ {
+  "provider": "demandbase",
+  "account": "GTM-0001",
+  "name": "Ben Carter",
+  "title": "IT Director",
+  "email": "ben.carter@northstarfield.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08"
+ },
+ {
+  "provider": "lusha",
+  "account": "GTM-0002",
+  "name": "Fiona Marsh",
+  "title": "Head of Clinical Operations",
+  "email": "fiona.marsh@juniperridgehealth.example",
+  "email_status": "valid",
+  "country": "GB",
+  "as_of": "2026-11-08",
+  "_demo": "EMEA routes to Lusha first"
+ },
+ {
+  "provider": "cognism",
+  "account": "GTM-0002",
+  "name": "Gareth Hughes",
+  "title": "Finance Director",
+  "email": "gareth.hughes@juniperridgehealth.example",
+  "email_status": "valid",
+  "country": "GB",
+  "as_of": "2026-11-08",
+  "_demo": "Cognism fills what Lusha missed"
+ },
+ {
+  "provider": "cognism",
+  "account": "GTM-0002",
+  "name": "Aisha Rahman",
+  "title": "IT Director",
+  "email": "aisha.rahman@juniperridgehealth.example",
+  "email_status": "catch_all",
+  "country": "GB",
+  "as_of": "2026-11-08",
+  "_demo": "only a risky match: one-to-one only"
+ },
+ {
+  "provider": "lusha",
+  "account": "GTM-0010",
+  "name": "Katrin Vogel",
+  "title": "CFO",
+  "email": "katrin.vogel@kestrelbio.example",
+  "email_status": "valid",
+  "country": "DE",
+  "as_of": "2026-11-08",
+  "_demo": "Germany: call or warm intro only"
+ },
+ {
+  "provider": "lusha",
+  "account": "GTM-0005",
+  "name": "Sanne de Vries",
+  "title": "IT Director",
+  "email": "sanne.devries@verdantgrid.example",
+  "email_status": "valid",
+  "country": "NL",
+  "as_of": "2026-11-08"
+ },
+ {
+  "provider": "lusha",
+  "account": "GTM-0006",
+  "name": "Mia Thompson",
+  "title": "CFO",
+  "email": "mia.thompson@tessellateretail.example",
+  "email_status": "valid",
+  "country": "AU",
+  "as_of": "2026-11-08",
+  "_demo": "APAC: ZoomInfo missed, Lusha matched"
+ }
+]

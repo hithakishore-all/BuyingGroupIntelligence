@@ -7,7 +7,9 @@ COMMENT ON SCHEMA bgi IS 'Buying Group Intelligence: buying-group coverage insid
 -- ord keeps the source order, so a run from Postgres is identical to an offline run.
 CREATE TABLE IF NOT EXISTS bgi.account (k text PRIMARY KEY, account_key text NOT NULL, ord int NOT NULL DEFAULT 0, data jsonb NOT NULL, loaded_at timestamptz NOT NULL DEFAULT now());
 CREATE TABLE IF NOT EXISTS bgi.contact (k text PRIMARY KEY, account_key text NOT NULL, ord int NOT NULL DEFAULT 0, data jsonb NOT NULL, loaded_at timestamptz NOT NULL DEFAULT now());
-COMMENT ON TABLE bgi.contact IS 'Salesforce contacts: title, email, opt-out, do-not-call, bounce, AE-assigned role';
+COMMENT ON TABLE bgi.contact IS 'Salesforce contacts: title, email, opt-out, do-not-call, bounce, AE-assigned role, country, last_verified, email_status';
+CREATE TABLE IF NOT EXISTS bgi.provider_record (k text PRIMARY KEY, account_key text NOT NULL, ord int NOT NULL DEFAULT 0, data jsonb NOT NULL, loaded_at timestamptz NOT NULL DEFAULT now());
+COMMENT ON TABLE bgi.provider_record IS 'Sample enrichment results (ZoomInfo, Demandbase, Lusha, Cognism via an orchestrator). Fictional. Used only to fill empty required seats';
 CREATE TABLE IF NOT EXISTS bgi.signal  (k text PRIMARY KEY, account_key text NOT NULL, ord int NOT NULL DEFAULT 0, data jsonb NOT NULL, loaded_at timestamptz NOT NULL DEFAULT now());
 COMMENT ON TABLE bgi.signal IS 'Evidence: call segments with speakers, public news, CRM events. k is the evidence ID';
 CREATE TABLE IF NOT EXISTS bgi.draft   (k text PRIMARY KEY, account_key text NOT NULL, ord int NOT NULL DEFAULT 0, data jsonb NOT NULL);

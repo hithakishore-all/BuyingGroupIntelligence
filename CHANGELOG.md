@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0 · 2026-11-30 · Contact sourcing and data quality
+
+- Quality gates on every contact before scoring: opt-out, bounce, failed verification, left the company, shared inbox, duplicates, incomplete; warnings for stale (over 180 days) and aging (over 90 days) records and catch-all emails.
+- A data quality panel per account: share of fresh records, counts of aging, stale, blocked and risky records, and each check with its action.
+- A provider waterfall for empty required seats only, by region: ZoomInfo then Demandbase (North America), Lusha then Cognism (EMEA), ZoomInfo then Lusha (APAC). Stops at the first verified match; a catch-all keeps it going; the CRM opt-out wins; every attempt and credit is recorded. Provider results are fictional sample data.
+- Suggestions appear on gap cards with **Add to buying group**; they never change readiness, and the hand-off says where an added person came from and which channels are allowed.
+- Channel rules by country: cold email withheld in Germany, Austria and Canada without consent.
+- The product chain is shown in the cockpit: GTM Orbit → Account Focus → Buying Group Intelligence → GTM Orbit.
+- Postgres: `bgi.provider_record`, views `v_data_quality` and `v_sourcing_attempt`; contacts carry `country`, `last_verified`, `email_status`.
+- New `docs/SOURCING.md`; 28 tests.
+
 ## 0.3.0 · 2026-11-28 · Postgres
 
 - Live mode moves from Snowflake to Postgres (any Postgres 14+: Neon, Supabase, Postgres.app, Docker).

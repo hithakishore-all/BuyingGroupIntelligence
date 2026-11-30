@@ -9,6 +9,7 @@ function load(dir = SEED) {
     accountFocus: j('account_focus.json', null),   // WHERE: imported from Account Focus
     decisions: j('decisions.json', []),            // seller acceptance, starting state for the demo
     drafts: j('drafts.json', []),                  // scripted wording; every claim is validated
+    providers: j('providers.json', []),            // sample enrichment results, used only for empty seats
   };
 }
 module.exports = { load, SEED };
