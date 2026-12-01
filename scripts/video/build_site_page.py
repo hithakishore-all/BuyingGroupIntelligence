@@ -18,7 +18,17 @@ COLOR = {"Alex": "#3a5bd9", "Buying Group Intelligence": "#7c3aed", "Dev": "#128
 site = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
 chapters = json.load(open(os.path.join(OUT, "chapters.json")))
 os.makedirs(os.path.join(site, "img"), exist_ok=True)
-for f in [NAME + ".mp4", NAME + "-poster.jpg", "buying-group-intelligence-share.jpg"]:
+import subprocess
+# Link-preview image (1200x627) from the title card, and a short hover clip for the portfolio card
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "3", "-i", os.path.join(OUT, NAME + ".mp4"), "-frames:v", "1",
+                "-vf", "scale=1200:750,crop=1200:627:0:61", "-q:v", "3", os.path.join(OUT, "buying-group-intelligence-share.jpg")], check=True)
+clip_t = next((c["t"] for c in chapters if c["title"] == "Providers only for empty seats"), 40)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{clip_t:.2f}", "-t", "16", "-i", os.path.join(OUT, NAME + ".mp4"),
+                "-vf", "scale=960:600,fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "28", "-movflags", "+faststart", "-an",
+                os.path.join(OUT, "buying-group-intelligence.mp4")], check=True)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{clip_t + 3.5:.2f}", "-i", os.path.join(OUT, NAME + ".mp4"), "-frames:v", "1",
+                "-vf", "scale=960:600", "-q:v", "4", os.path.join(OUT, "buying-group-intelligence-poster.jpg")], check=True)
+for f in [NAME + ".mp4", NAME + "-poster.jpg", "buying-group-intelligence-share.jpg", "buying-group-intelligence.mp4", "buying-group-intelligence-poster.jpg"]:
     shutil.copyfile(os.path.join(OUT, f), os.path.join(site, "img", f))
 
 def mmss(t): t = max(0, int(t)); return f"{t // 60}:{t % 60:02d}"
@@ -29,7 +39,7 @@ items = "".join(
 length = chapters[-1]["t"] + 5
 
 URL = "https://hithakishore-all.github.io/buying-group-intelligence/"
-DESC = "Who to contact, and which seats are still empty. A 3-minute captioned walkthrough and a live demo: buying-group coverage, contact data quality and a provider waterfall by region. Fictional data."
+DESC = "Who to contact, and which seats are still empty. A 3-minute captioned walkthrough and a live demo: buying-group coverage, contact data quality and a provider waterfall (ZoomInfo, Demandbase, Apollo, Lusha, Cognism) ordered by deal and region. Fictional data."
 meta = f"""<meta name="description" content="{DESC}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hitha Kishore · AI product portfolio">
