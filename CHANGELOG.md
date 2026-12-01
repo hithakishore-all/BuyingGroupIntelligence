@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 · 2026-12-01 · Apollo and cost-aware provider order
+
+- Apollo joins the sample provider waterfall. Provider order now follows the deal as well as the region: SMB and mid-market deals in North America start with Apollo (the lowest-cost provider) and escalate only on a miss; enterprise deals keep ZoomInfo and Demandbase first, with Apollo as the fallback.
+- Relative sample credits per provider; each account shows credits spent and credits per filled seat, and each waterfall step shows its cost.
+- New demo cases: Bayview Property Management (Apollo first, escalates to ZoomInfo) and Northstar's end-user lead (Apollo fills what the premium providers missed). 29 tests.
+
 ## 0.4.0 · 2026-11-30 · Contact sourcing and data quality
 
 - Quality gates on every contact before scoring: opt-out, bounce, failed verification, left the company, shared inbox, duplicates, incomplete; warnings for stale (over 180 days) and aging (over 90 days) records and catch-all emails.

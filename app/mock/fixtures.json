@@ -58,7 +58,8 @@
    "routes": {
     "NA": [
      "zoominfo",
-     "demandbase"
+     "demandbase",
+     "apollo"
     ],
     "EMEA": [
      "lusha",
@@ -69,22 +70,41 @@
      "lusha"
     ]
    },
+   "segment_routes": {
+    "smb": {
+     "NA": [
+      "apollo",
+      "zoominfo"
+     ]
+    },
+    "midmarket": {
+     "NA": [
+      "apollo",
+      "zoominfo",
+      "demandbase"
+     ]
+    }
+   },
    "providers": {
     "zoominfo": {
      "label": "ZoomInfo",
-     "credits": 1
+     "credits": 3
     },
     "demandbase": {
      "label": "Demandbase",
+     "credits": 3
+    },
+    "apollo": {
+     "label": "Apollo",
      "credits": 1
     },
     "lusha": {
      "label": "Lusha",
-     "credits": 1
+     "credits": 2
     },
     "cognism": {
      "label": "Cognism",
-     "credits": 1
+     "credits": 3
     }
    },
    "fresh_days": 90,
@@ -884,10 +904,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -899,13 +936,13 @@
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "match",
-         "credits": 1,
+         "credits": 3,
          "detail": "Tasha Greene: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-zoominfo-tasha-greene",
-       "credits": 1
+       "credits": 3
       },
       {
        "role": "procurement",
@@ -916,20 +953,20 @@
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "risky",
-         "credits": 1,
+         "credits": 3,
          "detail": "Owen Pratt: catch-all email, kept looking"
         },
         {
          "provider": "demandbase",
          "label": "Demandbase",
          "result": "match",
-         "credits": 1,
+         "credits": 3,
          "detail": "Priya Raman: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-demandbase-priya-raman",
-       "credits": 2
+       "credits": 6
       },
       {
        "role": "security_risk",
@@ -949,6 +986,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -959,7 +1003,8 @@
      "empty_seats": 3,
      "filled": 2,
      "risky": 0,
-     "credits": 3,
+     "credits": 9,
+     "credits_per_filled_seat": 4.5,
      "sample": true
     },
     "validation": {
@@ -1112,7 +1157,30 @@
       "second": false,
       "look_for": "Manager or Team Lead of the people who will use it",
       "path": "Ask Riley Chen who this is",
-      "suggestion": null
+      "suggestion": {
+       "id": "PRV-apollo-marcus-webb",
+       "name": "Marcus Webb",
+       "title": "Dispatch Manager",
+       "role": "end_user_lead",
+       "role_label": "End-user lead",
+       "seniority": "MGR",
+       "provider": "apollo",
+       "provider_label": "Apollo",
+       "via": "Clay (sample)",
+       "email": "marcus.webb@northstarfield.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "security_risk",
@@ -1360,7 +1428,31 @@
       "person": null,
       "look_for": "Manager or Team Lead of the people who will use it",
       "path": "Ask Riley Chen who this is",
-      "order": 6
+      "order": 6,
+      "suggestion": {
+       "id": "PRV-apollo-marcus-webb",
+       "name": "Marcus Webb",
+       "title": "Dispatch Manager",
+       "role": "end_user_lead",
+       "role_label": "End-user lead",
+       "seniority": "MGR",
+       "provider": "apollo",
+       "provider_label": "Apollo",
+       "via": "Clay (sample)",
+       "email": "marcus.webb@northstarfield.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "security_risk",
@@ -1594,10 +1686,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -1609,20 +1718,20 @@
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "blocked",
-         "credits": 1,
+         "credits": 3,
          "detail": "Morgan Ellis: Opted out of email in the CRM. The CRM wins; provider record ignored"
         },
         {
          "provider": "demandbase",
          "label": "Demandbase",
          "result": "match",
-         "credits": 1,
+         "credits": 3,
          "detail": "Avery Brooks: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-demandbase-avery-brooks",
-       "credits": 2
+       "credits": 6
       },
       {
        "role": "economic_buyer",
@@ -1633,13 +1742,13 @@
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "match",
-         "credits": 1,
+         "credits": 3,
          "detail": "Grace Liu: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-zoominfo-grace-liu",
-       "credits": 1
+       "credits": 3
       },
       {
        "role": "technical_evaluator",
@@ -1657,13 +1766,13 @@
          "provider": "demandbase",
          "label": "Demandbase",
          "result": "match",
-         "credits": 1,
+         "credits": 3,
          "detail": "Ben Carter: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-demandbase-ben-carter",
-       "credits": 1
+       "credits": 3
       },
       {
        "role": "end_user_lead",
@@ -1683,11 +1792,18 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "match",
+         "credits": 1,
+         "detail": "Marcus Webb: verified email"
         }
        ],
-       "outcome": "no_match",
-       "suggestion": null,
-       "credits": 0
+       "outcome": "matched",
+       "suggestion": "PRV-apollo-marcus-webb",
+       "credits": 1
       },
       {
        "role": "security_risk",
@@ -1707,6 +1823,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -1715,9 +1838,10 @@
       }
      ],
      "empty_seats": 5,
-     "filled": 3,
+     "filled": 4,
      "risky": 0,
-     "credits": 4,
+     "credits": 13,
+     "credits_per_filled_seat": 3.3,
      "sample": true
     },
     "validation": {
@@ -2312,10 +2436,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -2333,6 +2474,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -2360,6 +2508,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -2384,6 +2539,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -2395,6 +2557,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -2976,10 +3139,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -2997,6 +3177,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -3024,6 +3211,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -3045,6 +3239,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -3072,6 +3273,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -3083,6 +3291,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -3714,10 +3923,22 @@
     "sourcing": {
      "region": "EMEA",
      "country": "GB",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "Lusha",
       "Cognism"
+     ],
+     "route_reason": "EMEA: providers built for European data rules",
+     "route_costs": [
+      {
+       "label": "Lusha",
+       "credits": 2
+      },
+      {
+       "label": "Cognism",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -3729,13 +3950,13 @@
          "provider": "lusha",
          "label": "Lusha",
          "result": "match",
-         "credits": 1,
+         "credits": 2,
          "detail": "Fiona Marsh: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-lusha-fiona-marsh",
-       "credits": 1
+       "credits": 2
       },
       {
        "role": "economic_buyer",
@@ -3753,13 +3974,13 @@
          "provider": "cognism",
          "label": "Cognism",
          "result": "match",
-         "credits": 1,
+         "credits": 3,
          "detail": "Gareth Hughes: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-cognism-gareth-hughes",
-       "credits": 1
+       "credits": 3
       },
       {
        "role": "technical_evaluator",
@@ -3777,13 +3998,13 @@
          "provider": "cognism",
          "label": "Cognism",
          "result": "risky",
-         "credits": 1,
+         "credits": 3,
          "detail": "Aisha Rahman: catch-all email, kept looking"
         }
        ],
        "outcome": "risky",
        "suggestion": "PRV-cognism-aisha-rahman",
-       "credits": 1
+       "credits": 3
       },
       {
        "role": "end_user_lead",
@@ -3837,7 +4058,8 @@
      "empty_seats": 5,
      "filled": 2,
      "risky": 1,
-     "credits": 3,
+     "credits": 8,
+     "credits_per_filled_seat": 4,
      "sample": true
     },
     "validation": {
@@ -4398,10 +4620,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -4419,6 +4658,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -4446,6 +4692,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -4470,6 +4723,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -4481,6 +4741,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -4884,10 +5145,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "midmarket",
      "orchestrator": "Clay (sample)",
      "route": [
+      "Apollo",
       "ZoomInfo",
       "Demandbase"
+     ],
+     "route_reason": "Smaller deal: lowest-cost provider first, escalate only on a miss",
+     "route_costs": [
+      {
+       "label": "Apollo",
+       "credits": 1
+      },
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -4895,6 +5173,13 @@
        "label": "Champion",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -4920,6 +5205,13 @@
        "second": true,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -4943,6 +5235,13 @@
        "label": "Executive sponsor",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -4968,6 +5267,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -4991,6 +5297,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -5345,10 +5652,27 @@
     "sourcing": {
      "region": "NA",
      "country": "CA",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -5366,6 +5690,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -5393,6 +5724,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -5414,6 +5752,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -5441,6 +5786,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -5462,6 +5814,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -5489,6 +5848,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -5500,6 +5866,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -5807,10 +6174,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "midmarket",
      "orchestrator": "Clay (sample)",
      "route": [
+      "Apollo",
       "ZoomInfo",
       "Demandbase"
+     ],
+     "route_reason": "Smaller deal: lowest-cost provider first, escalate only on a miss",
+     "route_costs": [
+      {
+       "label": "Apollo",
+       "credits": 1
+      },
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -5818,6 +6202,13 @@
        "label": "Champion",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -5843,6 +6234,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -5866,6 +6264,13 @@
        "label": "Executive sponsor",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -5891,6 +6296,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -5914,6 +6326,13 @@
        "label": "Technical evaluator",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -5939,6 +6358,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -5962,6 +6388,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -6315,10 +6742,22 @@
     "sourcing": {
      "region": "EMEA",
      "country": "DE",
+     "segment": "smb",
      "orchestrator": "Clay (sample)",
      "route": [
       "Lusha",
       "Cognism"
+     ],
+     "route_reason": "EMEA: providers built for European data rules",
+     "route_costs": [
+      {
+       "label": "Lusha",
+       "credits": 2
+      },
+      {
+       "label": "Cognism",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -6354,13 +6793,13 @@
          "provider": "lusha",
          "label": "Lusha",
          "result": "match",
-         "credits": 1,
+         "credits": 2,
          "detail": "Katrin Vogel: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-lusha-katrin-vogel",
-       "credits": 1
+       "credits": 2
       },
       {
        "role": "technical_evaluator",
@@ -6414,7 +6853,8 @@
      "empty_seats": 4,
      "filled": 1,
      "risky": 0,
-     "credits": 1,
+     "credits": 2,
+     "credits_per_filled_seat": 2,
      "sample": true
     },
     "validation": {
@@ -6824,10 +7264,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -6845,6 +7302,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -6872,6 +7336,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -6893,6 +7364,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -6920,6 +7398,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -6944,6 +7429,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -6955,6 +7447,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -7292,10 +7785,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -7313,6 +7823,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -7340,6 +7857,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -7361,6 +7885,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -7388,6 +7919,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -7409,6 +7947,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -7436,6 +7981,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -7447,6 +7999,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -7975,10 +8528,22 @@
     "sourcing": {
      "region": "EMEA",
      "country": "NL",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "Lusha",
       "Cognism"
+     ],
+     "route_reason": "EMEA: providers built for European data rules",
+     "route_costs": [
+      {
+       "label": "Lusha",
+       "credits": 2
+      },
+      {
+       "label": "Cognism",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -8014,13 +8579,13 @@
          "provider": "lusha",
          "label": "Lusha",
          "result": "match",
-         "credits": 1,
+         "credits": 2,
          "detail": "Sanne de Vries: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-lusha-sanne-de-vries",
-       "credits": 1
+       "credits": 2
       },
       {
        "role": "end_user_lead",
@@ -8074,7 +8639,8 @@
      "empty_seats": 4,
      "filled": 1,
      "risky": 0,
-     "credits": 1,
+     "credits": 2,
+     "credits_per_filled_seat": 2,
      "sample": true
     },
     "validation": {
@@ -8397,10 +8963,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "midmarket",
      "orchestrator": "Clay (sample)",
      "route": [
+      "Apollo",
       "ZoomInfo",
       "Demandbase"
+     ],
+     "route_reason": "Smaller deal: lowest-cost provider first, escalate only on a miss",
+     "route_costs": [
+      {
+       "label": "Apollo",
+       "credits": 1
+      },
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -8408,6 +8991,13 @@
        "label": "Champion",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -8433,6 +9023,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -8456,6 +9053,13 @@
        "label": "Executive sponsor",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -8481,6 +9085,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -8505,6 +9116,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -8528,6 +9146,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -8946,10 +9565,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -8967,6 +9603,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -8994,6 +9637,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -9015,6 +9665,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -9042,6 +9699,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -9066,6 +9730,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -9077,6 +9748,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -9497,10 +10169,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -9518,6 +10207,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -9545,6 +10241,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -9566,6 +10269,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -9593,6 +10303,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -9617,6 +10334,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -9628,6 +10352,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -10036,10 +10761,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -10057,6 +10799,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -10084,6 +10833,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -10105,6 +10861,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -10132,6 +10895,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -10156,6 +10926,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -10167,6 +10944,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -10527,10 +11305,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -10548,6 +11343,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -10575,6 +11377,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -10596,6 +11405,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -10623,6 +11439,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -10644,6 +11467,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -10671,6 +11501,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -10682,6 +11519,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -11142,10 +11980,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
-      "Demandbase"
+      "Demandbase",
+      "Apollo"
+     ],
+     "route_reason": "Enterprise deal: deepest coverage first, lowest-cost provider as the fallback",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      },
+      {
+       "label": "Apollo",
+       "credits": 1
+      }
      ],
      "requests": [
       {
@@ -11163,6 +12018,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -11190,6 +12052,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -11211,6 +12080,13 @@
         {
          "provider": "demandbase",
          "label": "Demandbase",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
@@ -11238,6 +12114,13 @@
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
+        },
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
         }
        ],
        "outcome": "no_match",
@@ -11249,6 +12132,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -11301,7 +12185,30 @@
       "second": false,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
       "path": "Ask Devon Nolan who this is",
-      "suggestion": null
+      "suggestion": {
+       "id": "PRV-apollo-elena-ruiz",
+       "name": "Elena Ruiz",
+       "title": "Operations Director",
+       "role": "champion",
+       "role_label": "Champion",
+       "seniority": "DIR",
+       "provider": "apollo",
+       "provider_label": "Apollo",
+       "via": "Clay (sample)",
+       "email": "elena.ruiz@bayviewpm.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "champion",
@@ -11309,7 +12216,30 @@
       "second": true,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
       "path": "Ask Devon Nolan who this is",
-      "suggestion": null
+      "suggestion": {
+       "id": "PRV-zoominfo-tom-hadley",
+       "name": "Tom Hadley",
+       "title": "Director of Operations",
+       "role": "champion",
+       "role_label": "Champion",
+       "seniority": "DIR",
+       "provider": "zoominfo",
+       "provider_label": "ZoomInfo",
+       "via": "Clay (sample)",
+       "email": "tom.hadley@bayviewpm.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
@@ -11458,7 +12388,31 @@
       "person": null,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
       "path": "Ask Devon Nolan who this is",
-      "order": 4
+      "order": 4,
+      "suggestion": {
+       "id": "PRV-apollo-elena-ruiz",
+       "name": "Elena Ruiz",
+       "title": "Operations Director",
+       "role": "champion",
+       "role_label": "Champion",
+       "seniority": "DIR",
+       "provider": "apollo",
+       "provider_label": "Apollo",
+       "via": "Clay (sample)",
+       "email": "elena.ruiz@bayviewpm.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "champion",
@@ -11469,7 +12423,31 @@
       "person": null,
       "look_for": "Director, Head of or Senior Manager in the team that feels the problem",
       "path": "Ask Devon Nolan who this is",
-      "order": 5
+      "order": 5,
+      "suggestion": {
+       "id": "PRV-zoominfo-tom-hadley",
+       "name": "Tom Hadley",
+       "title": "Director of Operations",
+       "role": "champion",
+       "role_label": "Champion",
+       "seniority": "DIR",
+       "provider": "zoominfo",
+       "provider_label": "ZoomInfo",
+       "via": "Clay (sample)",
+       "email": "tom.hadley@bayviewpm.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "end_user_lead",
@@ -11706,10 +12684,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "midmarket",
      "orchestrator": "Clay (sample)",
      "route": [
+      "Apollo",
       "ZoomInfo",
       "Demandbase"
+     ],
+     "route_reason": "Smaller deal: lowest-cost provider first, escalate only on a miss",
+     "route_costs": [
+      {
+       "label": "Apollo",
+       "credits": 1
+      },
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -11718,23 +12713,16 @@
        "second": false,
        "attempts": [
         {
-         "provider": "zoominfo",
-         "label": "ZoomInfo",
-         "result": "no_match",
-         "credits": 0,
-         "detail": "No one in this role"
-        },
-        {
-         "provider": "demandbase",
-         "label": "Demandbase",
-         "result": "no_match",
-         "credits": 0,
-         "detail": "No one in this role"
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "match",
+         "credits": 1,
+         "detail": "Elena Ruiz: verified email"
         }
        ],
-       "outcome": "no_match",
-       "suggestion": null,
-       "credits": 0
+       "outcome": "matched",
+       "suggestion": "PRV-apollo-elena-ruiz",
+       "credits": 1
       },
       {
        "role": "champion",
@@ -11742,29 +12730,36 @@
        "second": true,
        "attempts": [
         {
-         "provider": "zoominfo",
-         "label": "ZoomInfo",
+         "provider": "apollo",
+         "label": "Apollo",
          "result": "no_match",
          "credits": 0,
          "detail": "No one in this role"
         },
         {
-         "provider": "demandbase",
-         "label": "Demandbase",
-         "result": "no_match",
-         "credits": 0,
-         "detail": "No one in this role"
+         "provider": "zoominfo",
+         "label": "ZoomInfo",
+         "result": "match",
+         "credits": 3,
+         "detail": "Tom Hadley: verified email"
         }
        ],
-       "outcome": "no_match",
-       "suggestion": null,
-       "credits": 0
+       "outcome": "matched",
+       "suggestion": "PRV-zoominfo-tom-hadley",
+       "credits": 3
       },
       {
        "role": "end_user_lead",
        "label": "End-user lead",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -11786,9 +12781,10 @@
       }
      ],
      "empty_seats": 3,
-     "filled": 0,
+     "filled": 2,
      "risky": 0,
-     "credits": 0,
+     "credits": 4,
+     "credits_per_filled_seat": 2,
      "sample": true
     },
     "validation": {
@@ -12112,10 +13108,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "midmarket",
      "orchestrator": "Clay (sample)",
      "route": [
+      "Apollo",
       "ZoomInfo",
       "Demandbase"
+     ],
+     "route_reason": "Smaller deal: lowest-cost provider first, escalate only on a miss",
+     "route_costs": [
+      {
+       "label": "Apollo",
+       "credits": 1
+      },
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -12123,6 +13136,13 @@
        "label": "End-user lead",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -12148,6 +13168,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -12171,6 +13198,13 @@
        "label": "Economic buyer",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -12196,6 +13230,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -12220,6 +13261,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -12243,6 +13291,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -12319,7 +13368,30 @@
       "second": false,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
       "path": "Ask Sage Ortiz who this is",
-      "suggestion": null
+      "suggestion": {
+       "id": "PRV-apollo-rob-kim",
+       "name": "Rob Kim",
+       "title": "IT Manager",
+       "role": "technical_evaluator",
+       "role_label": "Technical evaluator",
+       "seniority": "MGR",
+       "provider": "apollo",
+       "provider_label": "Apollo",
+       "via": "Clay (sample)",
+       "email": "rob.kim@cascadewater.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "procurement",
@@ -12453,7 +13525,31 @@
       "person": null,
       "look_for": "IT Director, Enterprise Architect or Head of Engineering",
       "path": "Ask Sage Ortiz who this is",
-      "order": 5
+      "order": 5,
+      "suggestion": {
+       "id": "PRV-apollo-rob-kim",
+       "name": "Rob Kim",
+       "title": "IT Manager",
+       "role": "technical_evaluator",
+       "role_label": "Technical evaluator",
+       "seniority": "MGR",
+       "provider": "apollo",
+       "provider_label": "Apollo",
+       "via": "Clay (sample)",
+       "email": "rob.kim@cascadewater.example",
+       "email_status": "valid",
+       "verified_on": "2026-11-08",
+       "country": "US",
+       "channels": [
+        "email",
+        "phone",
+        "intro"
+       ],
+       "channel_note": null,
+       "verified": true,
+       "flags": [],
+       "next_step": "Add to the buying group, then it is written to the CRM and re-checked"
+      }
      },
      {
       "role": "procurement",
@@ -12556,10 +13652,27 @@
     "sourcing": {
      "region": "NA",
      "country": "US",
+     "segment": "midmarket",
      "orchestrator": "Clay (sample)",
      "route": [
+      "Apollo",
       "ZoomInfo",
       "Demandbase"
+     ],
+     "route_reason": "Smaller deal: lowest-cost provider first, escalate only on a miss",
+     "route_costs": [
+      {
+       "label": "Apollo",
+       "credits": 1
+      },
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Demandbase",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -12567,6 +13680,13 @@
        "label": "End-user lead",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -12592,6 +13712,13 @@
        "second": false,
        "attempts": [
         {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
+        {
          "provider": "zoominfo",
          "label": "ZoomInfo",
          "result": "no_match",
@@ -12615,6 +13742,13 @@
        "label": "Economic buyer",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -12640,29 +13774,29 @@
        "second": false,
        "attempts": [
         {
-         "provider": "zoominfo",
-         "label": "ZoomInfo",
-         "result": "no_match",
-         "credits": 0,
-         "detail": "No one in this role"
-        },
-        {
-         "provider": "demandbase",
-         "label": "Demandbase",
-         "result": "no_match",
-         "credits": 0,
-         "detail": "No one in this role"
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "match",
+         "credits": 1,
+         "detail": "Rob Kim: verified email"
         }
        ],
-       "outcome": "no_match",
-       "suggestion": null,
-       "credits": 0
+       "outcome": "matched",
+       "suggestion": "PRV-apollo-rob-kim",
+       "credits": 1
       },
       {
        "role": "procurement",
        "label": "Procurement",
        "second": false,
        "attempts": [
+        {
+         "provider": "apollo",
+         "label": "Apollo",
+         "result": "no_match",
+         "credits": 0,
+         "detail": "No one in this role"
+        },
         {
          "provider": "zoominfo",
          "label": "ZoomInfo",
@@ -12684,9 +13818,10 @@
       }
      ],
      "empty_seats": 5,
-     "filled": 0,
+     "filled": 1,
      "risky": 0,
-     "credits": 0,
+     "credits": 1,
+     "credits_per_filled_seat": 1,
      "sample": true
     },
     "validation": {
@@ -13084,10 +14219,22 @@
     "sourcing": {
      "region": "APAC",
      "country": "AU",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
       "Lusha"
+     ],
+     "route_reason": "No provider is strong everywhere; the waterfall closes part of the gap",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Lusha",
+       "credits": 2
+      }
      ],
      "requests": [
       {
@@ -13178,13 +14325,13 @@
          "provider": "lusha",
          "label": "Lusha",
          "result": "match",
-         "credits": 1,
+         "credits": 2,
          "detail": "Mia Thompson: verified email"
         }
        ],
        "outcome": "matched",
        "suggestion": "PRV-lusha-mia-thompson",
-       "credits": 1
+       "credits": 2
       },
       {
        "role": "end_user_lead",
@@ -13238,7 +14385,8 @@
      "empty_seats": 6,
      "filled": 1,
      "risky": 0,
-     "credits": 1,
+     "credits": 2,
+     "credits_per_filled_seat": 2,
      "sample": true
     },
     "validation": {
@@ -13577,10 +14725,22 @@
     "sourcing": {
      "region": "APAC",
      "country": "AU",
+     "segment": "enterprise",
      "orchestrator": "Clay (sample)",
      "route": [
       "ZoomInfo",
       "Lusha"
+     ],
+     "route_reason": "No provider is strong everywhere; the waterfall closes part of the gap",
+     "route_costs": [
+      {
+       "label": "ZoomInfo",
+       "credits": 3
+      },
+      {
+       "label": "Lusha",
+       "credits": 2
+      }
      ],
      "requests": [
       {
@@ -13732,6 +14892,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -14185,10 +15346,22 @@
     "sourcing": {
      "region": "EMEA",
      "country": "GB",
+     "segment": "midmarket",
      "orchestrator": "Clay (sample)",
      "route": [
       "Lusha",
       "Cognism"
+     ],
+     "route_reason": "EMEA: providers built for European data rules",
+     "route_costs": [
+      {
+       "label": "Lusha",
+       "credits": 2
+      },
+      {
+       "label": "Cognism",
+       "credits": 3
+      }
      ],
      "requests": [
       {
@@ -14268,6 +15441,7 @@
      "filled": 0,
      "risky": 0,
      "credits": 0,
+     "credits_per_filled_seat": null,
      "sample": true
     },
     "validation": {
@@ -14315,7 +15489,7 @@
     "at": "2026-11-09T06:10:03Z",
     "actor": "bgi",
     "event": "SOURCE_GAPS",
-    "detail": "116 empty required seats sent to the sample provider waterfall · 10 verified · 1 risky only · 13 sample credits"
+    "detail": "116 empty required seats sent to the sample provider waterfall · 14 verified · 1 risky only · 41 sample credits"
    },
    {
     "at": "2026-11-09T06:10:04Z",

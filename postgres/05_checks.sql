@@ -1,5 +1,5 @@
 -- Buying Group Intelligence · 05 checks. Run after npm run db:setup (which loads the data and builds a run).
--- 1. Inputs loaded (expect 25 accounts, 57 contacts, 61 signals, 3 drafts, 13 sample provider records, 1 Account Focus export) and one run.
+-- 1. Inputs loaded (expect 25 accounts, 57 contacts, 61 signals, 3 drafts, 17 sample provider records, 1 Account Focus export) and one run.
 SELECT (SELECT count(*) FROM bgi.account) AS accounts, (SELECT count(*) FROM bgi.contact) AS contacts,
        (SELECT count(*) FROM bgi.signal) AS signals, (SELECT count(*) FROM bgi.draft) AS drafts, (SELECT count(*) FROM bgi.provider_record) AS provider_records,
        (SELECT count(*) FROM bgi.account_focus) AS account_focus_exports, (SELECT count(*) FROM bgi.run) AS runs;

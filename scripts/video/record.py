@@ -21,7 +21,7 @@ ALEX = ("Alex", "enterprise AE", "#6f8cff")
 BGI = ("Buying Group Intelligence", "the engine", "#b18cff")
 DEV = ("Dev", "RevOps", "#34c79a")
 ORBIT = ("GTM Orbit", "outreach agents", "#f5c26b")
-TOTAL = 18
+TOTAL = 19
 
 def free_port():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
@@ -161,7 +161,7 @@ async def main():
             await show(page.locator('.suggestion[data-id="PRV-demandbase-priya-raman"]'), "Added · readiness still 50", 3.8)
             # 9 no match
             await nohl()
-            await cap(BGI, "No match costs nothing", "Neither provider has a security lead, and no credits are spent. The seat stays a named gap: ask Luis Ortega, the warm champion.")
+            await cap(BGI, "No match costs nothing", "None of the three providers has a security lead, so no credits are spent. The seat stays a named gap: ask Luis Ortega, the warm champion.")
             await show(page.locator(".gapcard").nth(2), "No match · 0 credits", 4.8)
             # 10 who first
             await nohl()
@@ -220,16 +220,23 @@ async def main():
             # 16 emea
             await cap(BGI, "A UK account routes to Lusha", "Juniper Ridge is in the UK, so empty seats go to Lusha, then Cognism. The IT director is only a catch-all match: flagged for one-to-one outreach.")
             await show(page.locator('.gapcard:has(.suggestion[data-id="PRV-cognism-aisha-rahman"])'), "Lusha: no match › Cognism: catch-all", 6.0)
+            # 17b smaller deal: Apollo first
+            await nohl()
+            await cap(BGI, "Smaller deals start with Apollo", "Bayview is mid-market, so the lowest-cost provider goes first. Apollo verified one champion for 1 credit; for the second it missed, and only then did ZoomInfo run.")
+            await top_of_detail()
+            await click(page.locator('li.acct[data-key="GTM-0018"]'), settle=1000)
+            await click(page.locator('#s1 [data-act=accept]'), settle=1300)
+            await show(page.locator(".gapcard").nth(1), "Apollo: no match › ZoomInfo: verified · 3 cr", 6.4)
             # 17 revops
             await nohl()
-            await cap(DEV, "Rules RevOps can read", "Where each person comes from, and the rules every source follows: CRM first, providers only for empty seats, opt-outs always win.")
+            await cap(DEV, "Rules RevOps can read", "Where each person comes from, and the rules every source follows: CRM first, providers only for empty seats in an order set by deal size and region, opt-outs always win.")
             x, y = await to(page.locator("#sources-btn"))
             await fw("([x, y]) => window.__fw.ripple(x, y)", [x, y]); await page.wait_for_timeout(250)
             # non-modal, so the caption and highlight stay above it
             await fw("() => { const d = document.getElementById('sources'); d.style.position = 'fixed'; d.style.top = '64px'; d.style.margin = '0 auto'; d.style.zIndex = '1000'; d.style.maxHeight = '660px'; d.style.overflowY = 'auto'; d.show(); }")
             await page.wait_for_timeout(700)
             await fw("() => document.querySelectorAll('#sources tbody tr')[6].scrollIntoView({ block: 'center', behavior: 'smooth' })"); await page.wait_for_timeout(1400)
-            await show_rect("() => { const r = [...document.querySelectorAll('#sources tbody tr')]; const a = r[5].getBoundingClientRect(), z = r[7].getBoundingClientRect(); return { x: a.x, y: a.y, width: a.width, height: z.bottom - a.y }; }", "Providers · empty seats only", 5.0)
+            await show_rect("() => { const r = [...document.querySelectorAll('#sources tbody tr')]; const a = r[5].getBoundingClientRect(), z = r[7].getBoundingClientRect(); return { x: a.x, y: a.y, width: a.width, height: z.bottom - a.y }; }", "Provider order by deal and region", 5.0)
             await nohl()
             await fw("() => { const d = document.getElementById('sources'); d.scrollTo({ top: d.scrollHeight, behavior: 'smooth' }); }"); await page.wait_for_timeout(1400)
             await show(page.locator("#sources .dlg-rules"), "The same rules for every source", 5.2, scroll=False)

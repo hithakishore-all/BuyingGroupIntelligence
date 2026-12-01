@@ -137,5 +137,49 @@
   "country": "AU",
   "as_of": "2026-11-08",
   "_demo": "APAC: ZoomInfo missed, Lusha matched"
+ },
+ {
+  "provider": "apollo",
+  "account": "GTM-0001",
+  "name": "Marcus Webb",
+  "title": "Dispatch Manager",
+  "email": "marcus.webb@northstarfield.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08",
+  "_demo": "enterprise: Apollo is the last fallback and fills the seat"
+ },
+ {
+  "provider": "apollo",
+  "account": "GTM-0018",
+  "name": "Elena Ruiz",
+  "title": "Operations Director",
+  "email": "elena.ruiz@bayviewpm.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08",
+  "_demo": "mid-market: Apollo first, verified for 1 credit"
+ },
+ {
+  "provider": "zoominfo",
+  "account": "GTM-0018",
+  "name": "Tom Hadley",
+  "title": "Director of Operations",
+  "email": "tom.hadley@bayviewpm.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08",
+  "_demo": "Apollo had no second champion: escalate to ZoomInfo"
+ },
+ {
+  "provider": "apollo",
+  "account": "GTM-0020",
+  "name": "Rob Kim",
+  "title": "IT Manager",
+  "email": "rob.kim@cascadewater.example",
+  "email_status": "valid",
+  "country": "US",
+  "as_of": "2026-11-08",
+  "_demo": "mid-market: Apollo first"
  }
 ]

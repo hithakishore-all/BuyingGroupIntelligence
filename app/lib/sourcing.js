@@ -14,9 +14,10 @@ const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').re
 
 const DEFAULTS = {
   orchestrator: 'Clay (sample)',
-  routes: { NA: ['zoominfo', 'demandbase'], EMEA: ['lusha', 'cognism'], APAC: ['zoominfo', 'lusha'] },
-  providers: { zoominfo: { label: 'ZoomInfo', credits: 1 }, demandbase: { label: 'Demandbase', credits: 1 },
-    lusha: { label: 'Lusha', credits: 1 }, cognism: { label: 'Cognism', credits: 1 } },
+  routes: { NA: ['zoominfo', 'demandbase', 'apollo'], EMEA: ['lusha', 'cognism'], APAC: ['zoominfo', 'lusha'] },
+  segment_routes: { smb: { NA: ['apollo', 'zoominfo'] }, midmarket: { NA: ['apollo', 'zoominfo', 'demandbase'] } },
+  providers: { zoominfo: { label: 'ZoomInfo', credits: 3 }, demandbase: { label: 'Demandbase', credits: 3 }, apollo: { label: 'Apollo', credits: 1 },
+    lusha: { label: 'Lusha', credits: 2 }, cognism: { label: 'Cognism', credits: 3 } },
   fresh_days: 90, stale_days: 180, consent_email_countries: ['DE', 'AT', 'CA'],
 };
 const COUNTRY_NAME = { DE: 'Germany', AT: 'Austria', CA: 'Canada', GB: 'the UK', US: 'the US', NL: 'the Netherlands', AU: 'Australia' };
@@ -84,11 +85,23 @@ function actionFor(reason) {
   return 'Fix the record in the CRM';
 }
 
+// Which providers, in which order: by segment first (smaller deals start with the lowest-cost provider), then by region.
+function routeFor(region, segment, cfg) {
+  const bySegment = cfg.segment_routes && cfg.segment_routes[segment] && cfg.segment_routes[segment][region];
+  const keys = (bySegment || cfg.routes[region] || cfg.routes.NA).filter((k) => cfg.providers[k]);
+  const reason = bySegment ? 'Smaller deal: lowest-cost provider first, escalate only on a miss'
+    : region === 'EMEA' ? 'EMEA: providers built for European data rules'
+    : region === 'NA' ? 'Enterprise deal: deepest coverage first, lowest-cost provider as the fallback'
+    : 'No provider is strong everywhere; the waterfall closes part of the gap';
+  return { keys, reason };
+}
+
 // Waterfall for every required seat that is still empty. Mutates the gap seats: adds .suggestion.
-function waterfall(account, seats, people, data, cfg) {
+function waterfall(account, seats, people, data, cfg, segment) {
   const region = account.region || 'NA';
   const country = account.country || 'US';
-  const route = (cfg.routes[region] || cfg.routes.NA).filter((k) => cfg.providers[k]);
+  const plan = routeFor(region, segment, cfg);
+  const route = plan.keys;
   const pool = (data.providers || []).filter((r) => r.account === account.key);
   const used = new Set();
   const crmByEmail = new Map(people.filter((p) => p.crm && p.email).map((p) => [p.email.toLowerCase(), p]));
@@ -140,15 +153,20 @@ function waterfall(account, seats, people, data, cfg) {
       outcome: match ? 'matched' : risky ? 'risky' : 'no_match', suggestion: suggestion ? suggestion.id : null,
       credits: attempts.reduce((t, a) => t + a.credits, 0) });
   }
+  const filled = requests.filter((q) => q.outcome === 'matched').length;
+  const credits = requests.reduce((t, q) => t + q.credits, 0);
   return {
-    region, country, orchestrator: cfg.orchestrator, route: route.map((k) => cfg.providers[k].label),
+    region, country, segment: segment || null, orchestrator: cfg.orchestrator, route: route.map((k) => cfg.providers[k].label),
+    route_reason: plan.reason,
+    route_costs: route.map((k) => ({ label: cfg.providers[k].label, credits: cfg.providers[k].credits || 1 })),
     requests,
     empty_seats: requests.length,
-    filled: requests.filter((q) => q.outcome === 'matched').length,
+    filled,
     risky: requests.filter((q) => q.outcome === 'risky').length,
-    credits: requests.reduce((t, q) => t + q.credits, 0),
+    credits,
+    credits_per_filled_seat: filled ? Math.round((credits / filled) * 10) / 10 : null,
     sample: true,
   };
 }
 
-module.exports = { settings, freshness, channelRule, qualityFlags, summarize, waterfall, DEFAULTS };
+module.exports = { settings, freshness, channelRule, qualityFlags, summarize, waterfall, routeFor, DEFAULTS };

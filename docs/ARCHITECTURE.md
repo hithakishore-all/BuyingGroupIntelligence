@@ -104,7 +104,7 @@ Rules and rationale: [SOURCING.md](SOURCING.md). Code: `app/lib/sourcing.js`, ca
 
 - **Gates** run in `profile()`: blocking reasons set `blocked`; warnings go to `quality.flags` (`Re-verify before sending` past `stale_days`, `Re-verify in the next batch` past `fresh_days`, catch-all or unknown email). Freshness uses the later of `last_verified` and `last_engaged`.
 - **Channel rules:** for a country in `consent_email_countries`, email is removed from `channels` unless the record has `consent`; the next step becomes "Call or warm intro (country rules)" and reachability scores 0.4 instead of 1.
-- **Waterfall** runs after the slate, once per required gap seat, over `sourcing.routes[region]`. A record matches when its title classifies to the seat's role. Results per attempt: `match`, `risky` (catch-all, keep looking), `no_match` (no credits), `blocked` (opted out or blocked in the CRM), `in_crm`, `invalid`. The first `match` stops; with none, the first `risky` is suggested with a flag. The suggestion is attached to the gap (`what[].suggestion`) and never changes readiness.
+- **Waterfall** runs after the slate, once per required gap seat, over `sourcing.segment_routes[segment][region]` when set (SMB and mid-market in North America start with Apollo), else `sourcing.routes[region]`. A record matches when its title classifies to the seat's role. Results per attempt: `match`, `risky` (catch-all, keep looking), `no_match` (no credits), `blocked` (opted out or blocked in the CRM), `in_crm`, `invalid`. The first `match` stops; with none, the first `risky` is suggested with a flag. The suggestion is attached to the gap (`what[].suggestion`) and never changes readiness.
 - **Adding a suggestion** records a `selected` decision for its `PRV-…` id; the person joins the list as `added`, and the hand-off carries `source`, `channels` and `checks`.
 
 ## Seller workflow (state)
@@ -218,5 +218,5 @@ A locked account returns `where`, `gate`, `locked: true`, `template` and `readin
 | A gate tied to Account Focus acceptance | Contact work follows commitment to the account; it keeps the chain coherent |
 | Claims carry evidence IDs; a validator removes the rest | The same "cited or removed" rule as Account Focus; trust comes from the receipts |
 | One engine for offline and live; inputs keep their source order | A run from Postgres is identical to the offline run, so demos, tests and live can't drift apart |
-| Providers as inputs, not the product | A waterfall (Apollo, ZoomInfo, Clay) fills empty seats later; the decision logic stays ours |
+| Providers as inputs, not the product | A sample waterfall (ZoomInfo, Demandbase, Apollo, Lusha, Cognism, run by an orchestrator such as Clay) fills empty seats only; the decision logic stays ours |
 | Connectors when seats are thin | A known person who can open the door is more useful than an empty list |

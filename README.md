@@ -73,10 +73,11 @@ This is a prototype: every company, person and record is fictional sample data, 
 | Public news | New executives and leadership changes, before they reach the CRM | Live, sample data | Press releases, earnings calls, leadership pages |
 | Account priority and why now | Which accounts to work today, with the cited reason | Live, from Account Focus | Account Focus in GTM Orbit |
 | Calendar and email | Who meets, replies and gets copied in | Planned | Google Workspace, Microsoft 365 |
-| Contact data providers, North America | New people for empty seats; the first verified match stops the search | Live, sample data, empty seats only | ZoomInfo, then Demandbase |
+| Contact data providers, North America, enterprise | New people for empty seats; deepest coverage first | Live, sample data, empty seats only | ZoomInfo, then Demandbase, then Apollo |
+| Contact data providers, North America, SMB and mid-market | The lowest-cost provider first; escalate only on a miss | Live, sample data, empty seats only | Apollo, then ZoomInfo, then Demandbase |
 | Contact data providers, EMEA | The same, from providers built for European data rules | Live, sample data, empty seats only | Lusha, then Cognism |
 | Waterfall orchestration | Runs the provider order, keys and credits | Simulated | Clay, or a small internal service |
-| Job changes and intent | Former champions who moved to an account, and people researching the category | Planned | UserGems, Common Room, 6sense |
+| Job changes and intent | Former champions who moved to an account, and people researching the category | Planned | UserGems, Common Room, 6sense, Apollo job-change tracking |
 | Product usage | Admins and power users at existing customers | Planned | Your product analytics |
 
 ![Data sources in the cockpit](docs/screenshots/data-sources.png)
@@ -89,13 +90,16 @@ Buying Group Intelligence sits between Account Focus and execution in GTM Orbit,
 
 - **Quality gates on every record.** Before scoring, each contact is checked for opt-out, bounce, failed verification, job change, shared inbox, duplicates and freshness. Blocking problems keep a person off the list; warnings (verified more than 180 days ago, catch-all email) keep them on it with a required step such as *Re-verify before sending*.
 - **A data quality panel per account.** The share of usable contacts verified in the last 90 days, counts of aging, stale, blocked and risky records, and each check with its action.
-- **A provider waterfall for empty seats only.** North America tries ZoomInfo, then Demandbase; EMEA tries Lusha, then Cognism; APAC tries ZoomInfo, then Lusha. The first verified match stops the search, a catch-all keeps it going, no match costs nothing, and every attempt and credit is recorded. If a provider returns someone who opted out in the CRM, the CRM wins.
+- **A provider waterfall for empty seats only, ordered by deal and region.** Enterprise deals in North America try ZoomInfo, then Demandbase, then Apollo as the low-cost fallback; SMB and mid-market deals start with Apollo and escalate only on a miss; EMEA tries Lusha, then Cognism; APAC tries ZoomInfo, then Lusha. Each account shows credits spent and credits per filled seat. The first verified match stops the search, a catch-all keeps it going, no match costs nothing, and every attempt and credit is recorded. If a provider returns someone who opted out in the CRM, the CRM wins.
+- **Apollo where it's strongest.** Apollo goes first for SMB and mid-market seats in North America and last for enterprise seats; it isn't in the EMEA route. An Apollo email counts only once it passes verification. Full reasoning: [Where Apollo fits](docs/SOURCING.md#where-apollo-fits).
 - **Suggestions, not changes.** A provider-found person appears on the gap card with **Add to buying group**. It never changes readiness and nobody is contacted until the seller adds them; the hand-off to Orbit says where they came from.
 - **Channel rules by country.** In Germany, Austria and Canada, cold email is withheld unless consent is on file, so the next step becomes a call or a warm intro.
 
 ![Data quality: freshness, blocks and warnings for one account](docs/screenshots/data-quality.png)
 
 ![The provider waterfall on Keystone's empty seats](docs/screenshots/provider-waterfall.png)
+
+![A mid-market deal: Apollo first, ZoomInfo only on a miss](docs/screenshots/apollo-first.png)
 
 ## Try it in 2 minutes, no accounts needed
 
@@ -169,6 +173,7 @@ Each record proves one behavior. The first two accounts start accepted.
 | Keystone Elevator, data quality | Renee Albright last verified in March: *Re-verify before sending*. Marco Bellini sits on a catch-all domain. 80% of usable records are fresh |
 | Keystone Elevator, provider waterfall | ZoomInfo fills the end-user lead seat in one step. For procurement ZoomInfo returns a catch-all, so Demandbase is tried and verifies Priya Raman. Security finds no match and costs nothing |
 | Northstar Field Services, opt-out wins | ZoomInfo returns Morgan Ellis, who opted out in the CRM: ignored. Demandbase fills the champion seat instead |
+| Bayview Property Management, mid-market | Apollo first: one champion verified for 1 credit; for the second, Apollo misses and ZoomInfo fills it. 2 credits per filled seat |
 | Juniper Ridge Health, EMEA | Lusha, then Cognism. The IT director is only a catch-all match, so the suggestion carries a flag |
 | Copperline Fiber (Canada) | CASL: email withheld without consent |
 
@@ -240,7 +245,7 @@ Copy `app/.env.example` to `app/.env`. Nothing is needed offline.
 
 Command-line flags: `--offline`, `--no-slack`, `--no-orbit`, `--port=3301`, `--host=0.0.0.0`.
 
-Settings in Postgres (`bgi.config`, JSON values): `demo_today` (pins the demo date), `max_recommended` (4), and `sourcing`: `routes` (provider order per region), `providers` (labels and credits), `fresh_days` (90), `stale_days` (180), `consent_email_countries` (`DE`, `AT`, `CA`).
+Settings in Postgres (`bgi.config`, JSON values): `demo_today` (pins the demo date), `max_recommended` (4), and `sourcing`: `routes` (provider order per region), `segment_routes` (order per segment and region, e.g. Apollo first for SMB and mid-market), `providers` (labels and relative credits), `fresh_days` (90), `stale_days` (180), `consent_email_countries` (`DE`, `AT`, `CA`).
 
 ## HTTP API
 
@@ -264,7 +269,7 @@ Errors: 400 for bad input (unknown decision, missing reason, suppressed person),
 cd app && npm test
 ```
 
-28 tests: segment bands and template sizes, motion and rescue rules, title classification, eligibility and dedupe, data quality gates and country rules, the provider waterfall (order by region, stop at the first verified match, the CRM opt-out wins, suggestions never change readiness), adding a suggestion, the validator, every demo record above, a whole-book guardrail (no suppressed person on any slate; identical output every run), the service rules (gate, select, reject reasons, swap, hand-off, 4xx errors), the Slack layouts, generated files being up to date, and an end-to-end run that starts the real server offline on a free port and walks the whole chain through the API, including Orbit being unreachable. The last one runs live mode against a real Postgres when you point `TEST_DATABASE_URL` at a throwaway database (it drops and recreates schema `bgi` there), and is skipped otherwise.
+29 tests: segment bands and template sizes, motion and rescue rules, title classification, eligibility and dedupe, data quality gates and country rules, the provider waterfall (order by deal and region, stop at the first verified match, the CRM opt-out wins, suggestions never change readiness), adding a suggestion, the validator, every demo record above, a whole-book guardrail (no suppressed person on any slate; identical output every run), the service rules (gate, select, reject reasons, swap, hand-off, 4xx errors), the Slack layouts, generated files being up to date, and an end-to-end run that starts the real server offline on a free port and walks the whole chain through the API, including Orbit being unreachable. The last one runs live mode against a real Postgres when you point `TEST_DATABASE_URL` at a throwaway database (it drops and recreates schema `bgi` there), and is skipped otherwise.
 
 ## Project layout
 
@@ -327,7 +332,7 @@ Everything else: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 **Has live mode been tested?** Yes, on Postgres 16: the test suite loads the schema, builds a run that matches the offline run exactly, logs in as the least-privilege `bgi_app` role and walks the whole decision chain. It hasn't been run on Neon or Supabase specifically. The Slack bot's layouts are tested, but the bot hasn't been run against a live workspace.
 
-**Where do new contacts come from?** CRM contacts, call recordings and public news first. For required seats that are still empty, a provider waterfall (ZoomInfo and Demandbase in North America, Lusha and Cognism in EMEA) suggests people. In the prototype the provider results are fictional sample data; no provider is called. See [Contact sourcing and data quality](#contact-sourcing-and-data-quality).
+**Where do new contacts come from?** CRM contacts, call recordings and public news first. For required seats that are still empty, a provider waterfall (ZoomInfo, Demandbase and Apollo in North America, Lusha and Cognism in EMEA) suggests people. In the prototype the provider results are fictional sample data; no provider is called. See [Contact sourcing and data quality](#contact-sourcing-and-data-quality).
 
 **Why up to four?** Sellers act on a short list; the full template stays visible as coverage. Whether four should scale by segment is an open question.
 

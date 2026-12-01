@@ -304,7 +304,7 @@ function runAccount(account, data, opts = {}) {
   const seats = buildSlate(account, people, tpl);
   const ready = readiness(seats, people);
   // Empty required seats go to the provider waterfall. Suggestions never change readiness.
-  const sourced = sourcing.waterfall(account, seats, people, data, cfg);
+  const sourced = sourcing.waterfall(account, seats, people, data, cfg, tpl.segment.key);
   const quality = sourcing.summarize(people, today, cfg);
   // WHO: up to four people to act on now, in slate order. If fewer seats are filled, add the best
   // remaining eligible people as connectors: they hold no seat but can open the door to one.
@@ -373,7 +373,7 @@ function runAll(data, opts = {}) {
     max_recommended: opts.maxRecommended || MAX_RECOMMENDED,
     picks: (data.accountFocus && data.accountFocus.picks) || [],
     weights: WEIGHTS,
-    sourcing: { orchestrator: sourcing.settings(data).orchestrator, routes: sourcing.settings(data).routes, providers: sourcing.settings(data).providers,
+    sourcing: { orchestrator: sourcing.settings(data).orchestrator, routes: sourcing.settings(data).routes, segment_routes: sourcing.settings(data).segment_routes, providers: sourcing.settings(data).providers,
       fresh_days: sourcing.settings(data).fresh_days, stale_days: sourcing.settings(data).stale_days, sample: true },
     accounts,
     audit,

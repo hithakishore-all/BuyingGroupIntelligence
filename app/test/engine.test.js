@@ -184,7 +184,7 @@ test('data quality: stale and catch-all records are flagged, country rules withh
 test('sourcing: providers fill only empty required seats, stop at the first verified match, and the CRM opt-out wins', () => {
   const k = run('GTM-0024');
   const req = (r, role) => r.sourcing.requests.find((q) => q.role === role);
-  assert.deepStrictEqual(k.sourcing.route, ['ZoomInfo', 'Demandbase']);
+  assert.deepStrictEqual(k.sourcing.route, ['ZoomInfo', 'Demandbase', 'Apollo']);
   assert.strictEqual(k.sourcing.empty_seats, k.what.length, 'one request per empty required seat');
   assert.deepStrictEqual(req(k, 'end_user_lead').attempts.map((t) => t.result), ['match'], 'stops at the first verified match');
   assert.deepStrictEqual(req(k, 'procurement').attempts.map((t) => t.result), ['risky', 'match'], 'a catch-all keeps the search going');
@@ -206,4 +206,20 @@ test('sourcing: providers fill only empty required seats, stop at the first veri
   for (const r of runAll(data).accounts) {
     for (const s of r.slate) if (s.suggestion) assert.ok(s.required && s.state === 'gap', 'suggestions only on empty required seats');
   }
+});
+
+test('sourcing: provider order follows the deal, and Apollo is first for smaller deals and the fallback for enterprise', () => {
+  const req = (r, role, i = 0) => r.sourcing.requests.filter((q) => q.role === role)[i];
+  const bay = run('GTM-0018');
+  assert.strictEqual(bay.segment.key, 'midmarket');
+  assert.deepStrictEqual(bay.sourcing.route, ['Apollo', 'ZoomInfo', 'Demandbase'], 'mid-market: lowest-cost provider first');
+  assert.deepStrictEqual(req(bay, 'champion').attempts.map((t) => t.label + ':' + t.result), ['Apollo:match'], 'one credit, done');
+  assert.deepStrictEqual(req(bay, 'champion', 1).attempts.map((t) => t.label + ':' + t.result), ['Apollo:no_match', 'ZoomInfo:match'], 'escalates only on a miss');
+  assert.strictEqual(bay.sourcing.credits, 4);
+  assert.strictEqual(bay.sourcing.credits_per_filled_seat, 2);
+  const n = run('GTM-0001');
+  assert.deepStrictEqual(req(n, 'end_user_lead').attempts.map((t) => t.label + ':' + t.result), ['ZoomInfo:no_match', 'Demandbase:no_match', 'Apollo:match'], 'enterprise: Apollo is the last fallback');
+  assert.strictEqual(n.what.find((g) => g.role === 'end_user_lead').suggestion.name, 'Marcus Webb');
+  assert.match(n.sourcing.route_reason, /Enterprise/);
+  assert.deepStrictEqual(run('GTM-0002').sourcing.route, ['Lusha', 'Cognism'], 'EMEA keeps its own order');
 });

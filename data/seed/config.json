@@ -26,7 +26,8 @@
   "routes": {
    "NA": [
     "zoominfo",
-    "demandbase"
+    "demandbase",
+    "apollo"
    ],
    "EMEA": [
     "lusha",
@@ -37,22 +38,41 @@
     "lusha"
    ]
   },
+  "segment_routes": {
+   "smb": {
+    "NA": [
+     "apollo",
+     "zoominfo"
+    ]
+   },
+   "midmarket": {
+    "NA": [
+     "apollo",
+     "zoominfo",
+     "demandbase"
+    ]
+   }
+  },
   "providers": {
    "zoominfo": {
     "label": "ZoomInfo",
-    "credits": 1
+    "credits": 3
    },
    "demandbase": {
     "label": "Demandbase",
+    "credits": 3
+   },
+   "apollo": {
+    "label": "Apollo",
     "credits": 1
    },
    "lusha": {
     "label": "Lusha",
-    "credits": 1
+    "credits": 2
    },
    "cognism": {
     "label": "Cognism",
-    "credits": 1
+    "credits": 3
    }
   },
   "fresh_days": 90,

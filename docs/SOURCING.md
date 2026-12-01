@@ -59,9 +59,12 @@ Each account shows a **data quality panel**: the share of usable contacts that a
 
 Runs only for required seats still empty after the CRM pass.
 
-| Region | Order | Why |
+Provider order follows the deal as well as the region. Credits are relative sample costs per returned record (Apollo 1, Lusha 2, ZoomInfo 3, Demandbase 3, Cognism 3), not real prices.
+
+| Region and deal | Order | Why |
 | --- | --- | --- |
-| North America | ZoomInfo, then Demandbase | Deepest North American coverage first; Demandbase is built to fill buying-group roles |
+| North America, enterprise and strategic | ZoomInfo, then Demandbase, then Apollo | Deepest coverage first; Demandbase is built to fill buying-group roles; Apollo is the low-cost fallback |
+| North America, SMB and mid-market | Apollo, then ZoomInfo, then Demandbase | A smaller deal can't carry premium data costs: start with the lowest-cost provider and escalate only on a miss |
 | EMEA | Lusha, then Cognism | Built for European data rules; Cognism adds do-not-call screening |
 | APAC and other | ZoomInfo, then Lusha | No provider is strong everywhere; what's left stays a named gap |
 
@@ -76,6 +79,22 @@ Rules for every run:
 The orchestrator (Clay or a small internal service) owns provider order, keys and credits, so swapping a provider is configuration (`bgi.config` → `sourcing.routes`, `sourcing.providers`), not code. The same request works from an agent over MCP (for example ZoomInfo's GTM.AI); the result still re-enters the gates and waits for the seller.
 
 The prototype runs the sample waterfall for every account in the nightly run so the demo is complete. In production it should run when the seller accepts the account, so spend follows decisions.
+
+## Where Apollo fits
+
+Apollo is a broad, low-cost contact database with its own outreach tools and an official MCP server. Independent 2026 comparisons agree on its shape: strongest for SMB and mid-market contacts in North America; thinner than ZoomInfo for senior enterprise buyers, direct dials and European markets. That decides its place here.
+
+| Where | Role for Apollo | Status | Why |
+| --- | --- | --- | --- |
+| North America, SMB and mid-market seats | **First** provider | Built (sample data) | Good coverage for smaller companies at a fraction of the cost; premium providers run only on a miss |
+| North America, enterprise and strategic seats | **Last** fallback | Built (sample data) | Senior enterprise roles are where ZoomInfo and Demandbase are deepest; Apollo picks up what they miss cheaply |
+| EMEA | Not in the route | By design | Thinner European coverage and fewer do-not-call lists screened; Lusha and Cognism are built for European data rules |
+| Calls-only seats (Germany, Austria, Canada without consent) | Not preferred | Next | The seat needs a verified phone; Apollo's mobile reveals cost several credits each and trail on direct dials |
+| Agents | Data source over MCP (`https://mcp.apollo.io/mcp`) | Next | The same "fill this seat" request can run from an agent; its result still re-enters the gates and waits for the seller |
+| Signals | Job-change tracking | Planned | A champion who moves companies becomes a lead at the new account |
+| Execution | Sequences, as an alternative to GTM Orbit's outreach | Not planned | Orbit stays the execution layer so approvals and audit stay in one place |
+
+**Guardrail that comes with cheapest-first.** Some practitioners warn that a cheap first provider can raise bounce rates, because the first plausible answer stops the search. So an Apollo email counts as a match only after it passes verification; a catch-all or unverified email keeps the search going, exactly as for every other provider.
 
 ## Compliance by region
 
@@ -93,6 +112,8 @@ This is a product design, not legal advice. Each company's legal team sets the f
 
 | Account | What it shows |
 | --- | --- |
+| Bayview Property Management (mid-market) | Apollo first: the first champion is verified for 1 credit. Apollo has no second champion, so the search escalates to ZoomInfo. 4 credits, 2 per filled seat |
+| Northstar Field Services, end-user lead | ZoomInfo and Demandbase miss; Apollo, the enterprise fallback, finds Marcus Webb |
 | Keystone Elevator | Renee Albright verified in March: *Re-verify before sending*. Marco Bellini on a catch-all domain. Data quality 80% fresh. ZoomInfo fills the end-user lead seat in one step; for procurement ZoomInfo returns a catch-all, so Demandbase is tried and verifies Priya Raman; security finds no match and costs nothing |
 | Northstar Field Services | ZoomInfo returns Morgan Ellis, who opted out in the CRM: ignored. Demandbase fills the champion seat instead |
 | Juniper Ridge Health (UK) | EMEA routing: Lusha, then Cognism. The IT director is only a catch-all match, suggested with a flag |
@@ -109,11 +130,14 @@ Postgres: `bgi.provider_record` holds the sample provider results; `bgi.v_data_q
 | Spam complaint rate | Under 0.1% |
 | Fresh share of contacts | 80% verified in the last 90 days |
 | Required seats filled, by segment | Up quarter over quarter |
-| Provider match rate and cost per filled seat | Reviewed monthly, by provider |
+| Provider match rate and cost per filled seat | Reviewed monthly, by provider and segment (the cockpit shows credits per filled seat for each account) |
 | Seller acceptance of suggestions | Over 50% |
 
 ## Sources
 
+- Apollo, [MCP server](https://docs.apollo.io/docs/apollo-mcp) for agent access to Apollo data; [Apollo MCP Server documentation](https://docs.apollo.io/docs/apollo-mcp-server-documentation)
+- UpLead, [Apollo vs ZoomInfo 2026](https://www.uplead.com/apollo-vs-zoominfo/); GTME Pulse, [Apollo vs ZoomInfo](https://gtmepulse.com/tools/apollo-vs-zoominfo/)
+- Pravin Kumar, [Enrichment waterfall order: cost versus coverage](https://www.pravinkumar.co/blog/enrichment-waterfall-order-cost-versus-coverage-2026); Prospeo, [Waterfall enrichment guide](https://prospeo.io/s/waterfall-enrichment)
 - Clay, [Waterfall enrichment](https://www.clay.com/guides/waterfall-enrichment) and [Work email waterfall](https://university.clay.com/docs/work-email-waterfall)
 - ZoomInfo, [GTM.AI general availability](https://www.businesswire.com/news/home/20260601055723/en/) (June 2026)
 - Hunter, [Email verification best practices](https://hunter.io/email-verification-guide/email-verification-best-practices)

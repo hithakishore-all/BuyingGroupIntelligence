@@ -49,12 +49,17 @@ config.update({'product': 'Buying Group Intelligence', 'bgi_version': 'bgi_v0.3'
 # every provider record below is fictional sample data, not output from any real service.
 config['sourcing'] = {
     'orchestrator': 'Clay (sample)',
-    'routes': {'NA': ['zoominfo', 'demandbase'], 'EMEA': ['lusha', 'cognism'], 'APAC': ['zoominfo', 'lusha']},
+    # Provider order by region. Enterprise and strategic deals: deepest coverage first, Apollo as the low-cost fallback.
+    'routes': {'NA': ['zoominfo', 'demandbase', 'apollo'], 'EMEA': ['lusha', 'cognism'], 'APAC': ['zoominfo', 'lusha']},
+    # Smaller deals start with the lowest-cost provider and escalate only when it misses.
+    'segment_routes': {'smb': {'NA': ['apollo', 'zoominfo']}, 'midmarket': {'NA': ['apollo', 'zoominfo', 'demandbase']}},
+    # Credits are relative sample costs per returned record, not real prices.
     'providers': {
-        'zoominfo': {'label': 'ZoomInfo', 'credits': 1},
-        'demandbase': {'label': 'Demandbase', 'credits': 1},
-        'lusha': {'label': 'Lusha', 'credits': 1},
-        'cognism': {'label': 'Cognism', 'credits': 1},
+        'zoominfo': {'label': 'ZoomInfo', 'credits': 3},
+        'demandbase': {'label': 'Demandbase', 'credits': 3},
+        'apollo': {'label': 'Apollo', 'credits': 1},
+        'lusha': {'label': 'Lusha', 'credits': 2},
+        'cognism': {'label': 'Cognism', 'credits': 3},
     },
     'fresh_days': 90,
     'stale_days': 180,
@@ -113,7 +118,8 @@ contacts = [with_quality(c) for c in contacts]
 def prv(provider, account, name, title, status='valid', as_of='2026-11-08', email=None, demo=None):
     first, last = name.lower().replace('.', '').split(' ', 1)
     domain = {'GTM-0024': 'keystoneelevator', 'GTM-0001': 'northstarfield', 'GTM-0002': 'juniperridgehealth',
-              'GTM-0010': 'kestrelbio', 'GTM-0005': 'verdantgrid', 'GTM-0006': 'tessellateretail'}[account]
+              'GTM-0010': 'kestrelbio', 'GTM-0005': 'verdantgrid', 'GTM-0006': 'tessellateretail',
+              'GTM-0018': 'bayviewpm', 'GTM-0020': 'cascadewater'}[account]
     r = {'provider': provider, 'account': account, 'name': name, 'title': title,
          'email': email or '%s.%s@%s.example' % (first, last.replace(' ', ''), domain),
          'email_status': status, 'country': country_of[account], 'as_of': as_of}
@@ -137,6 +143,10 @@ providers = [
     prv('lusha', 'GTM-0010', 'Katrin Vogel', 'CFO', demo='Germany: call or warm intro only'),
     prv('lusha', 'GTM-0005', 'Sanne de Vries', 'IT Director'),
     prv('lusha', 'GTM-0006', 'Mia Thompson', 'CFO', demo='APAC: ZoomInfo missed, Lusha matched'),
+    prv('apollo', 'GTM-0001', 'Marcus Webb', 'Dispatch Manager', demo='enterprise: Apollo is the last fallback and fills the seat'),
+    prv('apollo', 'GTM-0018', 'Elena Ruiz', 'Operations Director', demo='mid-market: Apollo first, verified for 1 credit'),
+    prv('zoominfo', 'GTM-0018', 'Tom Hadley', 'Director of Operations', demo='Apollo had no second champion: escalate to ZoomInfo'),
+    prv('apollo', 'GTM-0020', 'Rob Kim', 'IT Manager', demo='mid-market: Apollo first'),
 ]
 
 # Scripted agent wording. Every claim is validated; the second has no evidence ID and is removed on purpose.

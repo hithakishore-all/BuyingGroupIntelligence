@@ -38,10 +38,11 @@
       <tr><td><b>Public news</b></td><td>New executives and leadership changes, before they reach the CRM</td><td><span class="live">Live, sample data</span></td><td>Press releases, earnings calls, leadership pages</td></tr>
       <tr><td><b>Account priority and why now</b></td><td>Which accounts to work today, with the cited reason</td><td><span class="live">Live, from Account Focus</span></td><td>Account Focus in GTM Orbit</td></tr>
       <tr><td><b>Calendar and email</b></td><td>Who meets, replies and gets copied in</td><td><span class="next-up">Planned</span></td><td>Google Workspace, Microsoft 365</td></tr>
-      <tr><td><b>Contact data providers, North America</b></td><td>New people for empty seats. Tried in order; the first verified match stops the search</td><td><span class="live">Live, sample data, empty seats only</span></td><td>ZoomInfo, then Demandbase</td></tr>
+      <tr><td><b>Contact data providers, North America, enterprise</b></td><td>New people for empty seats. Deepest coverage first; the first verified match stops the search</td><td><span class="live">Live, sample data, empty seats only</span></td><td>ZoomInfo, then Demandbase, then Apollo</td></tr>
+      <tr><td><b>Contact data providers, North America, SMB and mid-market</b></td><td>The lowest-cost provider first; escalate only when it misses</td><td><span class="live">Live, sample data, empty seats only</span></td><td>Apollo, then ZoomInfo, then Demandbase</td></tr>
       <tr><td><b>Contact data providers, EMEA</b></td><td>The same, from providers built for European data rules, with do-not-call screening</td><td><span class="live">Live, sample data, empty seats only</span></td><td>Lusha, then Cognism</td></tr>
       <tr><td><b>Waterfall orchestration</b></td><td>Runs the provider order, holds the keys and credits, so a provider can be swapped without a code change</td><td><span class="live">Simulated</span></td><td>Clay, or a small internal service</td></tr>
-      <tr><td><b>Job changes and intent</b></td><td>Former champions who moved to an account, and people researching the category</td><td><span class="next-up">Planned</span></td><td>UserGems, Common Room, 6sense</td></tr>
+      <tr><td><b>Job changes and intent</b></td><td>Former champions who moved to an account, and people researching the category</td><td><span class="next-up">Planned</span></td><td>UserGems, Common Room, 6sense, Apollo job-change tracking</td></tr>
       <tr><td><b>Product usage</b></td><td>Admins and power users at existing customers</td><td><span class="next-up">Planned</span></td><td>Your product analytics</td></tr>
     </tbody></table></div>
   <ul class="dlg-rules">
@@ -49,6 +50,7 @@
     <li>Records verified more than 180 days ago are labelled "Re-verify before sending"; catch-all emails are for one-to-one outreach only.</li>
     <li>Country rules set the channels: in Germany, Austria and Canada, cold email is withheld unless consent is on file, leaving call or a warm intro.</li>
     <li>A provider suggestion never changes readiness and is never contacted until a seller adds it.</li>
+    <li>Provider order follows the deal: smaller deals start with the lowest-cost provider; enterprise deals start with the deepest coverage. No match costs nothing.</li>
     <li>Duplicate records are merged; a speaker who can't be matched to a record is marked to confirm first.</li>
     <li>Every reason shown for a person cites the record, call or news item behind it.</li>
     <li>No personal information is inferred. Roles come from job titles, rep assignments and what people said about the purchase.</li>

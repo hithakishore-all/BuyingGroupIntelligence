@@ -263,6 +263,7 @@ td .q { color: var(--ink-3); font-size: 0.78rem; }
 .trail { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.76rem; }
 .trail .via { color: var(--ink-3); }
 .trail .arrow { color: var(--ink-3); }
+.try .cr { font-style: normal; opacity: .75; font-size: .7rem; }
 .try { padding: 2px 8px; border-radius: 6px; background: var(--canvas); color: var(--ink-2); }
 .try.match { background: var(--good-soft); color: var(--good); font-weight: 600; }
 .try.risky { background: var(--warn-soft); color: var(--warn); }

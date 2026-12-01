@@ -133,7 +133,7 @@
   const RESULT = { match: 'verified match', risky: 'catch-all, kept looking', no_match: 'no match', blocked: 'opted out in CRM', in_crm: 'already in CRM', invalid: 'invalid email' };
   function gapCard(a, g, i) {
     const req = a.sourcing && a.sourcing.requests[i];
-    const trail = req ? `<div class="trail"><span class="via">Waterfall via ${esc(a.sourcing.orchestrator)}:</span>${req.attempts.map((t) => `<span class="try ${esc(t.result)}" title="${esc(t.detail)}">${esc(t.label)}: ${esc(RESULT[t.result] || t.result)}</span>`).join('<span class="arrow">›</span>')}</div>` : '';
+    const trail = req ? `<div class="trail"><span class="via">Waterfall via ${esc(a.sourcing.orchestrator)}:</span>${req.attempts.map((t) => `<span class="try ${esc(t.result)}" title="${esc(t.detail)}">${esc(t.label)}: ${esc(RESULT[t.result] || t.result)}${t.credits ? ` <i class="cr">${t.credits} cr</i>` : ''}</span>`).join('<span class="arrow">›</span>')}</div>` : '';
     const sg = g.suggestion;
     const dec = sg && (a.suggestions || []).find((x) => x.id === sg.id);
     const added = dec && dec.decision && dec.decision.decision === 'selected';
@@ -165,12 +165,12 @@
     const what = `<div class="sub" id="what"><h3>What is missing?</h3><p class="hint">Each tile is a seat this ${esc(a.segment.label.toLowerCase())} ${esc(a.account.motion.toLowerCase())} deal needs, coloured by role.</p>
       <div class="seats">${seats}</div>
       <div class="legend"><span><i style="background:var(--good)"></i>Engaged in the last 60 days</span><span><i style="background:var(--primary)"></i>Known, reach out</span><span><i style="background:var(--warn)"></i>Confirm who this is</span><span><i style="background:var(--bad)"></i>Empty seat</span></div>
-      ${a.what.length ? `<p class="hint">Empty required seats go to contact data providers in this region's order (${esc((a.sourcing && a.sourcing.route || []).join(', then '))}). The first verified match stops the search. Suggestions are sample data and never change readiness until you add them.</p><div class="gaps">${a.what.map((g, i) => gapCard(a, g, i)).join('')}</div>` : ''}</div>`;
+      ${a.what.length ? `<p class="hint">Empty required seats go to contact data providers in order: ${(a.sourcing && a.sourcing.route_costs || []).map((r) => `<b>${esc(r.label)}</b> (${r.credits} cr)`).join(', then ')}. <i>${esc(a.sourcing && a.sourcing.route_reason || '')}.</i> The first verified match stops the search; no match costs nothing. Suggestions are sample data and never change readiness until you add them.</p><div class="gaps">${a.what.map((g, i) => gapCard(a, g, i)).join('')}</div>` : ''}</div>`;
     const counts = a.people.reduce((m, p) => { p.sources.forEach((s) => { m[s] = (m[s] || 0) + 1; }); return m; }, {});
     const NOUN = { crm: ['CRM record', 'CRM records'], call: ['call recording', 'call recordings'], public: ['news item', 'news items'] };
     const found = Object.keys(NOUN).filter((k) => counts[k]).map((k) => `<b>${counts[k]}</b> ${NOUN[k][counts[k] === 1 ? 0 : 1]}`);
     const sc = a.sourcing;
-    const prov = sc && sc.empty_seats ? ` Providers found <b>${sc.filled}</b> verified ${sc.filled === 1 ? 'person' : 'people'}${sc.risky ? ` and <b>${sc.risky}</b> risky` : ''} for <b>${sc.empty_seats}</b> empty seat${sc.empty_seats === 1 ? '' : 's'} (${sc.credits} sample credit${sc.credits === 1 ? '' : 's'}).` : '';
+    const prov = sc && sc.empty_seats ? ` Providers found <b>${sc.filled}</b> verified ${sc.filled === 1 ? 'person' : 'people'}${sc.risky ? ` and <b>${sc.risky}</b> risky` : ''} for <b>${sc.empty_seats}</b> empty seat${sc.empty_seats === 1 ? '' : 's'} (${sc.credits} sample credit${sc.credits === 1 ? '' : 's'}${sc.credits_per_filled_seat ? `, ${sc.credits_per_filled_seat} per filled seat` : ''}).` : '';
     const strip = `<div class="source-strip"><span>These people were found in ${found.length > 1 ? found.slice(0, -1).join(', ') + ' and ' + found.slice(-1) : found.join('')}.${prov}</span><button class="linkish" data-sources>See all data sources</button></div>`;
     const who = `<div class="sub" id="who"><h3>Who should you reach first?</h3><p class="hint">Up to ${cockpit.max_recommended} people, in the order to approach them. Every reason links to its evidence.</p>${strip}
       <div class="who">${a.who.map((w) => person(a, w)).join('') || '<div class="lockmsg">Nobody eligible yet. Start with the empty seats above.</div>'}</div>
