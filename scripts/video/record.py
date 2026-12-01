@@ -21,7 +21,7 @@ ALEX = ("Alex", "enterprise AE", "#6f8cff")
 BGI = ("Buying Group Intelligence", "the engine", "#b18cff")
 DEV = ("Dev", "RevOps", "#34c79a")
 ORBIT = ("GTM Orbit", "outreach agents", "#f5c26b")
-TOTAL = 19
+TOTAL = 21
 
 def free_port():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
@@ -222,11 +222,19 @@ async def main():
             await show(page.locator('.gapcard:has(.suggestion[data-id="PRV-cognism-aisha-rahman"])'), "Lusha: no match › Cognism: catch-all", 6.0)
             # 17b smaller deal: Apollo first
             await nohl()
-            await cap(BGI, "Smaller deals start with Apollo", "Bayview is mid-market, so the lowest-cost provider goes first. Apollo verified one champion for 1 credit; for the second it missed, and only then did ZoomInfo run.")
+            await cap(BGI, "Smaller deals start with Apollo", "Bayview is mid-market, so the lowest-cost provider goes first. Apollo finds a verified champion, Elena Ruiz, for 1 credit. ZoomInfo and Demandbase are never called.")
             await top_of_detail()
             await click(page.locator('li.acct[data-key="GTM-0018"]'), settle=1000)
             await click(page.locator('#s1 [data-act=accept]'), settle=1300)
-            await show(page.locator(".gapcard").nth(1), "Apollo: no match › ZoomInfo: verified · 3 cr", 6.4)
+            elena = page.locator('.gapcard:has(.suggestion[data-id="PRV-apollo-elena-ruiz"])')
+            await show(elena, "Apollo: verified match · 1 cr · search stops", 6.0)
+            await nohl()
+            await cap(ALEX, "Add the Apollo match", "Alex adds Elena to the buying group. The hand-off will say she came from Apollo, with a verified email.")
+            await click(page.locator('.suggestion[data-id="PRV-apollo-elena-ruiz"] [data-act=add]'), settle=1300)
+            await show(page.locator('.suggestion[data-id="PRV-apollo-elena-ruiz"]'), "Elena Ruiz · from Apollo · added", 3.6)
+            await nohl()
+            await cap(BGI, "Premium data only on a miss", "Apollo has no second champion, so only then does ZoomInfo run. Bayview fills two seats for 4 credits, 2 per filled seat.")
+            await show(page.locator(".gapcard").nth(1), "Apollo: no match › ZoomInfo: verified · 3 cr", 5.2)
             # 17 revops
             await nohl()
             await cap(DEV, "Rules RevOps can read", "Where each person comes from, and the rules every source follows: CRM first, providers only for empty seats in an order set by deal size and region, opt-outs always win.")
