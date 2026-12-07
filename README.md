@@ -1,5 +1,7 @@
 # Buying Group Intelligence
 
+> **© 2026 Hitha Kishore. All rights reserved.** Shared for portfolio viewing only. No copying, reuse or derivative work without written permission. See [LICENSE](LICENSE).
+
 **Best for enterprise GTM. Goes beyond contact discovery to buying-group coverage, persona fit and stakeholder gaps.** Part of [GTM Orbit](https://github.com/hithakishore-all/gtm-orbit), right after [Account Focus](https://github.com/hithakishore-all/account_focus).
 
 Account Focus tells a seller *which accounts* deserve attention today and *why now*. Buying Group Intelligence takes the accounts the seller accepts and answers the next questions: **whether** they can execute, **what** is missing from the buying group, and **who** to reach first, with every reason tied to evidence. Selected people go to GTM Orbit, which drafts outreach for the seller to approve. Together they form one decision chain:
@@ -340,4 +342,4 @@ Everything else: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+© 2026 Hitha Kishore. All rights reserved. This repository is shared for portfolio viewing only; no permission is granted to copy, modify, distribute or use it without written consent. See [LICENSE](LICENSE). Versions published before December 7, 2026 were released under Apache 2.0.
